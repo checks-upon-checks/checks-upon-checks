@@ -18,4 +18,7 @@ showed, and two review rounds found more. A skill is not ready because it works 
 7. **Claims pass** on the README's factual sentences; adopt the narrower sentence for each refuted one.
 8. **README** for a non-engineer: what it does in two sentences, what they need, install (the Claude desktop Code tab
    paste-in install first, manual second), a worked example, what the statuses mean.
-9. **Privacy grep** of the final package, then zip and unzip-test it.
+9. **Privacy grep** of the final package, then zip and unzip-test it. Build the zip from the commit with
+   `git -c core.autocrlf=false -c core.eol=lf archive`: on a Windows machine with `core.autocrlf=true`, plain
+   `git archive` writes CRLF line endings into the zip. Compare each unzipped file with its committed blob
+   (`git hash-object --no-filters`), not with the working tree, then run the self-test from the unzipped copy.
