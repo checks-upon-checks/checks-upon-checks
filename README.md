@@ -25,3 +25,8 @@ Each skill's README also has a no-terminal install for the Claude desktop app's 
 ## Paid skills
 
 Coming at [checksuponchecks.com](https://checksuponchecks.com).
+
+## License
+
+The free skills in this repository are released under the [MIT License](LICENSE). Paid skills are sold separately
+under their own terms and are not part of this repository.
