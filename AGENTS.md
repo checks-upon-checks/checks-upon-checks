@@ -33,4 +33,4 @@ some free (this repo), some paid (a separate private repo). Sites: checks-upon-c
 
 ## State
 
-The skill list and the launch checklist live in the private repo (`docs/plan.md` there).
+The skill list and the launch checklist live in the private repo (`../checks-upon-checks-paid/docs/plan.md`).
