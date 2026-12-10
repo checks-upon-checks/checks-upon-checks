@@ -1,0 +1,12 @@
+{
+  "name": "grokbot-x-research",
+  "description": "Grok searches X for what people have built or measured on your question; Claude opens the source behind each find and tells you which hold up.",
+  "version": "1.3.0",
+  "author": {
+    "name": "Checks Upon Checks",
+    "url": "https://github.com/checks-upon-checks"
+  },
+  "homepage": "https://checksuponchecks.com",
+  "repository": "https://github.com/checks-upon-checks/checks-upon-checks",
+  "keywords": ["agent-skills", "research", "grok", "x", "fact-checking", "verification"]
+}

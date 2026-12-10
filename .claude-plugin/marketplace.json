@@ -1,0 +1,16 @@
+{
+  "name": "checks-upon-checks",
+  "description": "Checks Upon Checks: Claude skills that check their work. Free skills; paid ones are sold at checksuponchecks.com.",
+  "owner": {
+    "name": "Checks Upon Checks",
+    "url": "https://github.com/checks-upon-checks"
+  },
+  "plugins": [
+    {
+      "name": "grokbot-x-research",
+      "source": "./plugins/grokbot-x-research",
+      "description": "Grok searches X for what people have built or measured on your question; Claude opens the source behind each find and tells you which hold up.",
+      "version": "1.3.0"
+    }
+  ]
+}

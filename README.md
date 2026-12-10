@@ -1,0 +1,27 @@
+# Checks Upon Checks
+
+Claude skills that check their work.
+
+Each skill here does a job you would otherwise trust a model's word on (research, a second opinion, a review) and
+then checks the result at its source before you rely on it.
+
+## Free skills
+
+| Skill | What it does |
+|---|---|
+| [grokbot-x-research](plugins/grokbot-x-research/skills/grokbot-x-research/README.md) | Grok searches X for what people have built or measured on your question; Claude opens the source behind each find and tells you which hold up. |
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add checks-upon-checks/checks-upon-checks
+/plugin install grokbot-x-research@checks-upon-checks
+```
+
+Each skill's README also has a no-terminal install for the Claude desktop app's Code tab.
+
+## Paid skills
+
+Coming at [checksuponchecks.com](https://checksuponchecks.com).
