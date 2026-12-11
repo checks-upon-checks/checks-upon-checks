@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>/consult: a second opinion from other AI models, with the quotes checked | Checks Upon Checks</title>
-<meta name="description" content="A Claude Code skill. Claude packs your evidence and one prompt for other AI models, then checks every quote their answers rely on against your files.">
+<meta name="description" content="A Claude Code skill. Claude packs your evidence and one prompt for other AI models, then checks the quotes their answers cite against your files.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
@@ -104,8 +104,9 @@
   <div class="wrap hero">
     <h1>Ask other AI models. Then check what they quote.</h1>
     <p class="lede">/consult is a skill for Claude Code. When a decision is hard, Claude packs your evidence and one
-      prompt for other AI models you already use. When their answers come back, it checks every quote they rely on
-      against your files and shows you which answer the evidence supports.</p>
+      prompt for other AI models you already use. When their answers come back, it checks the quotes they cite
+      against your files, tells you which it could not check, and shows which claims your files support and which they
+      contradict.</p>
 
     <div class="exhibit" role="figure" aria-labelledby="exhibit-title">
       <h2 id="exhibit-title">From the worked example that ships with /consult</h2>
@@ -122,15 +123,16 @@
       <h2 class="sec">How a consult goes</h2>
       <ol class="steps">
         <li>Type <code>/consult</code> and the decision you are stuck on. One question per consult.</li>
-        <li>Claude gathers one to six evidence files, writes one prompt, checks both for credential patterns and
-          the private names you list, and reads every file itself. You get two paths: the attachments folder and the
+        <li>Claude gathers one to six evidence files, writes one prompt, scans the prompt, the file names and the text files for
+          known credential patterns and the private names you list, and reads every file itself. You get two paths: the attachments folder and the
           prompt.</li>
         <li>You paste the same prompt into a new chat in each AI app you choose, attach the files, and download each
           answer to your Downloads folder.</li>
-        <li>Claude files each answer byte for byte and checks every quote the answers rely on, word for word, against
-          the files they cite.</li>
-        <li>It shows you each recommendation, any quote that was not found, where the answers differ and which side
-          your files support, and the cheapest test of the assumption they rest on.</li>
+        <li>Claude copies each answer file byte for byte and verifies the copy, then checks the quotes the answers
+          cite, word for word after evening out spacing and quote marks, against the files they cite, and reports any it could not check.</li>
+        <li>It shows you each recommendation and any quote that was not found. With two or more answers, it shows where
+          they differ and what your files support on each point; if they share an assumption, it names it with a cheap
+          way to test it.</li>
       </ol>
     </div>
   </section>
@@ -138,10 +140,10 @@
   <section>
     <div class="wrap">
       <h2 class="sec">Why check the quotes</h2>
-      <p>An answer from another model is a hypothesis until its claims are found in the files it was given. Two
-        models agreeing is weak evidence, because models often share a mistake. Where they differ is where /consult
+      <p>/consult treats each answer from another model as a hypothesis and checks its claims against the files it was
+        given. Two models agreeing is weak evidence, because models can share a mistake. Where they differ is where /consult
         looks first.</p>
-      <p>The check matches text, not meaning: a reworded quote shows as not found, and a found quote can still be
+      <p>The check matches text, not meaning: a reworded quote is not found, and a found quote can still be
         used to claim something the file does not say. Claude reads each claim beside its quote for that.</p>
     </div>
   </section>
@@ -165,7 +167,8 @@
     <div class="wrap">
       <div class="buy" id="buy">
         <h2 class="sec">Get /consult</h2>
-        <p>A one-time purchase: a zip you install once with a single command, then a dry run to try it.</p>
+        <p>A one-time purchase: a zip. Unzip it, run the one-time install command and the self-test, then start a new Claude
+          Code session and type /consult dry run.</p>
         <a class="button" href="#buy" aria-disabled="true" role="link">On sale soon</a>
       </div>
     </div>
@@ -174,8 +177,8 @@
   <section>
     <div class="wrap">
       <h2 class="sec">Free: grokbot-x-research</h2>
-      <p>Grok searches X for what people have built or measured on your question; Claude opens the source behind
-        each find and tells you which hold up. Install it from the
+      <p>Grok searches X for what people have built or measured on your question; Claude checks the finds whose sources it
+        can open, tells you which hold up, and flags anything it could not verify. Install it from the
         <a href="https://github.com/checks-upon-checks/checks-upon-checks">Checks Upon Checks repository</a>.</p>
     </div>
   </section>
