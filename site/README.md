@@ -1,3 +1,3 @@
 # site
 
-The landing pages for checksuponchecks.com live here (not built yet).
+The landing page for checksuponchecks.com: one static page, `index.html` (no build step). Not published yet.
