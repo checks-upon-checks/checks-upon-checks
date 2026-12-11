@@ -11,6 +11,12 @@
       "source": "./plugins/grokbot-x-research",
       "description": "Grok searches X for what people have built or measured on your question; Claude opens the source behind each find and tells you which hold up.",
       "version": "1.3.0"
+    },
+    {
+      "name": "revive-agents",
+      "source": "./plugins/revive-agents",
+      "description": "After an outage, finds the background helper agents whose work has not moved and, with one yes, restarts each in place: stop it first, then message the same agent.",
+      "version": "1.0.0"
     }
   ]
 }

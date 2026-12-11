@@ -1,0 +1,13 @@
+{
+  "name": "revive-agents",
+  "description": "After an outage, finds the background helper agents whose work has not moved and, with one yes, restarts each in place: stop it first, then message the same agent.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Checks Upon Checks",
+    "url": "https://github.com/checks-upon-checks"
+  },
+  "homepage": "https://checksuponchecks.com",
+  "repository": "https://github.com/checks-upon-checks/checks-upon-checks",
+  "license": "MIT",
+  "keywords": ["agent-skills", "subagents", "claude-code", "recovery", "outage"]
+}

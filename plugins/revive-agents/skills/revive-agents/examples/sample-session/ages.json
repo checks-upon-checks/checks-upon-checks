@@ -1,0 +1,19 @@
+{
+  "note": "Made-up helpers for the worked example and the self-test; no real run. --example copies the five files to a scratch folder, sets each file's last-change time this many minutes before now, adds a folder named agent-ex05.jsonl where a file should be, and compares them with an outage that began 30 minutes ago.",
+  "story": {
+    "outage": "The plan's usage limit ran out 30 minutes ago; it is back now.",
+    "ex01": "a helper this session started; still writing (changed 2 minutes ago)",
+    "ex02": "a helper this session started; no finished notice; silent since before the outage",
+    "ex03": "a helper this session started; no finished notice; silent since before the outage",
+    "ex04": "a helper this session started; its finished notice arrived before the outage",
+    "ex05": "an entry the check cannot judge (a folder where a file should be)",
+    "ex06": "a helper this session started; moving again on its own (changed 10 minutes ago)"
+  },
+  "minutesSinceLastChange": {
+    "agent-ex01.jsonl": 2,
+    "agent-ex02.jsonl": 42,
+    "agent-ex03.jsonl": 35,
+    "agent-ex04.jsonl": 90,
+    "agent-ex06.jsonl": 10
+  }
+}
