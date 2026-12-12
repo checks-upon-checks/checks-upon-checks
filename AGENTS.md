@@ -6,8 +6,8 @@ some free (this repo), some paid (a separate private repo). Sites: checks-upon-c
 ## The two repos, and why two
 
 - **This repo** becomes PUBLIC at launch: the site (`site/`), the free skills (`plugins/<skill>/`), and the Claude
-  Code install source (`.claude-plugin/marketplace.json`). It stays private until David says launch.
-- **`checks-upon-checks-paid`** stays private permanently. Paid skills never enter this repo, not even briefly:
+  Code install source (`.claude-plugin/marketplace.json`). It stayed private until launch.
+- **A separate private repo** holds the paid skills. Paid skills never enter this repo, not even briefly:
   once this repo is public, its whole history is public.
 
 ## Rules that bind every change here
@@ -19,7 +19,7 @@ some free (this repo), some paid (a separate private repo). Sites: checks-upon-c
    mutation proof, a dry run by a fresh agent in an empty folder, a cross-family (Codex) review, a claims pass on the
    README's factual sentences.
 3. **A skill born from client work needs a clean-origin check** before it is even a candidate.
-4. **Public and money acts need David's yes, each time:** making a repo public, publishing the site, creating Stripe
+4. **Public and money acts need the owner's yes, each time:** making a repo public, publishing the site, creating Stripe
    products or Payment Links, posting anywhere.
 5. Each plugin is one skill: `plugins/<name>/.claude-plugin/plugin.json` plus `plugins/<name>/skills/<name>/`.
    Add it to `.claude-plugin/marketplace.json`. Keep versions in step in both files.
@@ -33,4 +33,4 @@ some free (this repo), some paid (a separate private repo). Sites: checks-upon-c
 
 ## State
 
-The skill list and the launch checklist live in the private repo (`../checks-upon-checks-paid/docs/plan.md`).
+The skill list and the launch checklist live in the private repo.
