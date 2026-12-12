@@ -1,0 +1,18 @@
+# Checks Upon Checks
+
+> Skylark Creations LLC makes /consult, a Claude Code skill that checks quotes from other AI models against your
+> files. /consult costs $29, one-time, plus sales tax where it applies.
+
+/consult is a skill for Claude Code. When a decision is hard, Claude packs your evidence and one prompt for other AI
+models you already use. When their answers come back, it checks the quotes they cite against your files, tells you
+which it could not check, and shows which claims your files support and which they contradict.
+
+## Pages
+
+- [/consult landing page in Markdown](https://checksuponchecks.com/index.md): an abridged worked example, the
+  workflow, requirements, checks, questions and refund terms
+- [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01): Stripe checkout; a zip download follows
+
+## Contact
+
+- [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com): questions and refunds (within 14 days, no questions)

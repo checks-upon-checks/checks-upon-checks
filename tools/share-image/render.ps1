@@ -1,0 +1,20 @@
+# Renders tools/share-image/og.html to site/og.png at 1200x630 with headless Chrome.
+# Usage (from anywhere): pwsh -File tools/share-image/render.ps1
+$ErrorActionPreference = 'Stop'
+$here = $PSScriptRoot
+$src = Join-Path $here 'og.html'
+$out = [IO.Path]::GetFullPath((Join-Path $here '..\..\site\og.png'))
+$chrome = @(
+  "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
+  "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",
+  "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
+) | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $chrome) { throw 'Chrome not found' }
+$url = 'file:///' + ($src -replace '\\', '/')
+$profile = Join-Path $env:TEMP ('og-render-' + [guid]::NewGuid())
+& $chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 `
+  --user-data-dir="$profile" --window-size=1200,630 --virtual-time-budget=3000 `
+  --screenshot="$out" $url 2>$null | Out-Null
+Remove-Item -Recurse -Force $profile -ErrorAction SilentlyContinue
+$f = Get-Item $out
+"wrote $($f.FullName) ($($f.Length) bytes)"
