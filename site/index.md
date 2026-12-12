@@ -102,4 +102,6 @@ paid, opening it again gives you a fresh button.
 Checks Upon Checks is made by Skylark Creations LLC (https://skylarkcreations.com/). Claude and Claude Code are
 products of Anthropic; this site and its skills are independent of Anthropic.
 
+Free skills: https://github.com/checks-upon-checks/checks-upon-checks
+
 Questions: hello@skylarkcreations.com

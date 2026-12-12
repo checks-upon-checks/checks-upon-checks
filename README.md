@@ -10,6 +10,7 @@ then checks the result at its source before you rely on it.
 | Skill | What it does |
 |---|---|
 | [grokbot-x-research](plugins/grokbot-x-research/skills/grokbot-x-research/README.md) | Grok searches X for what people have built or measured on your question; Claude opens the source behind each find and tells you which hold up. |
+| [revive-agents](plugins/revive-agents/skills/revive-agents/README.md) | After an outage, flags this session's unfinished helpers with unchanged records. With one approval, Claude rechecks each candidate, tries to stop those still eligible, and asks the same agent to resume after an accepted stop reply. |
 
 ## Install
 
@@ -18,13 +19,14 @@ In Claude Code:
 ```
 /plugin marketplace add checks-upon-checks/checks-upon-checks
 /plugin install grokbot-x-research@checks-upon-checks
+/plugin install revive-agents@checks-upon-checks
 ```
 
 Each skill's README also has a no-terminal install for the Claude desktop app's Code tab.
 
 ## Paid skills
 
-Coming at [checksuponchecks.com](https://checksuponchecks.com).
+[/consult](https://checksuponchecks.com) is on sale at checksuponchecks.com.
 
 ## License
 

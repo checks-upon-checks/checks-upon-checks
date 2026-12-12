@@ -1,6 +1,6 @@
 {
   "name": "revive-agents",
-  "description": "After an outage, finds the background helper agents whose work has not moved and, with one yes, restarts each in place: stop it first, then message the same agent.",
+  "description": "After an outage, flags this session's unfinished helpers with unchanged records. With one approval, Claude rechecks each candidate, tries to stop those still eligible, and asks the same agent to resume after an accepted stop reply.",
   "version": "1.0.0",
   "author": {
     "name": "Checks Upon Checks",

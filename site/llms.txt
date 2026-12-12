@@ -13,6 +13,11 @@ which it could not check, and shows which claims your files support and which th
   workflow, requirements, checks, questions and refund terms
 - [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01): Stripe checkout; a zip download follows
 
+## Optional
+
+- [Free skills on GitHub](https://github.com/checks-upon-checks/checks-upon-checks): the free Claude Code skills (MIT
+  License) and the source of this site
+
 ## Contact
 
 - [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com): questions and refunds (within 14 days, no questions)

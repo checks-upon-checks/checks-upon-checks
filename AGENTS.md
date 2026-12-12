@@ -5,10 +5,10 @@ some free (this repo), some paid (a separate private repo). Sites: checks-upon-c
 
 ## The two repos, and why two
 
-- **This repo** becomes PUBLIC at launch: the site (`site/`), the free skills (`plugins/<skill>/`), and the Claude
-  Code install source (`.claude-plugin/marketplace.json`). It stayed private until launch.
-- **A separate private repo** holds the paid skills. Paid skills never enter this repo, not even briefly:
-  once this repo is public, its whole history is public.
+- **This repo is public on GitHub:** the site (`site/`), the free skills (`plugins/<skill>/`), and the Claude Code
+  install source (`.claude-plugin/marketplace.json`).
+- **Paid skills are sold separately.** They never enter this repo, not even briefly: this repo is public, and so is
+  its whole history.
 
 ## Rules that bind every change here
 
@@ -29,8 +29,9 @@ some free (this repo), some paid (a separate private repo). Sites: checks-upon-c
 ```
 /plugin marketplace add checks-upon-checks/checks-upon-checks
 /plugin install grokbot-x-research@checks-upon-checks
+/plugin install revive-agents@checks-upon-checks
 ```
 
 ## State
 
-The skill list and the launch checklist live in the private repo.
+The public README lists the free skills.
