@@ -1,194 +1,163 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>/consult: a second opinion from other AI models, with the quotes checked | Checks Upon Checks</title>
 <meta name="description" content="A Claude Code skill. Claude packs your evidence and one prompt for other AI models, then checks the quotes their answers cite against your files.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400&family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --paper: #F3F6FA;
-    --sheet: #FFFFFF;
-    --ink: #14213D;
-    --ink-soft: #46526B;
-    --pencil: #2B59C3;
-    --miss: #B42318;
-    --rule: #C9D3E0;
-    --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
-    --mono: "Atkinson Hyperlegible Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: var(--sans); font-size: 1.125rem; line-height: 1.6;
-  }
-  a { color: var(--pencil); text-underline-offset: 0.18em; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; border-radius: 2px; }
-  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+:root{--paper:#F1F4F8;--sheet:#FFFFFF;--ink:#14213D;--ink-soft:#46526B;--rule:#C6D0DE;--pencil:#2B59C3;--pencil-dark:#1F449B;--miss:#B42318;
+--sans:"Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;--mono:"Atkinson Hyperlegible Mono",ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:112px;--r:3px;
+--shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(20,33,61,.35)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.125rem;line-height:1.6}
+a{color:var(--pencil);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--pencil);outline-offset:3px;border-radius:var(--r)}
+p{margin:0 0 var(--s4)}
+code{font-family:var(--mono);font-size:1em;background:var(--sheet);border:1px solid var(--rule);padding:0 .3em;border-radius:var(--r)}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);letter-spacing:-.01em}.brand span{color:var(--pencil)}
+.btn{display:inline-block;font:inherit;font-weight:600;background:var(--pencil);color:#fff;text-decoration:none;padding:14px 22px;border-radius:var(--r);border:0;line-height:1.3}
+.btn:hover{background:var(--pencil-dark)}
+.btn:focus-visible{outline-color:var(--ink)}
+.price{font-weight:600;margin:0 0 var(--s3)}
+.fine{color:var(--ink-soft);font-size:1rem;margin:var(--s3) 0 0}
+.mono{font-family:var(--mono)}
+/* the galley: a sheet of file text with checked quotes */
+.galley{background:var(--sheet);box-shadow:var(--shadow);border-radius:var(--r);margin:0;padding:var(--s5)}
+.galley figcaption{color:var(--ink-soft);font-size:1rem;margin:0;padding-top:var(--s4);border-top:1px solid var(--rule)}
+.galley .entry:first-of-type{border-top:0;padding-top:0}
+.entry{padding:var(--s4) 0;border-top:1px solid var(--rule)}
+.cite{margin:0 0 var(--s3);font-size:1.2rem;line-height:1.45}
+.who{display:block;font-size:1rem;color:var(--ink-soft);font-weight:600}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:1rem;margin:0 0 var(--s3)}
+.found .verdict{color:var(--pencil)}.miss .verdict{color:var(--miss)}
+.file{font-family:var(--mono);font-size:1rem;line-height:1.55;background:var(--paper);padding:var(--s3) var(--s4);margin:0;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid var(--rule)}
+.file .name{display:block;color:var(--ink-soft)}
+.file .ln{color:var(--ink-soft);margin-right:.8em;user-select:none}
+.file mark{background:none;color:inherit;text-decoration:underline 2px var(--pencil);text-underline-offset:3px}
+.struck{background:linear-gradient(var(--miss),var(--miss)) 0 58%/100% .13em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:strike .7s .5s cubic-bezier(.6,.1,.3,1) both}
+@keyframes strike{from{background-size:0 .13em}to{background-size:100% .13em}}
+.tick path{stroke-dasharray:24;stroke-dashoffset:0;animation:tick .45s .2s ease-out both}
+@keyframes tick{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.try{font-size:1rem;color:var(--ink-soft);margin:var(--s4) 0 0}
+@media (prefers-reduced-motion:reduce){.struck,.tick path{animation:none}}
+/* sections */
+section{padding:var(--s7) 0;border-top:1px solid var(--rule)}
+h2{font-size:1.6rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 var(--s4)}
+h3{font-size:1.15rem;margin:0 0 var(--s2)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:var(--s5)}
+ol.steps li{display:grid;grid-template-columns:3rem 1fr;gap:var(--s3)}
+ol.steps .n{font-family:var(--mono);color:var(--pencil);font-size:1rem;padding-top:.2rem}
+ol.steps b{display:block}
+ul.plain{padding-left:1.2rem;margin:0 0 var(--s4)}ul.plain li{margin:0 0 var(--s2)}
+details{border-top:1px solid var(--rule);padding:var(--s3) 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;padding:var(--s2) 0}
+details p{margin:var(--s2) 0 var(--s3)}
+.final{background:var(--ink);color:#fff;padding:var(--s7) var(--s5);border-radius:var(--r)}
+.final h2{color:#fff}.final p{color:#DCE3EE}
+.final .btn{background:#fff;color:var(--ink)}.final .btn:hover{background:#E4EAF3}
+.final .btn:focus-visible{outline-color:#fff}
+footer{padding:var(--s7) 0;color:var(--ink-soft);font-size:1rem;border-top:1px solid var(--rule)}
+footer p{margin:0 0 var(--s2)}
 
-  header.site { padding: 1.5rem 0; }
-  header.site .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .brand { font-weight: 800; text-decoration: none; color: var(--ink); letter-spacing: -0.01em; }
-  .brand span { color: var(--pencil); }
-
-  .hero { padding-top: 3rem; padding-bottom: 2rem; }
-  h1 {
-    font-size: clamp(2.25rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.025em;
-    font-weight: 800; margin: 0 0 1.25rem; max-width: 16ch;
-  }
-  .lede { font-size: 1.25rem; color: var(--ink-soft); max-width: 36em; margin: 0 0 2.5rem; }
-
-  /* The exhibit: one quote, checked against the file it cites. */
-  .exhibit {
-    background: var(--sheet); border: 1px solid var(--rule); border-left: 6px solid var(--pencil);
-    padding: 1.5rem 1.5rem 1.25rem; margin: 0 0 1rem;
-  }
-  .exhibit h2 { font-size: 1rem; font-weight: 600; color: var(--ink-soft); margin: 0 0 0.75rem; }
-  .claim { font-size: 1.35rem; line-height: 1.4; margin: 0 0 0.25rem; }
-  .struck { position: relative; white-space: nowrap; }
-  .struck::after {
-    content: ""; position: absolute; left: -0.1em; right: -0.1em; top: 55%; height: 0.14em;
-    background: var(--miss); transform-origin: left center; transform: scaleX(1) rotate(-1.5deg);
-    animation: strike 0.7s 0.6s cubic-bezier(.6,.1,.3,1) both;
-  }
-  @keyframes strike { from { transform: scaleX(0) rotate(-1.5deg); } to { transform: scaleX(1) rotate(-1.5deg); } }
-  @media (prefers-reduced-motion: reduce) { .struck::after { animation: none; } }
-  .verdict { color: var(--miss); font-weight: 600; margin: 0 0 1.25rem; }
-  .file { font-family: var(--mono); font-size: 0.95rem; line-height: 1.55; background: var(--paper); padding: 0.9rem 1rem; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .file .name { display: block; color: var(--ink-soft); margin-bottom: 0.35rem; }
-  .file .ln { color: var(--ink-soft); user-select: none; margin-right: 0.75em; }
-  .caption { font-size: 0.95rem; color: var(--ink-soft); margin: 0 0 3rem; }
-
-  section { padding: 2.5rem 0; border-top: 1px solid var(--rule); }
-  h2.sec { font-size: 1.6rem; letter-spacing: -0.015em; line-height: 1.2; margin: 0 0 1rem; }
-  ol.steps { padding-left: 1.4rem; margin: 0; }
-  ol.steps li { margin: 0 0 0.75rem; padding-left: 0.3rem; }
-  ol.steps li::marker { color: var(--pencil); font-weight: 800; }
-  ul.plain { padding-left: 1.2rem; margin: 0; }
-  ul.plain li { margin: 0 0 0.6rem; }
-  p { margin: 0 0 1rem; max-width: 40em; }
-
-  .buy { background: var(--ink); color: #FFFFFF; padding: 2rem 1.5rem; margin: 0.5rem 0 0; }
-  .buy h2 { color: #FFFFFF; margin-top: 0; }
-  .buy p { color: #D9E0EC; }
-  .buy .button {
-    display: inline-block; font: inherit; font-weight: 600; padding: 0.8rem 1.4rem; border: 0;
-    background: #FFFFFF; color: var(--ink); text-decoration: none;
-  }
-  .buy .button[aria-disabled="true"] { background: #3A4866; color: #D9E0EC; cursor: not-allowed; }
-
-  code { font-family: var(--mono); font-size: 0.92em; background: var(--sheet); border: 1px solid var(--rule); padding: 0.05em 0.3em; }
-  footer { padding: 2.5rem 0 3rem; color: var(--ink-soft); font-size: 0.95rem; border-top: 1px solid var(--rule); }
-
-  @media (max-width: 34rem) {
-    body { font-size: 1.0625rem; }
-    .exhibit { padding: 1.1rem 1rem 1rem; }
-    .claim { font-size: 1.15rem; }
-    .struck { white-space: normal; }
-  }
-</style>
-</head>
-<body>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="/">Checks <span>Upon</span> Checks</a>
-    <a href="https://github.com/checks-upon-checks/checks-upon-checks">Free skills on GitHub</a>
-  </div>
-</header>
-
-<main>
-  <div class="wrap hero">
+.wrap{max-width:72rem;margin:0 auto;padding:0 var(--s5)}
+header.site{padding:var(--s5) 0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s8);align-items:start;padding-top:var(--s6);padding-bottom:var(--s8)}
+h1{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.06;letter-spacing:-.025em;font-weight:800;margin:0 0 var(--s5)}
+.lede{color:var(--ink-soft);font-size:1.2rem;margin:0 0 var(--s6);max-width:30em}
+.strip{display:none}
+section .wrap{max-width:46rem}
+section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
+@media (max-width:52rem){.hero{grid-template-columns:1fr;gap:var(--s6);padding-top:var(--s3)}section .wrap.two{grid-template-columns:1fr}}
+@media (max-width:34rem){body{font-size:1.0625rem}header.site{padding:var(--s4) 0}h1{font-size:2.05rem;margin-bottom:var(--s4)}.lede{font-size:1.0625rem;margin-bottom:var(--s4)}.strip{display:block;font-size:1rem;margin:0 0 var(--s4);padding:var(--s2) var(--s3);background:var(--sheet);border-left:3px solid var(--miss)}.strip b{color:var(--miss)}.galley{padding:var(--s4)}.cite{font-size:1.1rem}}
+</style></head><body><header class="site"><div class="wrap"><a class="brand" href="/">Checks <span>Upon</span> Checks</a></div></header>
+<main><div class="wrap hero">
+  <div>
     <h1>Ask other AI models. Then check what they quote.</h1>
     <p class="lede">/consult is a skill for Claude Code. When a decision is hard, Claude packs your evidence and one
       prompt for other AI models you already use. When their answers come back, it checks the quotes they cite
       against your files, tells you which it could not check, and shows which claims your files support and which they
       contradict.</p>
-
-    <div class="exhibit" role="figure" aria-labelledby="exhibit-title">
-      <h2 id="exhibit-title">From the worked example that ships with /consult</h2>
-      <p class="claim">One answer recommends cutting the price, citing <span class="struck">“most cancellations mention the price”</span>.</p>
-      <p class="verdict">MISS: those words are not in the file it cites.</p>
-      <pre class="file"><span class="name">02-support-messages.md</span><span class="ln">14</span>Total messages in the period: 8. By main topic: price 3 (users 2, 6, 8); checklist or setup 5 (users 1, 3, 4, 5, 7).</pre>
-    </div>
-    <p class="caption">The example is made up and planted on purpose. Type <code>/consult dry run</code> after
-      installing to watch Claude find it.</p>
+    <p class="strip" aria-hidden="true"><span class="struck">“most cancellations mention the price”</span> <b>MISS: those words are not in the file it cites.</b></p>
+    <div class="buyblock">
+  <p class="price">$29, one-time, plus sales tax where it applies.</p>
+  <a class="btn" href="https://buy.stripe.com/9B67sE1rVam75vK50QdnW01">Buy /consult for $29</a>
+  <p class="fine">Refund within 14 days, no questions. A zip download. The script is tested on Apple silicon Macs, Windows and Linux.</p>
+</div>
   </div>
-
-  <section>
-    <div class="wrap">
-      <h2 class="sec">How a consult goes</h2>
-      <ol class="steps">
-        <li>Type <code>/consult</code> and the decision you are stuck on. One question per consult.</li>
-        <li>Claude gathers one to six evidence files, writes one prompt, scans the prompt, the file names and the text files for
-          known credential patterns and the private names you list, and reads every file itself. You get two paths: the attachments folder and the
-          prompt.</li>
-        <li>You paste the same prompt into a new chat in each AI app you choose, attach the files, and download each
-          answer to your Downloads folder.</li>
-        <li>Claude copies each answer file byte for byte and verifies the copy, then checks the quotes the answers
-          cite, word for word after evening out spacing and quote marks, against the files they cite, and reports any it could not check.</li>
-        <li>It shows you each recommendation and any quote that was not found. With two or more answers, it shows where
-          they differ and what your files support on each point; if they share an assumption, it names it with a cheap
-          way to test it.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 class="sec">Why check the quotes</h2>
-      <p>/consult treats each answer from another model as a hypothesis and checks its claims against the files it was
-        given. Two models agreeing is weak evidence, because models can share a mistake. Where they differ is where /consult
-        looks first.</p>
-      <p>The check matches text, not meaning: a reworded quote is not found, and a found quote can still be
-        used to claim something the file does not say. Claude reads each claim beside its quote for that.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 class="sec">What you need</h2>
-      <ul class="plain">
-        <li>Claude Code on your own computer: the Claude desktop app’s Code tab in a Local session, or Claude Code in
-          a terminal.</li>
-        <li>Node.js 18 or newer.</li>
-        <li>One or more other AI chat apps you already use that accept file attachments. Claude never signs in to
-          them; you paste and download.</li>
-      </ul>
-      <p>Whatever you upload goes to the companies that run those apps. The built-in scan looks for a fixed list of
-        credential patterns and the names you list; it is an aid, not a guarantee. You choose what to upload.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="buy" id="buy">
-        <h2 class="sec">Get /consult</h2>
-        <p>A one-time purchase: a zip. Unzip it, run the one-time install command and the self-test, then start a new Claude
-          Code session and type /consult dry run.</p>
-        <a class="button" href="#buy" aria-disabled="true" role="link">On sale soon</a>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2 class="sec">Free: grokbot-x-research</h2>
-      <p>Grok searches X for what people have built or measured on your question; Claude checks the finds whose sources it
-        can open, tells you which hold up, and flags anything it could not verify. Install it from the
-        <a href="https://github.com/checks-upon-checks/checks-upon-checks">Checks Upon Checks repository</a>.</p>
-    </div>
-  </section>
+  <figure class="galley " aria-labelledby="ex-cap">
+  <div class="entry found">
+    <p class="cite"><span class="who">Answer A cites</span>“new onboarding checklist shipped the same day”</p>
+    <p class="verdict"><svg class="tick" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15 L17 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> FOUND in the file it cites</p>
+    <pre class="file"><span class="name">01-weekly-numbers.csv</span><span class="ln" aria-hidden="true">6</span>2026-08-31,219,17,7.8%,12,price raised to 12 on 2026-08-31; <mark>new onboarding checklist shipped the same day</mark></pre>
+  </div>
+  <div class="entry miss">
+    <p class="cite"><span class="who">Answer B cites</span><span class="struck">“most cancellations mention the price”</span></p>
+    <p class="verdict"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg> MISS: those words are not in the file it cites.</p>
+    <pre class="file"><span class="name">02-support-messages.md</span><span class="ln" aria-hidden="true">14</span>Total messages in the period: 8. By main topic: price 3 (users 2, 6, 8); checklist or setup 5 (users 1, 3, 4, 5, 7).</pre>
+  </div>
+  <figcaption id="ex-cap">From the worked example that ships with /consult. The example is made up, and one quote is planted on purpose. Type <code>/consult dry run</code> after installing to watch Claude find it.</figcaption>
+</figure>
+</div>
+<section id="how"><div class="wrap">
+  <h2>How a consult goes</h2>
+  <ol class="steps">
+    <li><span class="n" aria-hidden="true">01</span><div><b>Ask.</b> Type <code>/consult</code> and the decision you are stuck on. Claude gathers one to six evidence files and writes one prompt.</div></li>
+    <li><span class="n" aria-hidden="true">02</span><div><b>Paste.</b> You paste the same prompt into a new chat in each AI app you choose, attach the files, and download each answer to your Downloads folder.</div></li>
+    <li><span class="n" aria-hidden="true">03</span><div><b>Check.</b> Claude checks the quotes the answers rely on against the files they cite, and shows you what each answer recommends, any quote it could not find or check, and where the answers differ.</div></li>
+  </ol>
+</div></section>
+<section><div class="wrap">
+  <h2>When to use it</h2>
+  <p>When a decision is about to rest on one model’s reading: a spend, keep or kill call, a design that failed review twice, a number still flat after two fixes. If the code, the data or a search can answer it, it is not a consult.</p>
+  <p>Two models agreeing is weak evidence, because models can share a mistake. Where they differ is where /consult looks first.</p>
+  <p>The check matches text, not meaning: a reworded quote is not found, and a found quote can still be used to claim something the file does not say. Claude reads each claim beside its quote for that.</p>
+</div></section>
+<section><div class="wrap two">
+  <div><h2>What you get</h2>
+  <p>A zip with the skill: its instructions, one script with its own self-test, and a made-up worked example.</p>
+  <p>Install once: unzip it, run the install command and the self-test, or paste the prompt from its README into Claude Code.</p></div>
+  <div><h2>What you need</h2>
+  <ul class="plain"><li>Claude Code on your own computer: the Claude desktop app’s Code tab in a Local session, or Claude Code in a terminal.</li>
+  <li>Node.js 18 or newer.</li>
+  <li>One or more other AI chat apps you already use that accept file attachments.</li></ul></div>
+</div></section>
+<section><div class="wrap">
+  <h2>How it was checked</h2>
+  <p>At release, the skill’s self-test passed 179 of 179 checks.</p>
+  <p>A reviewer from another AI company, OpenAI’s Codex, reviewed the package in eight rounds; the last found no release blockers. A further round covered macOS.</p>
+  <p>During those eight rounds, fresh Claude agents ran the worked example and reported what in the instructions confused them.</p>
+  <p>The install, self-test and dry-run commands pass automated tests on macOS (Apple silicon), Windows and Linux. Claude Code has run the whole worked example on Windows, and on a Mac in an automated run.</p>
+</div></section>
+<section><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>What gets uploaded, and where?</summary>
+    <p>The files you attach and the prompt you paste into each chat app go to the company that runs that app. You choose what to attach.</p>
+    <p>The /consult script itself makes no network calls; Claude reads the files in your Claude Code session, as it reads any file.</p>
+    <p>Before handing anything over, Claude reads the attachments and the prompt in full and runs a scan for known credential patterns and the names you list. The scan can miss sensitive material.</p></details>
+  <details><summary>Which AI apps does it work with?</summary>
+    <p>Use a chat app that can read the evidence files you attach and whose replies you can download as Markdown or copy into a plain-text file. Ideally at least one comes from a different company than the model whose work is in question. You use the apps yourself; Claude never signs in to them.</p></details>
+  <details><summary>Which computers?</summary>
+    <p>Claude Code on your own computer with Node.js 18 or newer. The script is tested on Apple silicon Macs, Windows and Linux; the whole worked example has run in Claude Code on Windows and in an automated run on an Apple silicon Mac.</p></details>
+  <details><summary>Can I get a refund?</summary>
+    <p>Refund within 14 days, no questions. To ask for one, email <a href="mailto:hello@skylarkcreations.com">hello@skylarkcreations.com</a> with your receipt.</p></details>
+  <details><summary>How do I get it after paying?</summary>
+    <p>Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and while your order shows as paid, opening it again gives you a fresh button.</p></details>
+  <details><summary>Who makes it?</summary>
+    <p>Checks Upon Checks is made by Skylark Creations LLC. Claude and Claude Code are products of Anthropic; this site and its skills are independent of Anthropic.</p></details>
+</div></section>
+<section><div class="wrap">
+  <div class="final">
+    <h2>Get /consult</h2>
+    <p>$29, one-time, plus sales tax where it applies. Refund within 14 days, no questions.</p>
+    <a class="btn" href="https://buy.stripe.com/9B67sE1rVam75vK50QdnW01">Buy /consult for $29</a>
+  </div>
+</div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>Checks Upon Checks is made by Skylark Creations LLC. Claude and Claude Code are products of Anthropic; this
-      site and its skills are independent of Anthropic.</p>
-  </div>
-</footer>
-</body>
-</html>
+<footer><div class="wrap">
+  <p>Checks Upon Checks is made by Skylark Creations LLC.</p>
+  <p>Questions: <a href="mailto:hello@skylarkcreations.com">hello@skylarkcreations.com</a></p>
+</div></footer>
+</body></html>
