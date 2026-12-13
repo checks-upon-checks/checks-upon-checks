@@ -9,7 +9,7 @@ then checks the result at its source before you rely on it.
 
 | Skill | What it does |
 |---|---|
-| [grokbot-x-research](plugins/grokbot-x-research/skills/grokbot-x-research/README.md) | Grok searches X for what people have built or measured on your question; Claude opens the source behind each find and tells you which hold up. |
+| [grokbot-x-research](plugins/grokbot-x-research/skills/grokbot-x-research/README.md) | Claude writes a prompt asking Grok to search X for what people have built or measured on your question, then checks Grok's finds against the source pages it can open and tells you which hold up and which stay unchecked. |
 | [revive-agents](plugins/revive-agents/skills/revive-agents/README.md) | After an outage, flags this session's unfinished helpers with unchanged records. With one approval, Claude rechecks each candidate, tries to stop those still eligible, and asks the same agent to resume after an accepted stop reply. |
 
 ## Install

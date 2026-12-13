@@ -1,8 +1,8 @@
 # grokbot-x-research
 
-Ask a question, and Grok searches X for what people have actually built or measured about it. Claude then opens
-the source behind each find that has one (the paper, the code, the write-up) and tells you which finds the source
-supports and which it does not.
+Ask a question, and Claude writes a prompt asking Grok to search X for what people have built or measured about it.
+Claude then checks Grok's finds against the source pages it can open (the paper, the code, the write-up) and tells you
+which finds those pages support and which stay unchecked.
 
 ## What you need
 
