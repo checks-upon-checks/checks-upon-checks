@@ -22,11 +22,12 @@ paste the prompt yourself.
 - Claude writes the prompt for Grok to a file, `PROMPT.txt`. You paste it into Grok yourself and paste Grok's answer
   back. The skill does not log in to X or Grok and does not submit the prompt for you.
 - To check finds, the skill's script (`skills/grokbot-x-research/scripts/grok-result.mjs`, plain Node.js with no
-  packages to install) makes GET requests to source URLs taken from Grok's answer, and follows redirects. Which
-  sources it requests, and how it paces and stops, are set out in `SKILL.md` and the script.
-- By default it saves the prompts, Grok's replies, the fetched source pages and a history of links already reported
-  in `grokbot-x-research` in your home folder; set `GROKBOT_HOME` to use another folder. Replies and pages can contain
-  people's names or X handles.
+  packages to install) makes GET requests to primary URLs from Grok's answer. It can also fetch derived GitHub URLs
+  and repositories named by fetched sources, and it follows permitted redirects. Which sources it requests, and how
+  it paces and stops, are set out in `SKILL.md` and the script.
+- The skill saves prompts, replies, fetched pages and a URL history under `grokbot-x-research` in your home folder by
+  default; set `GROKBOT_HOME` to use another folder. The history also keeps unchecked X post URLs and URLs Grok
+  rejected. Replies and pages can contain people's names or X handles.
 - The prompt goes to Grok, so keep names of clients, people or anything private out of your question.
 
 The full guide, with a worked example: [skills/grokbot-x-research/README.md](skills/grokbot-x-research/README.md).
