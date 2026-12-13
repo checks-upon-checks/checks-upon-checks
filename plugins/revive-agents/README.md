@@ -1,0 +1,35 @@
+# revive-agents
+
+After an outage (your plan's usage limit ran out, tokens were exhausted, the connection dropped), Claude Code's
+background helper agents can stay silent instead of picking up again. This skill flags the readable helper records
+whose last-modified time is at or before the outage start you give. After one yes from you, Claude re-checks each
+listed helper, tries to stop those still eligible, and, when the stop reply is accepted, asks each to resume from its
+own record, using the same helper id.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add checks-upon-checks/checks-upon-checks
+/plugin install revive-agents@checks-upon-checks
+```
+
+Then start a new Claude Code session and type `/revive-agents dry run` to try it on six made-up helpers. You need
+Node.js 18 or newer.
+
+## What it runs, sends and fetches
+
+- The skill's script (`skills/revive-agents/scripts/liveness.mjs`, plain Node.js with no packages to install) scans
+  the names, sizes and last-modified times of the helper record files in your Claude Code project data folder, without
+  opening those records. For comparison, the script reads the file supplied to `compare --snapshot` and validates its
+  format and folder path.
+- The script makes no network requests.
+- Its snapshot command creates one new file and refuses to overwrite an existing one. The dry run and the self-test
+  write scratch files.
+- Claude may read the last lines of a helper's record when judging whether it is stalled. It stops and messages only
+  helpers this session started, with Claude Code's own tools, after your one yes.
+- The plugin has no code that sends anything to Checks Upon Checks.
+
+The full guide, with its limits: [skills/revive-agents/README.md](skills/revive-agents/README.md). Released under the
+MIT License.
