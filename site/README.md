@@ -4,7 +4,8 @@ The landing page for checksuponchecks.com: one static page, `index.html` (no bui
 fonts self-hosted in `fonts/` (SIL Open Font License, licence files beside them). Its Buy buttons link to the /consult
 checkout on Stripe.
 
-Also served: `index.md` (the page as Markdown, for AI agents), `llms.txt`, `robots.txt`, `sitemap.xml` and `og.png`
+Also served: `privacy.html` (the privacy page, linked from the footer; same style and analytics as the landing page),
+`index.md` (the page as Markdown, for AI agents), `llms.txt`, `robots.txt`, `sitemap.xml` and `og.png`
 (the share image, rendered from `../tools/share-image/og.html` by `../tools/share-image/render.ps1`).
 
 The page loads PostHog with in-memory persistence (no cookie, no local storage). Its events: `$pageview`,
