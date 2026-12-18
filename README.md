@@ -22,7 +22,7 @@ In Claude Code:
 /plugin install revive-agents@checks-upon-checks
 ```
 
-Each skill's README also has a no-terminal install for the Claude desktop app's Code tab.
+Each skill's README also has steps to install it by hand from a copy of this repository.
 
 ## Paid skills
 

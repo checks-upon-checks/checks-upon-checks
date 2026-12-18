@@ -21,25 +21,40 @@ same helper id.
 /plugin install revive-agents@checks-upon-checks
 ```
 
-Then start a new Claude Code session and type `/revive-agents dry run` to try it. To check the install, ask Claude
-to run the revive-agents self-test; its last line should start `self-test: N of N passed`, with the two numbers the
-same (it may add "K skipped" and why, for checks your computer cannot run).
+Then start a new Claude Code session, type `/revive`, choose revive-agents from the list that appears, and add
+`dry run` to try it. To check the install, ask Claude to run `node` on the installed skill's `scripts/liveness.mjs` with
+`--self-test`; its last line should start `self-test: N of N passed`, with the two numbers the same (it may add
+"K skipped" and why, for checks your computer cannot run).
 
-**Or by hand,** from a copy of the public repository (`git clone https://github.com/checks-upon-checks/checks-upon-checks`,
-or download it from GitHub as a zip and unzip it). The skill is the folder `plugins/revive-agents/skills/revive-agents`
-inside it, with `SKILL.md` directly inside. Copy that folder to `.claude/skills/revive-agents` in your home folder;
-if a folder of that name is already there, move the old one somewhere else first. Then open a terminal (Terminal on a
-Mac, PowerShell on Windows) in the copied `revive-agents` folder and run:
+**Or by hand,** from a copy of the public repository that contains the folder `plugins/revive-agents/skills/revive-agents`
+(for example from `git clone https://github.com/checks-upon-checks/checks-upon-checks`; a downloaded ZIP must be
+extracted first). Open a terminal in the folder that holds `plugins` and run these lines one at a time. If a
+`revive-agents` folder is already in `.claude/skills`, move it somewhere else first.
 
-```
+**Mac (Terminal)**
+
+```sh
+mkdir -p "$HOME/.claude/skills"
+cp -R plugins/revive-agents/skills/revive-agents "$HOME/.claude/skills/"
+cd "$HOME/.claude/skills/revive-agents"
 node scripts/liveness.mjs --self-test
 ```
 
-Start Claude Code again so it sees the skill.
+**Windows (PowerShell)**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse plugins\revive-agents\skills\revive-agents "$HOME\.claude\skills\"
+cd "$HOME\.claude\skills\revive-agents"
+node scripts/liveness.mjs --self-test
+```
+
+Then start a new Claude Code session so it sees the skill.
 
 ## Use it
 
-After an outage, type `/revive-agents` in the Claude Code session that started the helpers, and tell Claude roughly
+After an outage, type `/revive`, choose revive-agents from the list that appears, in the Claude Code session that
+started the helpers, and tell Claude roughly
 when the outage began, if you know.
 
 1. The check uses each helper record's size and last-modified time, never its contents. It marks a readable record
@@ -83,7 +98,7 @@ same rules, asks you whether to restart that one helper. The exact steps are in 
 
 ## A worked example
 
-Type `/revive-agents dry run`. It uses six made-up helpers in `examples/sample-session/`, after a made-up outage that
+Type `/revive`, choose revive-agents from the list, and add `dry run`. It uses six made-up helpers in `examples/sample-session/`, after a made-up outage that
 began 30 minutes ago:
 
 - `ex01` was modified 2 minutes ago and `ex06` 10 minutes ago: **CHANGED**, so they are left alone.

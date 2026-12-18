@@ -15,7 +15,8 @@ In Claude Code:
 /plugin install revive-agents@checks-upon-checks
 ```
 
-Then start a new Claude Code session and type `/revive-agents dry run` to try it on six made-up helpers. You need
+Then start a new Claude Code session, type `/revive`, choose revive-agents from the list that appears, and add
+`dry run` to try it on six made-up helpers. You need
 Node.js 18 or newer.
 
 ## What it runs, sends and fetches

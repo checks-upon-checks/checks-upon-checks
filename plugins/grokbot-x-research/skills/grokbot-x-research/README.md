@@ -14,54 +14,51 @@ which finds those pages support and which stay unchecked.
 
 ## Install (once)
 
-**Easiest: let Claude do it.** Save `grokbot-x-research.zip` in your Downloads folder. Open the Claude desktop app, go
-to the **Code** tab, open any folder, and paste this:
+**From the Checks Upon Checks marketplace.** In Claude Code, type these two lines, one at a time:
 
-> First run `node --version`. If Node.js is missing or older than 18, stop and tell me to install the LTS version
-> from nodejs.org, then I'll ask you again. Otherwise, please install the Claude Code skill in my Downloads folder,
-> grokbot-x-research.zip. Unzip it so the folder ends up
-> at .claude/skills/grokbot-x-research in my home folder (create .claude/skills if it is missing; do not overwrite an
-> existing copy without asking me). Then run `node` on its scripts/grok-result.mjs with `--self-test` and tell me the
-> last line it prints.
+```
+/plugin marketplace add checks-upon-checks/checks-upon-checks
+/plugin install grokbot-x-research@checks-upon-checks
+```
 
-Claude will ask permission before running commands; say yes. The last line should end `self-test: 70 of 70 passed`.
-Then start a new Code session and type `/grokbot-x-research dry run` to try it.
+Then start a new Claude Code session, type `/grokbot`, choose grokbot-x-research from the list that appears, and add
+`dry run` to try it (it needs internet access). To check the install, ask Claude to run `node` on the installed skill's
+`scripts/grok-result.mjs` with `--self-test`; its last line should read `self-test: N of N passed`, with the two numbers
+the same.
 
-**Or by hand:**
+**Or by hand,** from a copy of the public repository that contains the folder
+`plugins/grokbot-x-research/skills/grokbot-x-research` (for example from
+`git clone https://github.com/checks-upon-checks/checks-upon-checks`; a downloaded ZIP must be extracted first). Open a
+terminal in the folder that holds `plugins` and run these lines one at a time. If a `grokbot-x-research` folder is
+already in `.claude/skills`, move it somewhere else first.
 
-Put the `grokbot-x-research` folder you were given in your Downloads folder (unzip it first if it came as a zip).
-Then open Terminal (Mac) or PowerShell (Windows) and run these lines one at a time. If your Downloads folder is
-somewhere else, use its full path in the `cd` line.
-
-**Mac**
+**Mac (Terminal)**
 
 ```sh
-cd ~/Downloads
-mkdir -p ~/.claude/skills
-cp -R grokbot-x-research ~/.claude/skills/
-node ~/.claude/skills/grokbot-x-research/scripts/grok-result.mjs --self-test
+mkdir -p "$HOME/.claude/skills"
+cp -R plugins/grokbot-x-research/skills/grokbot-x-research "$HOME/.claude/skills/"
+cd "$HOME/.claude/skills/grokbot-x-research"
+node scripts/grok-result.mjs --self-test
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-cd "$HOME\Downloads"
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse grokbot-x-research "$HOME\.claude\skills\"
-node "$HOME\.claude\skills\grokbot-x-research\scripts\grok-result.mjs" --self-test
+New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse plugins\grokbot-x-research\skills\grokbot-x-research "$HOME\.claude\skills\"
+cd "$HOME\.claude\skills\grokbot-x-research"
+node scripts/grok-result.mjs --self-test
 ```
 
-The last line should end `self-test: 70 of 70 passed`. Then start Claude Code (type `claude` in a terminal) so it sees the skill; if it was already open, close it and
-open it again.
+Then start a new Claude Code session so it sees the skill.
 
-The skill keeps its files in one folder, `grokbot-x-research` in your home folder: the prompts, Grok's replies,
-the saved source pages, and a list of links already reported, which the next prompt asks Grok to leave out. To keep them somewhere
-else, set the environment variable `GROKBOT_HOME` to that folder's full path.
+The skill keeps its files in one folder, `grokbot-x-research` in your home folder. To keep them somewhere else, set the
+environment variable `GROKBOT_HOME` to that folder's full path.
 
 ## Use it
 
-1. **Start with your question.** In Claude Code, type `/grokbot-x-research` followed by the question you want
-   answered. One subject per run: if your question covers several, Claude suggests separate runs and offers the most
+1. **Start with your question.** In Claude Code, type `/grokbot`, choose grokbot-x-research from the list that appears,
+   and add the question you want answered. One subject per run: if your question covers several, Claude suggests separate runs and offers the most
    important first.
 2. Claude writes a prompt for Grok and gives you the path of a file, `PROMPT.txt`. Open it, copy all of it, and
    paste it into a **new** Grok chat.
@@ -87,7 +84,8 @@ private out of your question, or ask Claude to generalise it and show you the wo
 ## A worked example
 
 You can try the checking half of the flow without Grok, using the made-up answer in `examples/sample-reply.md`. In Claude Code,
-type `/grokbot-x-research dry run`. It needs internet access, and it does not touch your real lists of links.
+type `/grokbot`, choose grokbot-x-research from the list, and add `dry run`. It needs internet access, and it does not
+touch your real lists of links.
 
 The sample holds three finds. When we ran it, Claude opened the two real sources (the paper's arXiv page and the
 code's GitHub page, one minute apart per site) and wrote this in `CHECK.md`, shortened here:

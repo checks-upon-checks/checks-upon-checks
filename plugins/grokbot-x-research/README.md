@@ -13,7 +13,8 @@ In Claude Code:
 /plugin install grokbot-x-research@checks-upon-checks
 ```
 
-Then start a new Claude Code session and type `/grokbot-x-research dry run` to try it on a bundled, made-up Grok reply.
+Then start a new Claude Code session, type `/grokbot`, choose grokbot-x-research from the list that appears, and add
+`dry run` to try it on a bundled, made-up Grok reply.
 You need Node.js 18 or newer and internet access for the source checks. For a real run you also need Grok, where you
 paste the prompt yourself.
 
