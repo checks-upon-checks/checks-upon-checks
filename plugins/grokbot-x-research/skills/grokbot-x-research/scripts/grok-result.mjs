@@ -29,14 +29,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-// grokbot/2 (2026-12-07, from Grok's feedback on the first run): adds row fields found_by, found_via, fit, poster_role,
+// grokbot/2 adds row fields found_by, found_via, fit, poster_role,
 // primary_updated, claims[].limits; evidence may be an array; read_depth may say "snippet". grokbot/1 replies still parse.
 export const SCHEMA = 'grokbot/2';
 const ACCEPTED = ['grokbot/1', 'grokbot/2'];
 const FIT = ['direct', 'adjacent', 'off'];
 const ROLES = ['author', 'summarizer', 'unknown'];
 const KINDS = ['paper', 'code', 'model_card', 'dataset', 'write_up', 'docs', 'x_only'];
-// 'docs' added 2026-12-08 (a CHANGELOG row with primary_kind docs was a SHAPE_ERROR and went unchecked).
+// 'docs' is a valid primary_kind (a CHANGELOG or a documentation page, for example).
 const EVIDENCE = ['code', 'numbers', 'write_up', 'docs', 'opinion'];
 const CONF = ['high', 'medium', 'low'];
 const NEVER_FETCH = ['x.com', 'twitter.com', 'mobile.twitter.com'];
@@ -69,8 +69,8 @@ export function normUrl(u) {
 export const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return null; } };
 
 // ---------- extraction ----------
-// A bare object (no fence) is accepted only when the WHOLE reply is one JSON object carrying schema_version: a paste from
-// the Grok app drops the fence (four of four replies on 2026-12-08). Prose around a bare object,
+// A bare object (no fence) is accepted only when the WHOLE reply is one JSON object carrying schema_version (a reply
+// pasted without its fence). Prose around a bare object,
 // or a bare object with no schema_version, is still refused.
 export function extractBlock(text) {
   const re = /```json[^\n]*\n([\s\S]*?)\n```/g;
@@ -213,7 +213,7 @@ export function plan(res, dropHosts = []) {
 
 // File paths Grok names in its own `checks`, turned into raw URLs on the repository's default branch (HEAD), so a
 // checker can open the named file instead of hunting. These are GROK'S CLAIMS: a path may be wrong or absent, and a 404
-// is a finding, not a retry. Only for a github.com primary URL with owner/repo (added 2026-12-08).
+// is a finding, not a retry. Only for a github.com primary URL with owner/repo.
 const PATH_RE = /(?<![\w/.:-])((?:[\w.-]+\/)*[\w-][\w.-]*\.(?:md|rs|ts|tsx|js|jsx|mjs|cjs|py|go|json|jsonl|ya?ml|toml|txt|csv|ipynb|sh|sql))(?![\w/])/g;
 export function candidateFiles(r) {
   const m = (r.primary_url_norm || '').match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)/);
@@ -237,9 +237,9 @@ export function candidateFiles(r) {
 
 // ---------- quotes: verbatim check against saved pages ----------
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
-// Typographic quotes and non-breaking spaces are unified (a curly apostrophe on a page once missed a straight one in the
-// quote). Dashes are NOT unified. `tight` drops the space that tag-stripping leaves before punctuation
-// ("research ." where a sentence ends in a link), found by the 2026-12-09 dry run.
+// Literal curly quotes and non-breaking spaces are unified, so a curly apostrophe on a page matches a straight one in
+// the quote; an entity such as &rsquo; is not decoded. Dashes are NOT unified. `tight` drops the space that tag-stripping leaves before punctuation
+// ("research ." where a sentence ends in a link).
 const tight = (s) => s.replace(/ ([.,;:!?)\]])/g, '$1').replace(/([(\[]) /g, '$1');
 const decode = (s) => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'")
   .replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/ /g, ' ');
@@ -269,7 +269,7 @@ export function checkQuotes(items, corpus) {
 }
 // The run-level quote check: each quote names the url it came from, and is matched ONLY against that url's own saved
 // page, and only when the fetch log shows that page came back 2xx. A quote with no url, a url never fetched, or a failed
-// fetch is a MISS, never matched against some other page (Codex review, 2026-12-09).
+// fetch is a MISS, never matched against some other page.
 export function checkQuotesBound(items, runDir) {
   if (!items.length) return { checked: 0, misses: [] };
   const pages = path.join(runDir, 'pages');
@@ -342,8 +342,6 @@ export function fetchDecision(url, log, nowMs, dropHosts = [], gapS = GAP_S) {
   const waitMs = times.length ? Math.max(0, gapS * 1000 - (nowMs - Math.max(...times))) : 0;
   return { host: h, waitMs };
 }
-// A challenge is judged by the status, the page title and known challenge-script markers, never by a word anywhere in
-// the body: a normal GitHub page carries the flag name "octocaptcha_origin_optimization" (2026-12-09 dry run).
 export const isChallenge = (status, body) => {
   if (REFUSED_STATUS.includes(status)) return true;
   const b = `${body || ''}`.slice(0, 200000);
@@ -449,7 +447,7 @@ function selfTest() {
   t('held-out wording in a claim owes a qualifier check', () => { if (!parseReply(doc([row({ claims: [{ text: 'held-out result 0.91 on the test split', where: 'results' }] })])).rows[0].flags.includes('QUALIFIER_CHECK')) throw new Error('missing'); });
   t('no qualifier wording, no qualifier check', () => { if (parseReply(doc([row()])).rows[0].flags.includes('QUALIFIER_CHECK')) throw new Error('spurious'); });
   t('a model card claiming an eval harness owes a file listing', () => { if (!parseReply(doc([row({ primary_kind: 'model_card', primary_url: 'https://huggingface.co/o/m', confidence_reason: 'committed eval harness' })])).rows[0].flags.includes('FILE_CHECK')) throw new Error('missing'); });
-  t('a paper whose repository Grok says it listed owes a file listing (run 1 gap)', () => { if (!parseReply(doc([row({ checks: [{ check: 'files_listed', result: 'github.com/o/r (main): src/, tests/' }] })])).rows[0].flags.includes('FILE_CHECK')) throw new Error('missing'); });
+  t('a paper whose repository Grok says it listed owes a file listing', () => { if (!parseReply(doc([row({ checks: [{ check: 'files_listed', result: 'github.com/o/r (main): src/, tests/' }] })])).rows[0].flags.includes('FILE_CHECK')) throw new Error('missing'); });
   t('a files_listed check that names no repository host owes nothing extra', () => { if (parseReply(doc([row({ checks: [{ check: 'files_listed', result: 'Not done: no repository URL' }] })])).rows[0].flags.includes('FILE_CHECK')) throw new Error('spurious'); });
   t('v2: a row without found_by is a shape error', () => eq(parseReply(doc([row({ found_by: '' })])).rows[0].flags, ['SHAPE_ERROR']));
   t('v2: a row without a valid fit is a shape error', () => eq(parseReply(doc([row({ fit: { level: 'maybe', reason: 'x' } })])).rows[0].flags, ['SHAPE_ERROR']));
@@ -472,7 +470,7 @@ function selfTest() {
   t('LIMIT: a paraphrase that means the same thing still MISSes (substring match only)', () => eq(checkQuotes([{ rank: 1, quote: 'ninety-seven point one percent recall' }], 'recall 97.1%').misses.length, 1));
   t('LIMIT: a SHAPE_ERROR row gets no derived check flags', () => eq(parseReply(doc([row({ confidence: 'sure' })])).rows[0].flags, ['SHAPE_ERROR']));
   t('LIMIT: Grok\'s own "withdrawn" flag is carried as its claim only, the arxiv check is still owed', () => { const f = parseReply(doc([row({ status_flags: ['withdrawn'] })])).rows[0].flags; if (!f.includes('GROK_SAYS_WITHDRAWN') || !f.includes('NEEDS_ARXIV_STATUS')) throw new Error(f); });
-  // 1.2.0 (2026-12-08)
+  // 1.2.0
   const bareDoc = (rows) => JSON.stringify({ schema_version: SCHEMA, query_id: 'q', budget_used: { x_searches: 1 }, rows }, null, 2);
   t('accepts one bare object with schema_version when there is no fence, with a NOTE', () => { const r = parseReply(bareDoc([row()])); eq(r.rows.length, 1); if (!r.warnings.includes('NOTE: no fence; parsed the bare object')) throw new Error('no note'); });
   t('a bare object with prose around it is still refused', () => refuses('Here you go:\n' + bareDoc([row()]), 3, /no fenced/));
@@ -494,7 +492,7 @@ function selfTest() {
   t('plan lists no candidate files for a non-github row', () => { const p = plan(parseReply(doc([row({ checks: [{ check: 'file_read', result: 'eval/run.py' }] })]))); if (p.groups.arxiv[0].candidate_files) throw new Error('spurious'); });
   t('LIMIT: a path Grok writes without an extension is not picked up', () => { const p = plan(parseReply(doc([row({ primary_kind: 'code', primary_url: 'https://github.com/o/r', checks: [{ check: 'file_read', result: 'read the Makefile and src/bin' }] })]))); if (p.groups.github[0].candidate_files) throw new Error('picked up'); });
 
-  // 1.3.0 (2026-12-09, the shareable release): the state folder, paced fetches, and the shipped sample reply.
+  // 1.3.0: the state folder, paced fetches, and the shipped sample reply.
   // A machine where the temp folder cannot be written (a read-only sandbox) gets a FAIL line, never a crash.
   let tmp = null;
   t('the self-test can create a scratch folder in the system temp folder', () => { tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'grokbot-selftest-')); });
@@ -531,11 +529,11 @@ function selfTest() {
     for (const s of ['429', 'CHALLENGE']) if (!/refused an earlier/.test(fetchDecision('https://h.example/b', logOf([`2026-12-09T09:00:00.000Z h.example ${s} https://h.example/a`]), T0).refuse || '')) throw new Error(s);
   });
   t('fetch: a 403/406/429 or a challenge page counts as a refusal; a plain 200 page does not', () => { if (!isChallenge(429, '') || !isChallenge(200, '<title>Just a moment...</title>') || !isChallenge(200, '<form id="challenge-form">') || isChallenge(200, '<p>results</p>')) throw new Error('wrong'); });
-  t('fetch: a normal page with "captcha" in its body or Cloudflare\'s page script is not a challenge (2026-12-09 dry run)', () => {
+  t('fetch: a normal page with "captcha" in its body or Cloudflare\'s page script is not a challenge', () => {
     if (isChallenge(200, '<title>GitHub - o/r</title><meta name="x" content="octocaptcha_origin_optimization">')) throw new Error('github false positive');
     if (isChallenge(200, '<title>A blog</title><script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script>')) throw new Error('cloudflare script false positive');
   });
-  t('quotes: a sentence ending in a link matches after tag-stripping leaves "research ." (2026-12-09 dry run)', () => {
+  t('quotes: a sentence ending in a link matches after tag-stripping leaves "research ."', () => {
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'grokbot-q-'));
     try { fs.writeFileSync(path.join(d, 'p.html'), '<p><a href="x">Tensor2Tensor</a>, or T2T, accelerates ML <a href="y">research</a>.</p>'); eq(checkQuotes([{ rank: 1, quote: 'Tensor2Tensor, or T2T, accelerates ML research.' }], corpusOf(d)).misses.length, 0); }
     finally { fs.rmSync(d, { recursive: true, force: true }); }

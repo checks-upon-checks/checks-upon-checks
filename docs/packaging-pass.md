@@ -1,7 +1,7 @@
 # The packaging pass (every skill, before it ships)
 
-Learned on grokbot-x-research, 2026-12-09: the first clean-machine run found a real bug the author's machine never
-showed, and two review rounds found more. A skill is not ready because it works for its author.
+A skill is not ready because it works for its author: run it on a clean machine and have someone else review it
+before it ships.
 
 1. **Copy, never edit in place.** Build from a copy of the author's installed skill; the installed copy changes only
    on the author's say-so.

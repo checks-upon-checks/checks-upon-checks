@@ -1,7 +1,6 @@
 # Checker brief template (one per host group)
 
-Generalised from the first check (December 2026), which caught a withdrawn paper rated High, a misread headline number,
-and a result called held-out that its page says is not. Fill `<...>` and hand one copy to each checker helper. One
+Fill `<...>` and hand one copy to each checker helper. One
 checker per group from `plan`: arxiv, huggingface, github (github.com, raw.githubusercontent.com and api.github.com
 count as one host for pacing), other. For a github row, copy `plan`'s `candidate_files` into the row's list: they are
 paths Grok says it read, unchecked, so a 404 is a finding about Grok's claim, never a reason to hunt or retry.
@@ -42,8 +41,8 @@ STOP, do not retry that URL or host and do not find another route to it; report 
 - QUALIFIER_CHECK: the page's own sentence on held-out / independent / pre-registered, or "none on the page".
 - FILE_CHECK: the file listing; name the eval script or results file, or say only a README claim exists.
 - POST_VS_PRIMARY: the source's number beside the post's.
-- Grok's own words are where overstatement lives (run 1: five of five were in `title`, `idea`, `notes` or `checks`,
-  none in `claims`): check each quoted word and each number range in those fields against the page too.
+- Check quoted words and number ranges in Grok's own fields (`title`, `idea`, `notes`, `checks`) against the page
+  too, not only `claims`.
 - Grok's absence claims ("not verified", "not found") are claims: if the thing is on your page, say so.
 - One line: what Grok got wrong or overstated, if anything.
 

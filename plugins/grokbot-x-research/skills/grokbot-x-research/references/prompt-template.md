@@ -3,16 +3,15 @@
 Fill every `<...>`. The prompt file holds ONLY the text between the two rulers: no header, no note to the user.
 Numbers, not adjectives, set the depth. One problem per run, or two that share practitioners' vocabulary.
 
-What the first runs taught (December 2026; partly Grok's own account of its runs, which is its claim):
-- Seed phrases in a team's own words fail: one of ten produced a row. Names work: benchmark and system names found
-  more rows than all ten seed phrases together. So the prompt asks Grok to snowball from each checked source's names.
-- A bare `from:handle` returns the latest 25 posts (chit-chat); pair a handle with one topic word.
-- Four searches at once drew HTTP 429 from X. Ask for at most two at a time and about 15 a minute.
-- "Stop at N" read as a hard stop and pushed Grok to check shallowly. Say depth comes first.
-- Only 2 of 10 rows fitted the real setting; the `fit` field makes that visible in the answer itself.
-- One run stopped at Grok's own step limit with 24 of 40 searches used and only 3 seed queries run in the second
-  window. So seeds go through every window before any snowball, and Grok reports its steps (`budget_used.steps`,
-  optional; the parser does not check it). Do not tell it a limit: "near 120" is its own claim from one run.
+What the template asks for, in short:
+- After a source passes its checks, search for its benchmark and system names (the snowball).
+- Pair a handle with one topic word.
+- At most two searches at a time and about 15 a minute; after an HTTP 429, follow the prompt's retry rule.
+- Count only rows checked to full depth toward the stop number.
+- The `fit` field records Grok's own judgement of how each row fits the user's setting.
+- Seeds go through every date window before any snowball. If a limit of Grok's own stops it, it says so in
+  `not_reached` with its step count (`budget_used.steps` is optional; the parser does not check it). Do not tell Grok
+  a limit of its own.
 
 ---
 
@@ -39,8 +38,8 @@ Useful finds are code, a measured number, a dataset, or a production write-up. O
 1. Start with these short phrases and names, in the words practitioners use: <5 to 10 items; include known benchmark
    and system names, two or three words each>.
 2. **Snowball:** after each row passes its checks, take the benchmark and system names from that source (its related
-   work, its baselines, its comparisons) and search those names on X. Names found more than seed phrases last time.
-3. Accounts worth searching, always with one topic word (`from:handle word`; a bare `from:` returns chit-chat):
+   work, its baselines, its comparisons) and search those names on X.
+3. Accounts worth searching, always with one topic word (`from:handle word`):
    <list, or "none yet">.
 4. Run each date window separately: <YYYY-MM-DD> to <YYYY-MM-DD> first, then <YYYY-MM-DD> to <YYYY-MM-DD>.
    Run every seed phrase in every date window first; snowball only with what remains.
@@ -79,8 +78,8 @@ the results file), not the abstract or README alone. If the budget runs out firs
 5. When a post's number differs from the source's, put the post's in `post_claims` and the source's in `claims`, side
    by side; use the source's.
 6. If you could not open the primary source, set `opened_primary: false` and say why in `notes`.
-7. Your own words (`title`, `idea`, `notes`, `checks`, `confidence_reason`) are where overstatement creeps in; last
-   run, all five overstatements were there and none in the copied claims. So: never put quotation marks around words
+7. Your own words (`title`, `idea`, `notes`, `checks`, `confidence_reason`) need the same care as the copied
+   claims. Never put quotation marks around words
    the source does not contain; a word in a title that is yours, not the source's, is marked "(my word)". A number
    range names the columns or conditions it covers. `where` uses the source's own section heading, or says
    "not located".

@@ -1,6 +1,6 @@
 # AGENTS.md: checks-upon-checks
 
-A Skylark Creations project, opened 2026-12-09. **Checks Upon Checks** packages Claude skills that check their work:
+A Skylark Creations project. **Checks Upon Checks** packages Claude skills that check their work:
 some free (this repo), some paid (a separate private repo). Sites: checks-upon-checks.com and checksuponchecks.com.
 
 ## The two repos, and why two

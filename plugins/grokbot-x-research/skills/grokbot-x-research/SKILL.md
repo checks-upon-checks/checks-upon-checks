@@ -2,9 +2,9 @@
 name: grokbot-x-research
 description: Ask Grok to search X for one research question, then check every row it returns at its primary source before anything is used. The agent writes a short, budgeted X-search prompt (one problem, practitioners' search phrases, an exclusion list, required checks, one JSON answer format), hands the user the prompt file to paste into Grok, takes the pasted reply, parses it with a fail-closed parser, and sends paced checker helpers to the primary sources. Use when the user types /grokbot-x-research <question>, or asks for an X search, a Grok search, or "what are people on X doing about" something.
 metadata:
-  version: 1.3.0
-  last_changed: 2026-12-09
-  changelog: 1.3.0 (2026-12-09) first shareable release. Runs on Windows and macOS; keeps its state in one folder under your home folder (or GROKBOT_HOME); the script's new `fetch` command enforces the pacing rules; ships a sample reply for a dry run. Answer format grokbot/2 (grokbot/1 replies still parse).
+  version: 1.3.2
+  last_changed: 2026-12-18
+  changelog: 1.3.2 (2026-12-18) wording only; the script's behaviour is unchanged. 1.3.0 (2026-12-09) first shareable release. Runs on Windows and macOS; keeps its state in one folder under your home folder (or GROKBOT_HOME); the script's new `fetch` command enforces the pacing rules; ships a sample reply for a dry run. Answer format grokbot/2 (grokbot/1 replies still parse).
 ---
 
 # /grokbot-x-research - an X search by Grok, every row checked at its source
@@ -39,10 +39,8 @@ every path and URL, in single quotes where the shell would expand a `$` inside d
 ## 1. Frame (before writing anything)
 
 - **One problem per run**, or two that share practitioners' vocabulary. A question with more is split into runs,
-  most important first; offer the user the first and list the rest. (One early run held eight problems; the last two
-  used about 15 searches and found nothing.)
-- **Say it in practitioners' words.** Searches phrased in a team's own internal words returned nothing; two- and
-  three-word phrases people post with returned 21 to 25 posts each (Grok's report of its own run).
+  most important first; offer the user the first and list the rest.
+- **Say it in practitioners' words:** two- and three-word phrases people post with, never a team's own internal words.
 - **The prompt leaves the machine.** It goes to another company's model and drives searches on a public site. It
   carries no client, product or person name, no record value, no internal id or vocabulary, and nothing the user's
   own confidentiality rules close. If the question comes from private work, write it as a general problem anyone
@@ -177,15 +175,15 @@ needs internet access. One post's number differs from its source on purpose.
   names; a claim that rests on a paper's full text (not its abs page) stays UNCHECKED unless the user asks for more.
 - Paths and URLs containing a backtick or an apostrophe need the shell's own escaping; the commands assume ordinary
   paths.
-- Tested on Windows only so far (December 2026); the script uses only Node's cross-platform file and path functions.
+- Tested on Windows only.
 - `plan` lists the normalised URL to fetch (an arXiv PDF link becomes its abs page; `http` becomes `https`).
 - Raw files (a README's markdown, code) can split a sentence with link syntax or string joins; quote from the rendered
   page when the raw file breaks the sentence.
 - The template is written for "what have people built or measured about this problem". A purely factual question
   works, but some sections fit it loosely, and a link the source does not itself state (such as which repository a
   paper's code is in, when the abstract page names none) stays UNCHECKED.
-- Grok's report of its own abilities (25 posts per search, a step limit near 120 searches, files it can read) is its
-  claim from one run, not measured here.
+- Grok's reports of its own abilities (posts per search, a step limit, files it can read) are its claims, not measured
+  here.
 - X posts themselves are never fetched by the agent; an X-only row is never checked.
 - `fetch` saves the raw page. A PDF's text cannot be quote-checked; for arXiv, check the abs page.
 - arXiv HTML math markup prints each number twice once tags are stripped ("55.1 55.1"), so a quote holding such a
