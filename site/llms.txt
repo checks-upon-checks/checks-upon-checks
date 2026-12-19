@@ -1,17 +1,25 @@
 # Checks Upon Checks
 
-> Skylark Creations LLC makes /consult, a Claude Code skill that checks quotes from other AI models against your
-> files. /consult costs $29, one-time, plus sales tax where it applies.
+> Skylark Creations LLC makes two paid skills for Claude Code: /consult, which checks quotes from other AI models
+> against your files, and copywriting, which edits customer-facing copy for defects and checks its claims. Each costs
+> $29, one-time, plus sales tax where it applies.
 
 /consult is a skill for Claude Code. When a decision is hard, Claude packs your evidence and one prompt for other AI
 models you already use. When their answers come back, it checks the quotes they cite against your files, tells you
 which it could not check, and shows which claims your files support and which they contradict.
+
+copywriting is a skill for Claude Code. Claude drafts from a product brief that uses customer words when you have them.
+A separate editor reviews each copy line against a checklist, and a reviewer who wrote none of the final wording checks
+its factual parts against your evidence.
 
 ## Pages
 
 - [/consult landing page in Markdown](https://checksuponchecks.com/index.md): an abridged worked example, the
   workflow, requirements, checks, questions and refund terms
 - [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01): Stripe checkout; a zip download follows
+- [copywriting landing page](https://checksuponchecks.com/copywriting): a worked example, the workflow, requirements,
+  checks, questions and refund terms
+- [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02): Stripe checkout; a zip download follows
 
 ## Optional
 

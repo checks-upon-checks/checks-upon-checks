@@ -81,7 +81,7 @@ footer{padding:var(--s7) 0;color:var(--ink-soft);font-size:1rem;border-top:1px s
 footer p{margin:0 0 var(--s2)}
 
 .wrap{max-width:72rem;margin:0 auto;padding:0 var(--s5)}
-header.site{padding:var(--s5) 0}
+header.site{padding:var(--s5) 0}header.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s2) var(--s5)}header.site nav{display:flex;gap:var(--s4)}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s8);align-items:start;padding-top:var(--s6);padding-bottom:var(--s8)}
 h1{font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:1.06;letter-spacing:-.025em;font-weight:800;margin:0 0 var(--s5)}
 .lede{color:var(--ink-soft);font-size:1.2rem;margin:0 0 var(--s6);max-width:30em}
@@ -90,7 +90,7 @@ section .wrap{max-width:46rem}
 section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
 @media (max-width:52rem){.hero{grid-template-columns:1fr;gap:var(--s6);padding-top:var(--s3)}section .wrap.two{grid-template-columns:1fr}}
 @media (max-width:34rem){body{font-size:1.0625rem}header.site{padding:var(--s4) 0}h1{font-size:2.05rem;margin-bottom:var(--s4)}.lede{font-size:1.0625rem;margin-bottom:var(--s4)}.strip{display:block;font-size:1rem;margin:0 0 var(--s4);padding:var(--s2) var(--s3);background:var(--sheet);border-left:3px solid var(--miss)}.strip b{color:var(--miss)}.galley{padding:var(--s4)}.cite{font-size:1.1rem}}
-</style></head><body><header class="site"><div class="wrap"><a class="brand" href="/">Checks <span>Upon</span> Checks</a></div></header>
+</style></head><body><header class="site"><div class="wrap"><a class="brand" href="/">Checks <span>Upon</span> Checks</a><nav aria-label="Skills"><a href="/">/consult</a><a href="/copywriting">copywriting</a></nav></div></header>
 <main><section><div class="wrap">
 <h1>Privacy</h1>
 <p>Checks Upon Checks is made by Skylark Creations LLC. This page describes our website analytics, checkout and downloads, and how our free skills use data. Questions: <a href="mailto:hello@skylarkcreations.com">hello@skylarkcreations.com</a>.</p>
@@ -107,7 +107,8 @@ section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap
 <h2>The skills themselves</h2>
 <ul class="plain"><li>Neither free skill has dedicated usage reporting. The revive-agents script makes no network requests. The grokbot-x-research skill requests source pages, which can include our site if it is a source or a redirect destination; its requests identify the checker in the user agent. It saves prompts, Grok’s replies and fetched pages on your computer.</li>
 <li>What each free skill runs, sends and fetches is in its README.</li>
-<li>With /consult, Claude reads the files and prompt in your Claude Code session before you send them, and the files you attach and the prompt you paste into another company’s chat app go to that company.</li></ul>
+<li>With /consult, Claude reads the files and prompt in your Claude Code session before you send them, and the files you attach and the prompt you paste into another company’s chat app go to that company.</li>
+<li>With copywriting, Claude reads your brief and copy in your Claude Code session. A prompt you paste into another company’s chat app carries the brief and the copy; the prompt and anything you attach go to that company.</li></ul>
 <h2>Contact</h2>
 <p><a href="mailto:hello@skylarkcreations.com">hello@skylarkcreations.com</a></p>
 </div></section></main>
@@ -115,5 +116,6 @@ section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap
   <p>Checks Upon Checks is made by <a href="https://skylarkcreations.com/">Skylark Creations LLC</a>.</p>
   <p>Free skills: <a href="https://github.com/checks-upon-checks/checks-upon-checks">checks-upon-checks on GitHub</a></p>
   <p>Questions: <a href="mailto:hello@skylarkcreations.com">hello@skylarkcreations.com</a></p>
+  <p><a href="/privacy.html">Privacy</a></p>
 </div></footer>
 </body></html>

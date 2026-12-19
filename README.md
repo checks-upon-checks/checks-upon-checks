@@ -26,7 +26,8 @@ Each skill's README also has steps to install it by hand from a copy of this rep
 
 ## Paid skills
 
-[/consult](https://checksuponchecks.com) is on sale at checksuponchecks.com.
+[/consult](https://checksuponchecks.com) and [copywriting](https://checksuponchecks.com/copywriting) are on sale at
+checksuponchecks.com.
 
 ## License
 

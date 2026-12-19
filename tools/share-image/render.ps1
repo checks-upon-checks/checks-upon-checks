@@ -1,9 +1,10 @@
-# Renders tools/share-image/og.html to site/og.png at 1200x630 with headless Chrome.
-# Usage (from anywhere): pwsh -File tools/share-image/render.ps1
+# Renders tools/share-image/<Name>.html to site/<Name>.png at 1200x630 with headless Chrome.
+# Usage (from anywhere): pwsh -File tools/share-image/render.ps1 [-Name og-copywriting]
+param([ValidateSet('og', 'og-copywriting')][string]$Name = 'og')
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
-$src = Join-Path $here 'og.html'
-$out = [IO.Path]::GetFullPath((Join-Path $here '..\..\site\og.png'))
+$src = Join-Path $here "$Name.html"
+$out = [IO.Path]::GetFullPath((Join-Path $here "..\..\site\$Name.png"))
 $chrome = @(
   "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
   "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe",

@@ -106,6 +106,9 @@ paid, opening it again gives you a fresh button.
 Checks Upon Checks is made by Skylark Creations LLC (https://skylarkcreations.com/). Claude and Claude Code are
 products of Anthropic; this site and its skills are independent of Anthropic.
 
+Also: copywriting, a skill for Claude Code. Write the words customers read. Then have a reviewer check the claims. $29,
+one-time, plus sales tax where it applies: https://checksuponchecks.com/copywriting
+
 Free skills: https://github.com/checks-upon-checks/checks-upon-checks
 
 Questions: hello@skylarkcreations.com
