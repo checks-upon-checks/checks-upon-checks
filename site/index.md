@@ -6,17 +6,18 @@ which it could not check, and shows which claims your files support and which th
 
 $29, one-time, plus sales tax where it applies. [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01)
 
+Needs Claude Code on your own computer, not a phone, and Node.js 18 or newer.
+
 Refund within 14 days, no questions. A zip download. The script is tested on Apple silicon Macs, Windows and Linux.
 
 ## An example
 
 From the worked example that ships with /consult. The example is made up, and one quote is planted on purpose. Type
-`/consult dry run` after installing to watch Claude find it.
+`/consult dry run` after installing to try the worked example.
 
-- Answer A cites "new onboarding checklist shipped the same day": FOUND in the file it cites
-  (`01-weekly-numbers.csv`, line 6).
-- Answer B cites "most cancellations mention the price": MISS: those words are not in the file it cites
-  (`02-support-messages.md`).
+- Answer A cites "Orders in March: 12,400": FOUND in the file it cites (`01-march-report.md`, line 3).
+- Answer B cites "12,400 new customers in March": MISS: those words are not in the file it cites
+  (`01-march-report.md`).
 
 ## How a consult goes
 
@@ -49,20 +50,22 @@ Code.
 
 - Claude Code on your own computer: the Claude desktop app's Code tab in a Local session, or Claude Code in a terminal.
 - Node.js 18 or newer.
+- A home folder whose path has no apostrophe. /consult does not support home paths with an apostrophe, such as C:\Users\O'Brien.
 - One or more other AI chat apps you already use that accept file attachments.
 
 ## How it was checked
 
-At release, the skill's self-test passed 179 of 179 checks.
+The /consult 1.0.1 self-test passed 182 of 182 checks.
 
-A reviewer from another AI company, OpenAI's Codex, reviewed the package in eight rounds; the last found no release
-blockers. A further round covered macOS.
+A reviewer from another AI company, OpenAI's Codex, reviewed the package in eight rounds before its first release, plus
+a round on macOS. It reviewed the 1.0.1 update in five more rounds.
 
-During those eight rounds, fresh Claude agents ran the worked example and reported what in the instructions confused
+Before the first release, fresh Claude agents ran the original worked example and reported what in the instructions confused
 them.
 
-The install, self-test and dry-run commands pass automated tests on macOS (Apple silicon), Windows and Linux. Claude
-Code has run the whole worked example on Windows, and on a Mac in an automated run.
+The install, self-test and dry-run commands pass automated tests on macOS (Apple silicon), Windows and Linux. In
+Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked example ran on
+Windows.
 
 ## Questions
 
@@ -74,8 +77,8 @@ to attach.
 The /consult script itself makes no network calls; Claude reads the files in your Claude Code session, as it reads any
 file.
 
-Before handing anything over, Claude reads the attachments and the prompt in full and runs a scan for known credential
-patterns and the names you list. The scan can miss sensitive material.
+Before handing anything over, Claude reads the attachments and the prompt in full, and the script scans the prompt and
+text attachments for known credential patterns and the names you list. The scan can miss sensitive material.
 
 ### Which AI apps does it work with?
 
@@ -86,7 +89,8 @@ use the apps yourself; Claude never signs in to them.
 ### Which computers?
 
 Claude Code on your own computer with Node.js 18 or newer. The script is tested on Apple silicon Macs, Windows and
-Linux; the whole worked example has run in Claude Code on Windows and in an automated run on an Apple silicon Mac.
+Linux. In Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked
+example ran on Windows.
 
 ### Can I get a refund?
 

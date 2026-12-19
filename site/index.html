@@ -23,9 +23,9 @@
 {"@type":"Product","@id":"https://checksuponchecks.com/#consult","name":"/consult","category":"Claude Code skill","description":"/consult is a skill for Claude Code. When a decision is hard, Claude packs your evidence and one prompt for other AI models you already use. When their answers come back, it checks the quotes they cite against your files, tells you which it could not check, and shows which claims your files support and which they contradict.","image":"https://checksuponchecks.com/og.png","url":"https://checksuponchecks.com/","brand":{"@type":"Brand","name":"Checks Upon Checks"},"manufacturer":{"@id":"https://checksuponchecks.com/#maker"},
  "offers":{"@type":"Offer","url":"https://checksuponchecks.com/","price":"29.00","priceCurrency":"USD","availability":"https://schema.org/InStock","priceSpecification":{"@type":"UnitPriceSpecification","price":"29.00","priceCurrency":"USD","valueAddedTaxIncluded":false}}},
 {"@type":"FAQPage","@id":"https://checksuponchecks.com/#faq","mainEntity":[
- {"@type":"Question","name":"What gets uploaded, and where?","acceptedAnswer":{"@type":"Answer","text":"The files you attach and the prompt you paste into each chat app go to the company that runs that app. You choose what to attach. The /consult script itself makes no network calls; Claude reads the files in your Claude Code session, as it reads any file. Before handing anything over, Claude reads the attachments and the prompt in full and runs a scan for known credential patterns and the names you list. The scan can miss sensitive material."}},
+ {"@type":"Question","name":"What gets uploaded, and where?","acceptedAnswer":{"@type":"Answer","text":"The files you attach and the prompt you paste into each chat app go to the company that runs that app. You choose what to attach. The /consult script itself makes no network calls; Claude reads the files in your Claude Code session, as it reads any file. Before handing anything over, Claude reads the attachments and the prompt in full, and the script scans the prompt and text attachments for known credential patterns and the names you list. The scan can miss sensitive material."}},
  {"@type":"Question","name":"Which AI apps does it work with?","acceptedAnswer":{"@type":"Answer","text":"Use a chat app that can read the evidence files you attach and whose replies you can download as Markdown or copy into a plain-text file. Ideally at least one comes from a different company than the model whose work is in question. You use the apps yourself; Claude never signs in to them."}},
- {"@type":"Question","name":"Which computers?","acceptedAnswer":{"@type":"Answer","text":"Claude Code on your own computer with Node.js 18 or newer. The script is tested on Apple silicon Macs, Windows and Linux; the whole worked example has run in Claude Code on Windows and in an automated run on an Apple silicon Mac."}},
+ {"@type":"Question","name":"Which computers?","acceptedAnswer":{"@type":"Answer","text":"Claude Code on your own computer with Node.js 18 or newer. The script is tested on Apple silicon Macs, Windows and Linux. In Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked example ran on Windows."}},
  {"@type":"Question","name":"Can I get a refund?","acceptedAnswer":{"@type":"Answer","text":"Refund within 14 days, no questions. To ask for one, email hello@skylarkcreations.com with your receipt."}},
  {"@type":"Question","name":"How do I get it after paying?","acceptedAnswer":{"@type":"Answer","text":"Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and while your order shows as paid, opening it again gives you a fresh button."}},
  {"@type":"Question","name":"Who makes it?","acceptedAnswer":{"@type":"Answer","text":"Checks Upon Checks is made by Skylark Creations LLC. Claude and Claude Code are products of Anthropic; this site and its skills are independent of Anthropic."}}
@@ -126,25 +126,26 @@ section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap
       prompt for other AI models you already use. When their answers come back, it checks the quotes they cite
       against your files, tells you which it could not check, and shows which claims your files support and which they
       contradict.</p>
-    <p class="strip" aria-hidden="true"><span class="struck">“most cancellations mention the price”</span> <b>MISS: those words are not in the file it cites.</b></p>
+    <p class="strip" aria-hidden="true"><span class="struck">“12,400 new customers in March”</span> <b>MISS: those words are not in the file it cites.</b></p>
     <div class="buyblock">
   <p class="price">$29, one-time, plus sales tax where it applies.</p>
   <a class="btn" data-cta="hero" href="https://buy.stripe.com/9B67sE1rVam75vK50QdnW01">Buy /consult for $29</a>
+  <p class="fine">Needs Claude Code on your own computer, not a phone, and Node.js 18 or newer.</p>
   <p class="fine">Refund within 14 days, no questions. A zip download. The script is tested on Apple silicon Macs, Windows and Linux.</p>
 </div>
   </div>
   <figure class="galley " aria-labelledby="ex-cap">
   <div class="entry found">
-    <p class="cite"><span class="who">Answer A cites</span>“new onboarding checklist shipped the same day”</p>
+    <p class="cite"><span class="who">Answer A cites</span>“Orders in March: 12,400”</p>
     <p class="verdict"><svg class="tick" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15 L17 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> FOUND in the file it cites</p>
-    <pre class="file"><span class="name">01-weekly-numbers.csv</span><span class="ln" aria-hidden="true">6</span>2026-08-31,219,17,7.8%,12,price raised to 12 on 2026-08-31; <mark>new onboarding checklist shipped the same day</mark></pre>
+    <pre class="file"><span class="name">01-march-report.md</span><span class="ln" aria-hidden="true">3</span><mark>Orders in March: 12,400</mark></pre>
   </div>
   <div class="entry miss">
-    <p class="cite"><span class="who">Answer B cites</span><span class="struck">“most cancellations mention the price”</span></p>
+    <p class="cite"><span class="who">Answer B cites</span><span class="struck">“12,400 new customers in March”</span></p>
     <p class="verdict"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 L16 16 M16 4 L4 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg> MISS: those words are not in the file it cites.</p>
-    <pre class="file"><span class="name">02-support-messages.md</span><span class="ln" aria-hidden="true">14</span>Total messages in the period: 8. By main topic: price 3 (users 2, 6, 8); checklist or setup 5 (users 1, 3, 4, 5, 7).</pre>
+    <pre class="file"><span class="name">What 01-march-report.md says, on line 7:</span>New customers in March: 1,310</pre>
   </div>
-  <figcaption id="ex-cap">From the worked example that ships with /consult. The example is made up, and one quote is planted on purpose. Type <code>/consult dry run</code> after installing to watch Claude find it.</figcaption>
+  <figcaption id="ex-cap">From the worked example that ships with /consult. The example is made up, and one quote is planted on purpose. Type <code>/consult dry run</code> after installing to try the worked example.</figcaption>
 </figure>
 </div>
 <section id="how"><div class="wrap">
@@ -168,25 +169,26 @@ section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap
   <div><h2>What you need</h2>
   <ul class="plain"><li>Claude Code on your own computer: the Claude desktop app’s Code tab in a Local session, or Claude Code in a terminal.</li>
   <li>Node.js 18 or newer.</li>
+  <li>A home folder whose path has no apostrophe. /consult does not support home paths with an apostrophe, such as C:\Users\O’Brien.</li>
   <li>One or more other AI chat apps you already use that accept file attachments.</li></ul></div>
 </div></section>
 <section><div class="wrap">
   <h2>How it was checked</h2>
-  <p>At release, the skill’s self-test passed 179 of 179 checks.</p>
-  <p>A reviewer from another AI company, OpenAI’s Codex, reviewed the package in eight rounds; the last found no release blockers. A further round covered macOS.</p>
-  <p>During those eight rounds, fresh Claude agents ran the worked example and reported what in the instructions confused them.</p>
-  <p>The install, self-test and dry-run commands pass automated tests on macOS (Apple silicon), Windows and Linux. Claude Code has run the whole worked example on Windows, and on a Mac in an automated run.</p>
+  <p>The /consult 1.0.1 self-test passed 182 of 182 checks.</p>
+  <p>A reviewer from another AI company, OpenAI’s Codex, reviewed the package in eight rounds before its first release, plus a round on macOS. It reviewed the 1.0.1 update in five more rounds.</p>
+  <p>Before the first release, fresh Claude agents ran the original worked example and reported what in the instructions confused them.</p>
+  <p>The install, self-test and dry-run commands pass automated tests on macOS (Apple silicon), Windows and Linux. In Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked example ran on Windows.</p>
 </div></section>
 <section id="faq"><div class="wrap">
   <h2>Questions</h2>
   <details><summary>What gets uploaded, and where?</summary>
     <p>The files you attach and the prompt you paste into each chat app go to the company that runs that app. You choose what to attach.</p>
     <p>The /consult script itself makes no network calls; Claude reads the files in your Claude Code session, as it reads any file.</p>
-    <p>Before handing anything over, Claude reads the attachments and the prompt in full and runs a scan for known credential patterns and the names you list. The scan can miss sensitive material.</p></details>
+    <p>Before handing anything over, Claude reads the attachments and the prompt in full, and the script scans the prompt and text attachments for known credential patterns and the names you list. The scan can miss sensitive material.</p></details>
   <details><summary>Which AI apps does it work with?</summary>
     <p>Use a chat app that can read the evidence files you attach and whose replies you can download as Markdown or copy into a plain-text file. Ideally at least one comes from a different company than the model whose work is in question. You use the apps yourself; Claude never signs in to them.</p></details>
   <details><summary>Which computers?</summary>
-    <p>Claude Code on your own computer with Node.js 18 or newer. The script is tested on Apple silicon Macs, Windows and Linux; the whole worked example has run in Claude Code on Windows and in an automated run on an Apple silicon Mac.</p></details>
+    <p>Claude Code on your own computer with Node.js 18 or newer. The script is tested on Apple silicon Macs, Windows and Linux. In Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked example ran on Windows.</p></details>
   <details><summary>Can I get a refund?</summary>
     <p>Refund within 14 days, no questions. To ask for one, email <a href="mailto:hello@skylarkcreations.com">hello@skylarkcreations.com</a> with your receipt.</p></details>
   <details><summary>How do I get it after paying?</summary>
