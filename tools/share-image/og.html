@@ -4,41 +4,44 @@
 <html lang="en"><head><meta charset="utf-8">
 <style>
 @font-face{font-family:"AHN";src:url(../../site/fonts/atkinson-hyperlegible-next-latin.woff2) format("woff2");font-weight:200 800}
-@font-face{font-family:"AHM";src:url(../../site/fonts/atkinson-hyperlegible-mono-latin.woff2) format("woff2");font-weight:400}
-html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-body{background:#F1F4F8;color:#14213D;font-family:"AHN",sans-serif;position:relative}
-.brand{position:absolute;left:72px;top:56px;font-weight:800;font-size:30px;letter-spacing:-.01em}.brand span{color:#2B59C3}
-h1{position:absolute;left:72px;top:118px;width:500px;margin:0;font-weight:800;font-size:58px;line-height:1.06;letter-spacing:-.025em}
-.price{position:absolute;left:72px;bottom:64px;font-weight:600;font-size:28px}
-.price small{display:block;font-size:20px;font-weight:400;color:#46526B;margin-top:10px}
-.tag{font-family:"AHM",monospace;font-size:15px;color:#46526B;text-transform:uppercase;letter-spacing:.06em;margin:0 0 16px}
-.price b{display:inline-block;background:#2B59C3;color:#fff;padding:12px 22px;border-radius:3px;margin-right:16px}
-.sheet{position:absolute;right:64px;top:64px;width:520px;background:#fff;border-radius:3px;padding:30px 32px;
-  box-shadow:0 1px 0 #C6D0DE,0 18px 40px -24px rgba(20,33,61,.35)}
-.entry{padding:18px 0;border-top:1px solid #C6D0DE}.entry:first-child{border-top:0;padding-top:0}
-.who{font-size:19px;font-weight:600;color:#46526B}
-.cite{font-size:25px;line-height:1.35;margin:4px 0 10px}
-.v{font-size:20px;font-weight:600;display:flex;align-items:center;gap:8px}
-.found .v{color:#2B59C3}.miss .v{color:#B42318}
-.struck{background:linear-gradient(#B42318,#B42318) 0 58%/100% .13em no-repeat}
-.file{font-family:"AHM",monospace;font-size:16px;line-height:1.5;background:#F1F4F8;border-left:2px solid #C6D0DE;padding:8px 12px;margin-top:10px;color:#14213D}
-.file u{text-decoration:underline 2px #2B59C3;text-underline-offset:3px}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}*{box-sizing:border-box}
+body{position:relative;font-family:"AHN",sans-serif;color:#2A1B14;background:radial-gradient(60% 90% at 74% 55%,rgba(255,190,110,.34),transparent 70%),linear-gradient(90deg,rgba(21,8,4,.62),rgba(21,8,4,.12) 70%),url(../../site/desk.webp) 0 0/1200px 800px}
+body>*{position:absolute}
+.brand{left:60px;top:44px;color:#FFF4DC;font-weight:800;font-size:30px;letter-spacing:-.01em}.brand span{color:#FFD257}
+h1{left:60px;top:112px;margin:0;color:#FFF4DC;font-weight:800;font-size:50px;line-height:1.1;letter-spacing:-.02em;text-shadow:0 3px 10px rgba(20,7,3,.8);white-space:nowrap}
+.price{left:60px;bottom:56px;display:flex;align-items:center;gap:20px;color:#FFF4DC;font-weight:700;font-size:30px;line-height:1.15}.price b{background:linear-gradient(#FFDD7A,#FFC83A);color:#2A1B14;font-weight:800;font-size:36px;padding:16px 26px;border-radius:10px;box-shadow:inset 0 2px 0 #FFF0BF,0 5px 0 #A86C10,0 14px 24px rgba(18,6,2,.5)}.price small{display:block;font-size:22px;font-weight:400}
+.drop{box-shadow:0 3px 5px rgba(18,6,2,.45),0 18px 34px -4px rgba(18,6,2,.6)}
+.win{left:652px;top:34px;width:500px;height:176px;background:#20222E;border:4px solid #101116;border-radius:14px}
+.cart{position:absolute;left:14px;top:14px;width:206px;height:138px;background:#FFFDF6;border-radius:8px;padding:12px 14px;font-size:20px;line-height:1.1}.cart svg{display:block;width:88px;height:47px}.cart p{position:absolute;right:6px;top:15px;width:92px;margin:0}.cart div{position:absolute;left:14px;right:14px;bottom:8px;border-top:2px solid #DCCBA6;padding-top:6px;display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:25px}.cart em{font-style:normal;font-weight:800;font-size:40px;line-height:1;color:#B42318}
+.q{position:absolute;left:240px;top:22px;margin:0;color:#fff;font-weight:800;font-size:39px;line-height:1.08}
+.folder{left:640px;top:196px;width:282px;height:196px;transform:rotate(-2deg);filter:drop-shadow(0 12px 14px rgba(18,6,2,.5))}.folder svg{position:absolute;left:0;width:100%}.fb{top:14px;height:180px}.ff{bottom:0;height:78px}
+.slip{position:absolute;width:254px;height:70px;background:linear-gradient(#FFFBEF,#F7EBD2);border-radius:5px;padding:2px 11px;font-weight:700;font-size:22px;line-height:30px;box-shadow:0 2px 5px rgba(18,6,2,.4)}
+.prompt{left:932px;top:216px;width:222px;height:176px;background:linear-gradient(#fff,#F1ECE2);border-radius:8px;transform:rotate(2.5deg);font-weight:700;font-size:25.5px;line-height:1.16}.prompt b{display:block;background:#1F7674;color:#fff;font-size:23px;line-height:40px;padding:0 16px;border-radius:8px 8px 0 0;margin-bottom:12px}.prompt span{display:block;padding:0 14px}
+.chat{top:424px;width:246px;height:142px;background:#FBF8F1;border-radius:14px;font-weight:800;font-size:28px;line-height:1.14}.chat b{display:block;background:#3A3F5C;color:#fff;font-size:24px;line-height:42px;padding:0 16px;border-radius:14px 14px 0 0;margin-bottom:14px}.chat span{display:block;padding:0 16px}
+.tag{left:652px;bottom:22px;color:#FFF4DC;font-size:22px;line-height:1.1}
+.hand{left:1134px;top:386px;width:0;height:0}.hand svg{position:absolute;left:-42px;top:-23px;width:340px;height:760px;overflow:visible;transform:rotate(-14deg);transform-origin:42px 23px;filter:drop-shadow(0 4px 8px rgba(18,6,2,.5))}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="fF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD064"/><stop offset="1" stop-color="#EFA42C"/></linearGradient>
+<linearGradient id="fB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3A033"/><stop offset="1" stop-color="#B97818"/></linearGradient>
+<linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3A27A"/><stop offset="1" stop-color="#A9623F"/></linearGradient>
+<linearGradient id="sl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDB23A"/><stop offset="1" stop-color="#C98A1E"/></linearGradient>
+<symbol id="thumb" viewBox="-110 -100 900 1980" overflow="visible">
+<path d="M-6 -84C40 -92 74 -62 92 -18C124 62 190 150 268 246C352 348 402 470 440 780L130 840C134 630 96 500 40 396C-14 296 -58 150 -82 40C-98 -34 -62 -74 -6 -84Z" fill="url(#sk)"/>
+<path d="M96 -8C128 70 192 154 268 246C352 348 402 470 440 780L372 790C350 510 300 400 226 296C160 204 112 110 96 -8Z" fill="#8E4E30" opacity=".35"/>
+<path d="M-48 -36C-40 -66 0 -78 30 -62C56 -48 62 -14 70 14C50 34 -8 50 -34 38C-46 14 -54 -12 -48 -36Z" fill="#F7CDB4"/>
+<path d="M-40 -34C-34 -56 0 -66 22 -54" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+<path d="M22 168C50 152 88 136 116 130M44 196C70 182 104 168 130 164" fill="none" stroke="#9C5736" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<path d="M92 690C200 628 330 612 452 640L760 1860L250 1880C236 1400 190 1000 92 690Z" fill="url(#sl)"/>
+<path d="M108 742C214 682 340 664 464 690M122 796C226 738 350 720 476 742" fill="none" stroke="#A36C10" stroke-width="10" stroke-linecap="round"/></symbol></defs></svg>
 <div class="brand">Checks <span>Upon</span> Checks</div>
-<h1>Ask other AI models. Then check what they quote.</h1>
-<div class="price"><b>/consult</b>$29, one-time<small>plus sales tax where it applies</small></div>
-<div class="sheet">
-  <div class="tag">A made-up worked example</div>
-  <div class="entry found">
-    <div class="who">Answer A cites</div>
-    <div class="cite">“Orders in March: 12,400”</div>
-    <div class="v"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 10.5 L8 15 L17 4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FOUND in the file it cites</div>
-    <div class="file">01-march-report.md · line 3<br><u>Orders in March: 12,400</u></div>
-  </div>
-  <div class="entry miss">
-    <div class="who">Answer B cites</div>
-    <div class="cite"><span class="struck">“12,400 new customers in March”</span></div>
-    <div class="v"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 4 L16 16 M16 4 L4 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>MISS: those words are not in the file it cites.</div>
-  </div>
-</div>
+<h1>Stuck on a big decision<br>in Claude Code?<br>Get a second opinion<br>from another AI.</h1>
+<div class="price"><b>/consult</b><span>$29, one-time<small>plus sales tax where it applies</small></span></div>
+<div class="win drop"><div class="cart"><svg viewBox="0 0 64 34"><g><path d="M24 11c9-2 9 12 0 11" fill="none" stroke="#1F7674" stroke-width="4"/><path d="M3 5h22v21q0 6-6 6H9q-6 0-6-6Z" fill="#2E8C8A"/><path d="M3 5h22v5H3Z" fill="#1F7674"/></g><path d="M54 11c9-2 9 12 0 11" fill="none" stroke="#B8421F" stroke-width="4"/><path d="M33 5h22v21q0 6-6 6H39q-6 0-6-6Z" fill="#E8633A"/><path d="M33 5h22v5H33Z" fill="#B8421F"/></svg><p>2 mugs at $12&nbsp;each</p><div><span>Total</span><em>$36</em></div></div><p class="q">Rewrite the<br>checkout?</p></div>
+<div class="folder"><svg class="fb" viewBox="0 0 180 104" preserveAspectRatio="none"><path d="M2 24q0-8 8-8h40l11 10h107q8 0 8 8v62H4Z" fill="url(#fB)"/></svg><span class="slip" style="left:8px;top:-4px;transform:rotate(-1deg)">01-cart-total.md</span><span class="slip" style="left:18px;top:25px;transform:rotate(0.8deg)">02-what-we-tried.md</span><span class="slip" style="left:9px;top:55px;transform:rotate(-0.7deg)">03-checkout-today.md</span><span class="slip" style="left:17px;top:84px;transform:rotate(0.6deg)">04-rewrite-plan.md</span><svg class="ff" viewBox="0 0 180 64" preserveAspectRatio="none"><path d="M0 8q0-7 7-7h166q7 0 7 7l-4 49q-1 7-8 7H12q-7 0-8-7Z" fill="url(#fF)"/><path d="M5 9q0-4 4-4h160" fill="none" stroke="#FFE9AE" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="prompt drop"><b>PROMPT.txt</b><span>Rewrite the whole checkout, or not?</span></div>
+<div class="chat drop" style="left:652px"><b>Another AI</b><span>“Don’t rewrite the checkout.”</span></div>
+<div class="chat drop" style="left:906px"><b>A third AI</b><span>“No rewrite.”</span></div>
+<div class="tag">A made-up example.</div>
+<div class="hand"><svg><use href="#thumb"/></svg></div>
 </body></html>

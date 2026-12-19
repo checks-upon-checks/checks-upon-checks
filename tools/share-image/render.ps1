@@ -17,5 +17,12 @@ $profile = Join-Path $env:TEMP ('og-render-' + [guid]::NewGuid())
   --user-data-dir="$profile" --window-size=1200,630 --virtual-time-budget=3000 `
   --screenshot="$out" $url 2>$null | Out-Null
 Remove-Item -Recurse -Force $profile -ErrorAction SilentlyContinue
+# The wooden desk makes a heavy PNG, and some apps skip a heavy link preview: 256 colours bring it down.
+if ($Name -eq 'og') {
+  if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { throw 'ffmpeg not found: og.png is too heavy without it' }
+  $small = "$out.small.png"
+  & ffmpeg -v error -y -i $out -vf 'split[a][b];[a]palettegen=max_colors=256[p];[b][p]paletteuse=dither=none' $small
+  Move-Item -Force $small $out
+}
 $f = Get-Item $out
 "wrote $($f.FullName) ($($f.Length) bytes)"

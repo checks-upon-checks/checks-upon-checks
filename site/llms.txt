@@ -1,12 +1,16 @@
 # Checks Upon Checks
 
-> Skylark Creations LLC makes two paid skills for Claude Code: /consult, which checks quotes from other AI models
-> against your files, and copywriting, which edits customer-facing copy for defects and checks its claims. Each costs
-> $29, one-time, plus sales tax where it applies.
+> Skylark Creations LLC makes two paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
+> /consult gets you a second opinion from another AI on a big decision. With copywriting,
+> Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its claims against your
+> evidence.
 
-/consult is a skill for Claude Code. When a decision is hard, Claude packs your evidence and one prompt for other AI
-models you already use. When their answers come back, it checks the quotes they cite against your files, tells you
-which it could not check, and shows which claims your files support and which they contradict.
+Stuck on a big decision in Claude Code? Get a second opinion from another AI. /consult is an add-on (a "skill") for
+Claude Code, Anthropic's coding tool. Use it when one model and one conversation may not be enough. Claude puts one to
+six files in a folder and writes one prompt. You paste the prompt and attach the files in any AI chat app that can read
+your files and lets you copy its reply, then bring the answers back, and Claude compares them with your files.
+
+The other models can be wrong too, so Claude also checks the quotes they cite.
 
 copywriting is a skill for Claude Code. Claude drafts from a product brief that uses customer words when you have them.
 A separate editor reviews each copy line against a checklist, and a reviewer who wrote none of the final wording checks

@@ -1,8 +1,9 @@
-# /consult: ask other AI models. Then check what they quote.
+# Stuck on a big decision in Claude Code? Get a second opinion from another AI.
 
-/consult is a skill for Claude Code. When a decision is hard, Claude packs your evidence and one prompt for other AI
-models you already use. When their answers come back, it checks the quotes they cite against your files, tells you
-which it could not check, and shows which claims your files support and which they contradict.
+/consult is an add-on (a "skill") for Claude Code, Anthropic's coding tool. Use it when one model and one conversation
+may not be enough. Claude puts one to six files in a folder and writes one prompt. You paste the prompt and attach the
+files in any AI chat app that can read your files and lets you copy its reply, then bring the answers back, and Claude
+compares them with your files.
 
 $29, one-time, plus sales tax where it applies. [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01)
 
@@ -12,21 +13,53 @@ Refund within 14 days, no questions. A zip download. The script is tested on App
 
 ## An example
 
-From the worked example that ships with /consult. The example is made up, and one quote is planted on purpose. Type
-`/consult dry run` after installing to try the worked example.
+A made-up example.
+
+1. In Claude Code: a small shop app's cart shows 2 mugs at $12 each, total $36. Claude Code has said "Fixed!" three times
+   and the total is still wrong. Now it proposes rewriting the checkout. The folder holds
+   `01-cart-total.md`, `02-what-we-tried.md`, `03-checkout-today.md` and `04-rewrite-plan.md`, and `PROMPT.txt` asks:
+   "Rewrite the whole checkout, or not?"
+2. You paste the prompt and attach the files. Another AI: "Don't rewrite the checkout. Fix how the total is added up."
+   A third AI: "No rewrite. Fix how the total is added up."
+3. You bring the answers back, and Claude checks them against the files. Then you ask Claude Code for the fix, and the
+   total is $24.
+
+## How a consult goes
+
+1. **Pack.** Type `/consult` and the decision you are stuck on. Claude gathers one to six files, writes one prompt, and
+   gives you the path to each: the folder and the prompt.
+2. **Ask.** Start a new chat in each AI app you choose. Drag in the files, paste the same prompt, and save each
+   answer to your Downloads folder.
+3. **Bring it back.** Tell Claude the answers are in. It checks the quotes they cite, tells you which it could not
+   check, and shows you what each answer recommends. With two or more answers, it also shows where they differ and what
+   your files support.
+
+## Why not just copy the files across yourself?
+
+You can, and you still attach the files and paste the prompt yourself. /consult does these parts for you:
+
+- Claude gathers the one to six files that matter and writes one prompt, the same for every AI you ask.
+- Before you hand anything over, its script looks for known credential patterns in the prompt and in common text files.
+  The scan can miss sensitive material.
+- When the answers come back, Claude checks the quotes they cite against your files.
+- With two or more answers, Claude shows you where they differ and what your files support.
+
+## The quote check
+
+The other models can be wrong too, so Claude also checks the quotes they cite.
+
+In the worked example that ships with /consult, both answers cite the March report. One of them quotes words that are not
+in it.
 
 - Answer A cites "Orders in March: 12,400": FOUND in the file it cites (`01-march-report.md`, line 3).
 - Answer B cites "12,400 new customers in March": MISS: those words are not in the file it cites
   (`01-march-report.md`).
 
-## How a consult goes
+The example is made up, and one quote is planted on purpose. Type `/consult dry run` after installing to try the worked
+example.
 
-1. **Ask.** Type `/consult` and the decision you are stuck on. Claude gathers one to six evidence files and writes one
-   prompt.
-2. **Paste.** You paste the same prompt into a new chat in each AI app you choose, attach the files, and download each
-   answer to your Downloads folder.
-3. **Check.** Claude checks the quotes the answers rely on against the files they cite, and shows you what each answer
-   recommends, any quote it could not find or check, and where the answers differ.
+Want another round? With two or more answers, Claude can write a follow-up prompt for each chat, asking that model to
+assess the other answers.
 
 ## When to use it
 
@@ -106,7 +139,8 @@ paid, opening it again gives you a fresh button.
 Checks Upon Checks is made by Skylark Creations LLC (https://skylarkcreations.com/). Claude and Claude Code are
 products of Anthropic; this site and its skills are independent of Anthropic.
 
-Also: copywriting, a skill for Claude Code. Write the words customers read. Then have a reviewer check the claims. $29,
+Also: copywriting. Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its
+claims against your evidence. A skill for Claude Code, $29,
 one-time, plus sales tax where it applies: https://checksuponchecks.com/copywriting
 
 Free skills: https://github.com/checks-upon-checks/checks-upon-checks
