@@ -3,7 +3,7 @@
 > Skylark Creations LLC makes two paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
 > /consult gets you a second opinion from another AI on a big decision. With copywriting,
 > Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its claims against your
-> evidence.
+> evidence. Two more skills are free: grokbot-x-research and revive-agents.
 
 Stuck on a big decision in Claude Code? Get a second opinion from another AI. /consult is an add-on (a "skill") for
 Claude Code, Anthropic's coding tool. Use it when one model and one conversation may not be enough. Claude puts one to
@@ -18,17 +18,29 @@ its factual parts against your evidence.
 
 ## Pages
 
-- [/consult landing page in Markdown](https://checksuponchecks.com/index.md): an abridged worked example, the
-  workflow, requirements, checks, questions and refund terms
+- [Home page in Markdown](https://checksuponchecks.com/index.md): the shelf of all four skills, what the paid skills
+  need, what happens after you pay, and questions
+- [/consult landing page](https://checksuponchecks.com/consult), [in Markdown](https://checksuponchecks.com/consult.md):
+  an abridged worked example, the workflow, requirements, checks, questions and refund terms
 - [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01): Stripe checkout; a zip download follows
-- [copywriting landing page](https://checksuponchecks.com/copywriting): a worked example, the workflow, requirements,
-  checks, questions and refund terms
+- [copywriting landing page](https://checksuponchecks.com/copywriting),
+  [in Markdown](https://checksuponchecks.com/copywriting.md): a worked example, the workflow, requirements, checks,
+  questions and refund terms
 - [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02): Stripe checkout; a zip download follows
+- [Privacy](https://checksuponchecks.com/privacy.html), [in Markdown](https://checksuponchecks.com/privacy.md): our
+  website analytics, checkout and downloads, and how our free skills use data
 
 ## Optional
 
+- [All four pages in one file](https://checksuponchecks.com/llms-full.txt): this summary, then the home, /consult,
+  copywriting and privacy pages in Markdown
 - [Free skills on GitHub](https://github.com/checks-upon-checks/checks-upon-checks): the free Claude Code skills (MIT
   License) and the source of this site
+- [grokbot-x-research](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/grokbot-x-research):
+  free; Claude writes a prompt asking Grok to search X, you paste it into Grok and paste Grok's answer back, and Claude
+  checks the finds against the source pages it can open
+- [revive-agents](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/revive-agents): free; for
+  when Claude Code's background helper agents stay silent after an outage instead of picking up again
 
 ## Contact
 

@@ -1,0 +1,456 @@
+# Checks Upon Checks
+
+> Skylark Creations LLC makes two paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
+> /consult gets you a second opinion from another AI on a big decision. With copywriting,
+> Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its claims against your
+> evidence. Two more skills are free: grokbot-x-research and revive-agents.
+
+Stuck on a big decision in Claude Code? Get a second opinion from another AI. /consult is an add-on (a "skill") for
+Claude Code, Anthropic's coding tool. Use it when one model and one conversation may not be enough. Claude puts one to
+six files in a folder and writes one prompt. You paste the prompt and attach the files in any AI chat app that can read
+your files and lets you copy its reply, then bring the answers back, and Claude compares them with your files.
+
+The other models can be wrong too, so Claude also checks the quotes they cite.
+
+copywriting is a skill for Claude Code. Claude drafts from a product brief that uses customer words when you have them.
+A separate editor reviews each copy line against a checklist, and a reviewer who wrote none of the final wording checks
+its factual parts against your evidence.
+
+# A second opinion, and copy with its claims checked | Checks Upon Checks (https://checksuponchecks.com/)
+
+## Get a second opinion. Get copy with its claims checked.
+
+Add-ons ("skills") for Claude Code, Anthropic's coding tool. Two are $29 each, and two are free.
+
+The paid skills need Claude Code on your own computer, not a phone, and Node.js 18 or newer.
+
+### Paid skills
+
+#### /consult
+
+**Stuck on a big decision in Claude Code? Get a second opinion from another AI.**
+
+Claude puts one to six files in a folder and writes one prompt. You paste the prompt and attach the files in any AI chat
+app that can read your files and lets you copy its reply, then bring the answers back, and Claude compares them with
+your files.
+
+The other models can be wrong too, so Claude also checks the quotes they cite.
+
+$29, one-time, plus sales tax where it applies. [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01)
+
+Refund within 14 days, no questions.
+
+[See how /consult works](https://checksuponchecks.com/consult) ([in Markdown](https://checksuponchecks.com/consult.md))
+
+#### copywriting
+
+**Write the words customers read. Then have a reviewer check the claims.**
+
+Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its claims against your
+evidence.
+
+$29, one-time, plus sales tax where it applies. [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02)
+
+Refund within 14 days, no questions.
+
+[See how copywriting works](https://checksuponchecks.com/copywriting)
+
+### Free skills
+
+Each one's README on GitHub has its install commands for Claude Code.
+
+#### grokbot-x-research
+
+**Ask a question, and Claude writes a prompt asking Grok to search X for what people have built or measured about it.**
+
+Claude then checks Grok's finds against the source pages it can open (the paper, the code, the write-up) and tells you
+which finds those pages support and which stay unchecked.
+
+You need Node.js 18 or newer and internet access for the source checks. For a real run you also need Grok, where you
+paste the prompt yourself.
+
+Free, MIT License. [Get it on GitHub](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/grokbot-x-research)
+
+#### revive-agents
+
+**Did Claude Code's background helper agents stay silent after an outage? Ask Claude to try restarting them.**
+
+An outage here means your plan's usage limit ran out, tokens were exhausted, or the connection dropped.
+
+Try it first on six made-up helpers: its README shows how.
+
+You need Node.js 18 or newer.
+
+Free, MIT License. [Get it on GitHub](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/revive-agents)
+
+### What you need
+
+For the paid skills:
+
+- Claude Code on your own computer: the Claude desktop app's Code tab in a Local session, or Claude Code in a terminal.
+- Node.js 18 or newer.
+- For /consult: one or more other AI chat apps you already use that accept file attachments.
+- For /consult: a home folder whose path has no apostrophe.
+- For copywriting: ideally, a chat app from another AI company to act as the reviewer. With only Claude, use a fresh
+  Claude context; the review is labelled same-family if Claude wrote any of the wording under review.
+- For copywriting: real customer words for the brief: support emails, interview notes, reviews. With fewer than 10
+  excerpts or fewer than 5 different people, it writes plain descriptions of what the product visibly does.
+
+Each skill's own page has its full list.
+
+### After you pay
+
+1. Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and while your order shows
+   as paid, opening it again gives you a fresh button.
+2. The download is a zip. Install it once, as its README shows.
+3. Then start a new Claude Code session and type `/consult dry run` or `/copywriting dry run` to try the made-up worked
+   example that ships with it.
+
+Refund within 14 days, no questions. To ask for one, email hello@skylarkcreations.com with your receipt.
+
+### Questions
+
+#### What gets sent, and where?
+
+With /consult, Claude reads the files and prompt in your Claude Code session before you send them, and the files you
+attach and the prompt you paste into another company's chat app go to that company.
+
+With copywriting, Claude reads your brief and copy in your Claude Code session. A prompt you paste into another
+company's chat app carries the brief and the copy; the prompt and anything you attach go to that company.
+
+What each free skill runs, sends and fetches is in its README.
+
+#### Who makes them?
+
+Checks Upon Checks is made by Skylark Creations LLC (https://skylarkcreations.com/). Claude and Claude Code are
+products of Anthropic; this site and its skills are independent of Anthropic.
+
+Free skills: https://github.com/checks-upon-checks/checks-upon-checks
+
+Questions: hello@skylarkcreations.com
+
+# Stuck on a big decision in Claude Code? Get a second opinion from another AI. | /consult by Checks Upon Checks (https://checksuponchecks.com/consult)
+
+## Stuck on a big decision in Claude Code? Get a second opinion from another AI.
+
+/consult is an add-on (a "skill") for Claude Code, Anthropic's coding tool. Use it when one model and one conversation
+may not be enough. Claude puts one to six files in a folder and writes one prompt. You paste the prompt and attach the
+files in any AI chat app that can read your files and lets you copy its reply, then bring the answers back, and Claude
+compares them with your files.
+
+$29, one-time, plus sales tax where it applies. [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01)
+
+Needs Claude Code on your own computer, not a phone, and Node.js 18 or newer.
+
+Refund within 14 days, no questions. A zip download. The script is tested on Apple silicon Macs, Windows and Linux.
+
+### An example
+
+A made-up example.
+
+1. In Claude Code: a small shop app's cart shows 2 mugs at $12 each, total $36. Claude Code has said "Fixed!" three times
+   and the total is still wrong. Now it proposes rewriting the checkout. The folder holds
+   `01-cart-total.md`, `02-what-we-tried.md`, `03-checkout-today.md` and `04-rewrite-plan.md`, and `PROMPT.txt` asks:
+   "Rewrite the whole checkout, or not?"
+2. You paste the prompt and attach the files. Another AI: "Don't rewrite the checkout. Fix how the total is added up."
+   A third AI: "No rewrite. Fix how the total is added up."
+3. You bring the answers back, and Claude checks them against the files. Then you ask Claude Code for the fix, and the
+   total is $24.
+
+### How a consult goes
+
+1. **Pack.** Type `/consult` and the decision you are stuck on. Claude gathers one to six files, writes one prompt, and
+   gives you the path to each: the folder and the prompt.
+2. **Ask.** Start a new chat in each AI app you choose. Drag in the files, paste the same prompt, and save each
+   answer to your Downloads folder.
+3. **Bring it back.** Tell Claude the answers are in. It checks the quotes they cite, tells you which it could not
+   check, and shows you what each answer recommends. With two or more answers, it also shows where they differ and what
+   your files support.
+
+### Why not just copy the files across yourself?
+
+You can, and you still attach the files and paste the prompt yourself. /consult does these parts for you:
+
+- Claude gathers the one to six files that matter and writes one prompt, the same for every AI you ask.
+- Before you hand anything over, its script looks for known credential patterns in the prompt and in common text files.
+  The scan can miss sensitive material.
+- When the answers come back, Claude checks the quotes they cite against your files.
+- With two or more answers, Claude shows you where they differ and what your files support.
+
+### The quote check
+
+The other models can be wrong too, so Claude also checks the quotes they cite.
+
+In the worked example that ships with /consult, both answers cite the March report. One of them quotes words that are not
+in it.
+
+- Answer A cites "Orders in March: 12,400": FOUND in the file it cites (`01-march-report.md`, line 3).
+- Answer B cites "12,400 new customers in March": MISS: those words are not in the file it cites
+  (`01-march-report.md`). What `01-march-report.md` says, on line 7: New customers in March: 1,310
+
+From the worked example that ships with /consult. The example is made up, and one quote is planted on purpose. Type `/consult dry run` after installing to try the worked
+example.
+
+Want another round? With two or more answers, Claude can write a follow-up prompt for each chat, asking that model to
+assess the other answers.
+
+### When to use it
+
+When a decision is about to rest on one model's reading: a spend, keep or kill call, a design that failed review
+twice, a number still flat after two fixes. If the code, the data or a search can answer it, it is not a consult.
+
+Two models agreeing is weak evidence, because models can share a mistake. Where they differ is where /consult looks
+first.
+
+The check matches text, not meaning: a reworded quote is not found, and a found quote can still be used to claim
+something the file does not say. Claude reads each claim beside its quote for that.
+
+### Get /consult
+
+#### What you get
+
+A zip with the skill: its instructions, one script with its own self-test, and a made-up worked example.
+
+Install once: unzip it, run the install command and the self-test, or paste the prompt from its README into Claude
+Code.
+
+### What you need
+
+- Claude Code on your own computer: the Claude desktop app's Code tab in a Local session, or Claude Code in a terminal.
+- Node.js 18 or newer.
+- A home folder whose path has no apostrophe. /consult does not support home paths with an apostrophe, such as C:\Users\O'Brien.
+- One or more other AI chat apps you already use that accept file attachments.
+
+### How it was checked
+
+The /consult 1.0.1 self-test passed 182 of 182 checks.
+
+A reviewer from another AI company, OpenAI's Codex, reviewed the package in eight rounds before its first release, plus
+a round on macOS. It reviewed the 1.0.1 update in five more rounds.
+
+Before the first release, fresh Claude agents ran the original worked example and reported what in the instructions confused
+them.
+
+The install, self-test and dry-run commands pass automated tests on macOS (Apple silicon), Windows and Linux. In
+Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked example ran on
+Windows.
+
+### Questions
+
+#### What gets uploaded, and where?
+
+The files you attach and the prompt you paste into each chat app go to the company that runs that app. You choose what
+to attach.
+
+The /consult script itself makes no network calls; Claude reads the files in your Claude Code session, as it reads any
+file.
+
+Before handing anything over, Claude reads the attachments and the prompt in full, and the script scans the prompt and
+text attachments for known credential patterns and the names you list. The scan can miss sensitive material.
+
+#### Which AI apps does it work with?
+
+Use a chat app that can read the evidence files you attach and whose replies you can download as Markdown or copy into
+a plain-text file. Ideally at least one comes from a different company than the model whose work is in question. You
+use the apps yourself; Claude never signs in to them.
+
+#### Which computers?
+
+Claude Code on your own computer with Node.js 18 or newer. The script is tested on Apple silicon Macs, Windows and
+Linux. In Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked
+example ran on Windows.
+
+#### Can I get a refund?
+
+Refund within 14 days, no questions. To ask for one, email hello@skylarkcreations.com with your receipt.
+
+#### How do I get it after paying?
+
+Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and while your order shows as
+paid, opening it again gives you a fresh button.
+
+#### Who makes it?
+
+Checks Upon Checks is made by Skylark Creations LLC (https://skylarkcreations.com/). Claude and Claude Code are
+products of Anthropic; this site and its skills are independent of Anthropic.
+
+Also: copywriting. Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its
+claims against your evidence. A skill for Claude Code, $29,
+one-time, plus sales tax where it applies. [See how copywriting works](https://checksuponchecks.com/copywriting)
+
+Free skills: https://github.com/checks-upon-checks/checks-upon-checks
+
+Questions: hello@skylarkcreations.com
+
+# copywriting: customer-facing copy, edited for defects and claims-checked | Checks Upon Checks (https://checksuponchecks.com/copywriting)
+
+## Write the words customers read. Then have a reviewer check the claims.
+
+copywriting is a skill for Claude Code. Claude drafts from a product brief that uses customer words when you have them.
+A separate editor reviews each copy line against a checklist, and a reviewer who wrote none of the final wording checks
+its factual parts against your evidence. A small script checks each report's format and matches its fingerprint to the
+exact copy file.
+
+$29, one-time, plus sales tax where it applies.
+
+[Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02)
+
+Needs Claude Code on your own computer, not a phone, and Node.js 18 or newer.
+
+Refund within 14 days, no questions. A zip download. The script and its self-test pass automated tests on macOS, Windows
+and Linux.
+
+The draft says ~~"Loved by 10,000 home cooks."~~
+
+Deleted: nothing backs the number.
+
+The draft says ~~"Only 3 spots left in the free beta!"~~
+
+Becomes "Free beta.", because the beta has no limit.
+
+From the worked example that ships with copywriting, a made-up product called Kettle. Type `/copywriting dry run` after
+installing to watch it.
+
+### How it goes
+
+1. **Brief.** Type `/copywriting` with the product and the surface, for example a landing page. If the product has no
+   brief yet, Claude builds one with you from what the product actually does and any real customer words you have.
+2. **Draft.** Claude writes plain, literal copy and marks anything it cannot back up as `[UNSOURCED]`.
+3. **Editor review.** A separate editor gives every line a verdict on each check that is on, with the smallest rewrite
+   for every failure. You can paste the editor's prompt into a chat app from another AI company, or let Claude run it in
+   a fresh context.
+4. **Claims check.** A reviewer who wrote none of the wording marks each factual sentence as holding, not holding as
+   written, or not checkable from what you attached. Copy ships only when this check reads READY on the final file.
+5. **People.** For a landing page, store listing or onboarding, the skill asks you to test the copy with real people.
+
+### What it does not promise
+
+The editor looks for defects and suggests fixes; the skill makes no promise of more sign-ups. Every complete editor
+report carries this exact line: "No check in this pass is shown to raise conversion or return; the checks remove
+defects."
+
+### What you get
+
+A zip with the skill: its instructions, its checklist and references, one script with its own self-test, and a made-up
+worked example.
+
+Install it once, as its README shows.
+
+### What you need
+
+- Claude Code on your own computer: the Claude desktop app's Code tab in a Local session, or Claude Code in a terminal.
+- Node.js 18 or newer.
+- Ideally, a chat app from another AI company to act as the reviewer. With only Claude, use a fresh Claude context; the
+  review is labelled same-family if Claude wrote any of the wording under review.
+- Real customer words for the brief: support emails, interview notes, reviews. With fewer than 10 excerpts or fewer than
+  5 different people, it writes plain descriptions of what the product visibly does.
+
+### How it was checked
+
+A reviewer from another AI company, OpenAI's Codex, reviewed the package in four rounds and the README's factual
+sentences in six.
+
+Fresh Claude agents ran the worked example five times and reported what confused them.
+
+The install, self-test and dry-run script commands pass automated tests on macOS, Windows and Linux.
+
+### Questions
+
+#### What gets sent, and where?
+
+The prompts you paste into another company's chat app go to that company. The skill asks you to confirm you may share a
+brief, customer quotes or unreleased product details before you paste them.
+
+#### Can I get a refund?
+
+Refund within 14 days, no questions. Email [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com) with your
+receipt.
+
+#### How do I get it after paying?
+
+Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and while your order shows as
+paid, opening it again gives you a fresh button.
+
+#### Who makes it?
+
+Checks Upon Checks is made by Skylark Creations LLC. Claude and Claude Code are products of Anthropic; this site and its
+skills are independent of Anthropic.
+
+### Also: /consult
+
+Ask other AI models. Then check what they quote. A skill for Claude Code, $29, one-time, plus sales tax where it
+applies.
+
+[See how /consult works](https://checksuponchecks.com/consult)
+
+### Get copywriting
+
+$29, one-time, plus sales tax where it applies. Refund within 14 days, no questions.
+
+[Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02)
+
+---
+
+Checks Upon Checks is made by [Skylark Creations LLC](https://skylarkcreations.com/).
+
+Free skills: [checks-upon-checks on GitHub](https://github.com/checks-upon-checks/checks-upon-checks)
+
+Questions: [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
+
+[Privacy](https://checksuponchecks.com/privacy.html)
+
+# Privacy | Checks Upon Checks (https://checksuponchecks.com/privacy.html)
+
+## Privacy
+
+Checks Upon Checks is made by Skylark Creations LLC. This page describes our website analytics, checkout and downloads,
+and how our free skills use data. Questions: [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com).
+
+### This site
+
+- We load PostHog's browser library to count page views. We set it to keep analytics state in memory and turn off
+  session replay and automatic click tracking.
+- We record when the questions section first comes into view and which Buy button you click. Our page-view analytics are
+  set up to include campaign tags and the referrer when your browser provides one.
+- Requests to PostHog can reveal the IP address used to connect and browser details such as the user agent.
+
+### Buying a paid skill
+
+- You enter your payment details in Stripe Checkout. Under Stripe Managed Payments, Link sends the receipt.
+- After you pay, Stripe sends you to our download page. Our download service reads the Stripe checkout session, with its
+  line items, to check your purchase, and shows a download button.
+- The download service's own log records each lookup's outcome without your checkout session id or email address. We
+  cache paid results by checkout session id; a reload can reuse the result for up to 10 minutes, and expired entries can
+  stay in memory until they are overwritten, evicted or the service restarts.
+- Render, our hosting provider, keeps request logs for the download service: the request address, the client IP address
+  and the user agent. The thank-you address contains your Stripe checkout session id; the download address contains a
+  15-minute download token. While your order shows as paid, the thank-you address works as a download link, so anyone
+  with access to those logs could use it.
+- Email [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com) with questions; your message shares your email
+  address and anything you include. For a refund, include your receipt.
+
+### The skills themselves
+
+- Neither free skill has dedicated usage reporting. The revive-agents script makes no network requests. The
+  grokbot-x-research skill requests source pages, which can include our site if it is a source or a redirect
+  destination; its requests identify the checker in the user agent. It saves prompts, Grok's replies and fetched pages
+  on your computer.
+- What each free skill runs, sends and fetches is in its README.
+- With /consult, Claude reads the files and prompt in your Claude Code session before you send them, and the files you
+  attach and the prompt you paste into another company's chat app go to that company.
+- With copywriting, Claude reads your brief and copy in your Claude Code session. A prompt you paste into another
+  company's chat app carries the brief and the copy; the prompt and anything you attach go to that company.
+
+### Contact
+
+[hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
+
+---
+
+Checks Upon Checks is made by [Skylark Creations LLC](https://skylarkcreations.com/).
+
+Free skills: [checks-upon-checks on GitHub](https://github.com/checks-upon-checks/checks-upon-checks)
+
+Questions: [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
+
+[Privacy](https://checksuponchecks.com/privacy.html)
