@@ -111,4 +111,4 @@ Free skills: [checks-upon-checks on GitHub](https://github.com/checks-upon-check
 
 Questions: [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
 
-[Privacy](https://checksuponchecks.com/privacy.html)
+[Terms of sale](https://checksuponchecks.com/terms.html) · [Privacy](https://checksuponchecks.com/privacy.html)

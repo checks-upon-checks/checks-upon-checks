@@ -1,5 +1,5 @@
 // node tools/md-pages/build.mjs [site folder] [--check]
-// Writes a Markdown copy of each page listed in PAGES (site/copywriting.md, site/privacy.md) from the built HTML, so the
+// Writes a Markdown copy of each page listed in PAGES (copywriting, privacy, terms) from the built HTML, so the
 // copy cannot drift from the page: the same words, as Markdown, with links made absolute. index.md and consult.md are
 // kept by hand and are not written here.
 // --check writes nothing: it exits 1 and names each copy that differs from what this script would write.
@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const PAGES = [["copywriting.html", "copywriting.md"], ["privacy.html", "privacy.md"]];
+const PAGES = [["copywriting.html", "copywriting.md"], ["privacy.html", "privacy.md"], ["terms.html", "terms.md"]];
 const WIDTH = 120;
 
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);

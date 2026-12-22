@@ -10,13 +10,14 @@ written whole by `../tools/shelf-page/build.mjs`, which copies the analytics, fo
 and each Buy link from the skill's own page.
 
 Also served: `privacy.html` (the privacy page, linked from the footer; same style as `copywriting.html`, same analytics),
+`terms.html` (the terms of sale for the paid skills, linked from the footer; made from `privacy.html`'s frame),
 `robots.txt`, `sitemap.xml`, and the share images `og.png` (/consult) and `og-copywriting.png` (rendered from the HTML
 files in `../tools/share-image/` by its `render.ps1`).
 
 For AI agents: each page names its Markdown copy in a `<link rel="alternate" type="text/markdown">`. `index.md` and
-`consult.md` are kept by hand; `copywriting.md` and `privacy.md` are written from the built pages by
-`../tools/md-pages/build.mjs` (run it after either page changes; `--check` says whether they are current). `llms.txt` is
-the index for agents, kept by hand; `llms-full.txt` is llms.txt's summary followed by the four Markdown copies, written by
+`consult.md` are kept by hand; `copywriting.md`, `privacy.md` and `terms.md` are written from the built pages by
+`../tools/md-pages/build.mjs` (run it after any of those pages changes; `--check` says whether they are current). `llms.txt` is
+the index for agents, kept by hand; `llms-full.txt` is llms.txt's summary followed by the five Markdown copies, written by
 `../tools/llms-full/build.mjs` (run it after any of those files changes; `--check` exits 1 when it is stale). The home
 page's structured data lists the four skills, from the same words as its shelf.
 

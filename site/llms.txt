@@ -29,11 +29,13 @@ its factual parts against your evidence.
 - [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02): Stripe checkout; a zip download follows
 - [Privacy](https://checksuponchecks.com/privacy.html), [in Markdown](https://checksuponchecks.com/privacy.md): our
   website analytics, checkout and downloads, and how our free skills use data
+- [Terms of sale](https://checksuponchecks.com/terms.html), [in Markdown](https://checksuponchecks.com/terms.md): what a
+  buyer of a paid skill gets, price, refunds and how the files may be used
 
 ## Optional
 
-- [All four pages in one file](https://checksuponchecks.com/llms-full.txt): this summary, then the home, /consult,
-  copywriting and privacy pages in Markdown
+- [All five pages in one file](https://checksuponchecks.com/llms-full.txt): this summary, then the home, /consult,
+  copywriting, privacy and terms pages in Markdown
 - [Free skills on GitHub](https://github.com/checks-upon-checks/checks-upon-checks): the free Claude Code skills (MIT
   License) and the source of this site
 - [grokbot-x-research](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/grokbot-x-research):

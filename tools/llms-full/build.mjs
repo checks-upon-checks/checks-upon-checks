@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const PAGES = [["index.html", "index.md"], ["consult.html", "consult.md"], ["copywriting.html", "copywriting.md"],
-  ["privacy.html", "privacy.md"]];
+  ["privacy.html", "privacy.md"], ["terms.html", "terms.md"]];
 
 const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
