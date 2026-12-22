@@ -23,6 +23,8 @@ const SITE = "https://checksuponchecks.com/";
 const TITLE = "A second opinion, and copy with its claims checked | Checks Upon Checks";
 const H1 = ["Get a second opinion.", "Get copy with its claims checked."];
 const DESCRIPTION = "Skills for Claude Code: /consult and copywriting, $29 each, one-time, plus sales tax where it applies, and two free skills, grokbot-x-research and revive-agents.";
+// The words on site/og-home.png, drawn by tools/share-image/og-home.html: change them together.
+const IMAGE_ALT = "Checks Upon Checks. Get a second opinion. Get copy with its claims checked. Skills for Claude Code. /consult, $29: Stuck on a big decision in Claude Code? Claude writes one prompt. You paste it into another AI and bring the answers back. copywriting, $29: Claude drafts your product copy. A fresh Claude session or an outside AI chat checks its claims against your evidence. grokbot-x-research, free. revive-agents, free. Paid skills: $29 each, one-time, plus sales tax where it applies.";
 
 // The four skills' words, written once: the shelf below and the structured data both read them.
 const SKILL = {
@@ -201,7 +203,12 @@ const html = `<!doctype html>
 <meta property="og:url" content="${SITE}">
 <meta property="og:title" content="${H1.join(" ")}">
 <meta property="og:description" content="${DESCRIPTION}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${SITE}og-home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${IMAGE_ALT}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 ${ld}

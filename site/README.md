@@ -11,8 +11,8 @@ and each Buy link from the skill's own page.
 
 Also served: `privacy.html` (the privacy page, linked from the footer; same style as `copywriting.html`, same analytics),
 `terms.html` (the terms of sale for the paid skills, linked from the footer; made from `privacy.html`'s frame),
-`robots.txt`, `sitemap.xml`, and the share images `og.png` (/consult) and `og-copywriting.png` (rendered from the HTML
-files in `../tools/share-image/` by its `render.ps1`).
+`robots.txt`, `sitemap.xml`, and the share images `og-home.png` (the home page), `og.png` (/consult) and
+`og-copywriting.png` (rendered from the HTML files in `../tools/share-image/` by its `render.ps1`).
 
 For AI agents: each page names its Markdown copy in a `<link rel="alternate" type="text/markdown">`. `index.md` and
 `consult.md` are kept by hand; `copywriting.md`, `privacy.md` and `terms.md` are written from the built pages by
