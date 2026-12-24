@@ -105,6 +105,9 @@ section .wrap{max-width:46rem}
 section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
 @media (max-width:52rem){.hero{grid-template-columns:1fr;gap:var(--s6);padding-top:var(--s3)}section .wrap.two{grid-template-columns:1fr}}
 @media (max-width:34rem){body{font-size:1.0625rem}header.site{padding:var(--s4) 0}h1{font-size:2.05rem;margin-bottom:var(--s4)}.lede{font-size:1.0625rem;margin-bottom:var(--s4)}.strip{display:block;font-size:1rem;margin:0 0 var(--s4);padding:var(--s2) var(--s3);background:var(--sheet);border-left:3px solid var(--miss)}.strip b{color:var(--miss)}.galley{padding:var(--s4)}.cite{font-size:1.1rem}}
+.ba{border-collapse:collapse;width:100%;margin:1rem 0}.ba th{text-align:left}.ba th,.ba td{padding:.7rem .9rem .7rem 0;border-top:1px solid currentColor;vertical-align:top;width:34%}.ba td:first-child{opacity:.8}
+@media (max-width:640px){.ba thead{position:absolute;clip-path:inset(50%)}.ba tr{display:block;border-top:1px solid currentColor;padding:.6rem 0}.ba td{display:block;width:auto;border:0;padding:.15rem 0}.ba td::before{content:attr(data-h) ": ";font-weight:700}}
+.ba{list-style:none;margin:1.2rem 0;padding:0}.ba li{padding:.9rem 0;border-top:1px solid #9db0b8}.ba p{margin:0 0 .3rem}.ba b{font-size:1.1rem}
 </style></head><body><header class="site"><div class="wrap"><a class="brand" href="/">Checks <span>Upon</span> Checks</a><nav aria-label="Skills"><a href="/consult">/consult</a><a href="/copywriting">copywriting</a></nav></div></header>
 <main><div class="wrap hero">
   <div>
@@ -114,6 +117,7 @@ section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap
     <div class="buyblock">
   <p class="price">$29, one-time, plus sales tax where it applies.</p>
   <a class="btn" data-cta="copywriting_hero" href="https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02">Buy copywriting for $29</a>
+  <p class="fine">Stripe’s payment page will show our company name, Skylark Creations LLC.</p>
   <p class="fine">Needs Claude Code on your own computer, not a phone, and Node.js 18 or newer.</p>
   <p class="fine">Refund within 14 days, no questions. A zip download. The script and its self-test pass automated tests on macOS, Windows and Linux.</p>
 </div>
@@ -130,6 +134,20 @@ section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap
   <figcaption id="ex-cap">From the worked example that ships with copywriting, a made-up product called Kettle. Type <code>/copywriting dry run</code> after installing to watch it.</figcaption>
 </figure>
 </div>
+<section id="result"><div class="wrap">
+  <h2>What you get back</h2>
+  <p>Lines from the worked example that ships with copywriting: the draft line struck through, the final copy, and why it changed.</p>
+  <ul class="ba">
+    <li><p><span class="struck">The best way to plan your grocery shopping.</span></p><p><b>Recipe in, shopping list out.</b></p><p>“Best” has no source.</p></li>
+    <li><p><b>Paste a recipe link and Kettle turns it into a shopping list grouped by store aisle.</b></p><p>Kept: the brief backs it.</p></li>
+    <li><p><span class="struck">Works with any recipe website.</span></p><p><b>Works with recipe pages that publish standard recipe data.</b></p><p>Pages without recipe data fail.</p></li>
+    <li><p><span class="struck">Loved by 10,000 home cooks.</span></p><p>Deleted: nothing backs the number.</p></li>
+    <li><p><span class="struck">Only 3 spots left in the free beta!</span></p><p><b>Free beta.</b></p><p>The beta has no limit.</p></li>
+    <li><p><span class="struck">No thanks, I enjoy wandering the aisles</span></p><p><b>Not now</b></p><p>The old line mocks the person who says no.</p></li>
+    <li><p><span class="struck">Something went wrong.</span></p><p><b>We couldn’t find a recipe on that page. You can paste the ingredients instead.</b></p><p>It named neither the problem nor the way out.</p></li>
+  </ul>
+  <p>Kettle is a made-up product. The reasons here are shortened from the editor’s report.</p>
+</div></section>
 <section id="how"><div class="wrap">
   <h2>How it goes</h2>
   <ol class="steps">
@@ -139,6 +157,11 @@ section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap
     <li><span class="n" aria-hidden="true">04</span><div><b>Claims check.</b> A reviewer who wrote none of the wording marks each factual sentence as holding, not holding as written, or not checkable from what you attached. Copy ships only when this check reads READY on the final file.</div></li>
     <li><span class="n" aria-hidden="true">05</span><div><b>People.</b> For a landing page, store listing or onboarding, the skill asks you to test the copy with real people.</div></li>
   </ol>
+</div></section>
+<section id="free"><div class="wrap">
+  <h2>Why not a free copywriting skill?</h2>
+  <p>There are good ones. The free <a href="https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting">copywriting skill in marketingskills</a> also tells Claude to write only claims the source material supports. It points to a separate copy-editing skill for line-by-line review. If that is enough, start there.</p>
+  <p>This one also requires a claims check. A reviewer who wrote none of the final wording marks each factual sentence against your evidence, and a script matches that report to the exact copy file.</p>
 </div></section>
 <section><div class="wrap">
   <h2>What it does not promise</h2>
@@ -181,6 +204,7 @@ section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap
     <h2>Get copywriting</h2>
     <p>$29, one-time, plus sales tax where it applies. Refund within 14 days, no questions.</p>
     <a class="btn" data-cta="copywriting_final" href="https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02">Buy copywriting for $29</a>
+    <p class="fine">Stripe’s payment page will show our company name, Skylark Creations LLC.</p>
   </div>
 </div></section>
 </main>

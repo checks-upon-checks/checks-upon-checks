@@ -38,7 +38,7 @@ The other models can be wrong too, so Claude also checks the quotes they cite.
 
 $29, one-time, plus sales tax where it applies. [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01)
 
-Refund within 14 days, no questions.
+Refund within 14 days, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
 
 [See how /consult works](https://checksuponchecks.com/consult) ([in Markdown](https://checksuponchecks.com/consult.md))
 
@@ -51,7 +51,7 @@ evidence.
 
 $29, one-time, plus sales tax where it applies. [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02)
 
-Refund within 14 days, no questions.
+Refund within 14 days, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
 
 [See how copywriting works](https://checksuponchecks.com/copywriting)
 
@@ -139,6 +139,7 @@ files in any AI chat app that can read your files and lets you copy its reply, t
 compares them with your files.
 
 $29, one-time, plus sales tax where it applies. [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01)
+Stripe's payment page will show our company name, Skylark Creations LLC.
 
 Needs Claude Code on your own computer, not a phone, and Node.js 18 or newer.
 
@@ -148,14 +149,34 @@ Refund within 14 days, no questions. A zip download. The script is tested on App
 
 A made-up example.
 
-1. In Claude Code: a small shop app's cart shows 2 mugs at $12 each, total $36. Claude Code has said "Fixed!" three times
-   and the total is still wrong. Now it proposes rewriting the checkout. The folder holds
-   `01-cart-total.md`, `02-what-we-tried.md`, `03-checkout-today.md` and `04-rewrite-plan.md`, and `PROMPT.txt` asks:
-   "Rewrite the whole checkout, or not?"
-2. You paste the prompt and attach the files. Another AI: "Don't rewrite the checkout. Fix how the total is added up."
-   A third AI: "No rewrite. Fix how the total is added up."
-3. You bring the answers back, and Claude checks them against the files. Then you ask Claude Code for the fix, and the
-   total is $24.
+1. In Claude Code: a small app has 840 people on its free plan and 22 who pay, and loses $112 a month. Claude Code has
+   said "Keep it.", "Drop it." and "Keep it." again. The folder holds `01-monthly-costs.md`, `02-who-upgraded.md`,
+   `03-free-plan-use.md` and `04-two-options.md`, and `PROMPT.txt` asks: "Drop the free plan, or keep it?"
+2. You paste the prompt and attach the files. Another AI: "Keep it. 17 of your 22 paying customers started free."
+   A third AI: "Drop it. It costs more than your customers pay you."
+3. You bring the answers back, and Claude checks both against your files. They differ. In your file 02, line 4: "17 of 22
+   started free".
+
+### What you get back
+
+A small shop asks: is this blog post ready to publish? Two answers come back, and they disagree. This is what Claude
+wrote after checking both, shortened.
+
+> **The draft post is not ready to publish.** Its headline says 12,400 new customers, but the March report says 12,400 is
+> orders. New customers were 1,310.
+>
+> - **Model A says not ready,** because the headline counts orders as new customers. The report supports this, and all 3
+>   of its quotes were found in the files it cited.
+> - **Model B says ready,** because the headline matches the report. The report contradicts this. 1 of its 3 quotes was
+>   not found.
+>
+> **The bundle "brought" all 12,400:** the report says it was 61% of March orders. Neither model caught this.
+>
+> **What it all rests on:** that the report labels its numbers correctly. The cheapest test is to look up March's new
+> customers in the dashboard.
+
+From a run of `/consult dry run`, the made-up example that ships with /consult. Its two answers are made up too, and one
+quote is wrong on purpose.
 
 ### How a consult goes
 
@@ -176,6 +197,17 @@ You can, and you still attach the files and paste the prompt yourself. /consult 
   The scan can miss sensitive material.
 - When the answers come back, Claude checks the quotes they cite against your files.
 - With two or more answers, Claude shows you where they differ and what your files support.
+
+#### Why not a free one?
+
+OpenAI's [Codex plugin](https://github.com/openai/codex-plugin-cc) and Trail of Bits'
+[second-opinion](https://github.com/trailofbits/skills/tree/main/plugins/second-opinion) are free to install and review
+your code changes from Claude Code, with no pasting. The Codex plugin can also question your design choices.
+[PAL](https://github.com/BeehiveInnovations/pal-mcp-server) is free to install too, and can ask several models you have
+set up for their opinions. Each needs its own setup first. If one of them fits, start there.
+
+Use /consult to get outside opinions on a hard decision from chat apps, with the files you choose. Claude checks the
+quotes each answer cites against your files, and flags any it can't check.
 
 ### The quote check
 
@@ -295,6 +327,8 @@ $29, one-time, plus sales tax where it applies.
 
 [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02)
 
+Stripe's payment page will show our company name, Skylark Creations LLC.
+
 Needs Claude Code on your own computer, not a phone, and Node.js 18 or newer.
 
 Refund within 14 days, no questions. A zip download. The script and its self-test pass automated tests on macOS, Windows
@@ -311,6 +345,45 @@ Becomes "Free beta.", because the beta has no limit.
 From the worked example that ships with copywriting, a made-up product called Kettle. Type `/copywriting dry run` after
 installing to watch it.
 
+### What you get back
+
+Lines from the worked example that ships with copywriting: the draft line struck through, the final copy, and why it
+changed.
+
+- ~~The best way to plan your grocery shopping.~~
+
+    **Recipe in, shopping list out.**
+
+    "Best" has no source.
+- **Paste a recipe link and Kettle turns it into a shopping list grouped by store aisle.**
+
+    Kept: the brief backs it.
+- ~~Works with any recipe website.~~
+
+    **Works with recipe pages that publish standard recipe data.**
+
+    Pages without recipe data fail.
+- ~~Loved by 10,000 home cooks.~~
+
+    Deleted: nothing backs the number.
+- ~~Only 3 spots left in the free beta!~~
+
+    **Free beta.**
+
+    The beta has no limit.
+- ~~No thanks, I enjoy wandering the aisles~~
+
+    **Not now**
+
+    The old line mocks the person who says no.
+- ~~Something went wrong.~~
+
+    **We couldn't find a recipe on that page. You can paste the ingredients instead.**
+
+    It named neither the problem nor the way out.
+
+Kettle is a made-up product. The reasons here are shortened from the editor's report.
+
 ### How it goes
 
 1. **Brief.** Type `/copywriting` with the product and the surface, for example a landing page. If the product has no
@@ -322,6 +395,16 @@ installing to watch it.
 4. **Claims check.** A reviewer who wrote none of the wording marks each factual sentence as holding, not holding as
    written, or not checkable from what you attached. Copy ships only when this check reads READY on the final file.
 5. **People.** For a landing page, store listing or onboarding, the skill asks you to test the copy with real people.
+
+### Why not a free copywriting skill?
+
+There are good ones. The free [copywriting skill in
+marketingskills](https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting) also tells Claude to
+write only claims the source material supports. It points to a separate copy-editing skill for line-by-line review. If
+that is enough, start there.
+
+This one also requires a claims check. A reviewer who wrote none of the final wording marks each factual sentence
+against your evidence, and a script matches that report to the exact copy file.
 
 ### What it does not promise
 
@@ -388,6 +471,8 @@ applies.
 $29, one-time, plus sales tax where it applies. Refund within 14 days, no questions.
 
 [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02)
+
+Stripe's payment page will show our company name, Skylark Creations LLC.
 
 ---
 

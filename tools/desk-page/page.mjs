@@ -27,9 +27,10 @@ const hand = (c) => `<div class="hand ${c}" aria-hidden="true"><svg><use href="#
 const tick = svg("0 0 40 36", `<path d="M4 20L15 31L36 5" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`, "tick");
 const cross = svg("0 0 36 36", `<path d="M6 6 30 30M30 6 6 30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>`, "cross");
 const up = svg("0 0 20 20", `<path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`);
-const FILES = ["01-cart-total.md", "02-what-we-tried.md", "03-checkout-today.md", "04-rewrite-plan.md"];
+const FILES = ["01-monthly-costs.md", "02-who-upgraded.md", "03-free-plan-use.md", "04-two-options.md"];
 const folder = `<div class="folder">${folderBack}${FILES.map((f, i) => `<span class="slip s${i}">${f}</span>`).join("")}${folderFront}</div>`;
-const mugs = svg("0 0 64 34", `<g><path d="M24 11c9-2 9 12 0 11" fill="none" stroke="#1F7674" stroke-width="4"/><path d="M3 5h22v21q0 6-6 6H9q-6 0-6-6Z" fill="#2E8C8A"/><path d="M3 5h22v5H3Z" fill="#1F7674"/></g><path d="M54 11c9-2 9 12 0 11" fill="none" stroke="#B8421F" stroke-width="4"/><path d="M33 5h22v21q0 6-6 6H39q-6 0-6-6Z" fill="#E8633A"/><path d="M33 5h22v5H33Z" fill="#B8421F"/>`, "mugs");
+const person = (x, c) => `<g fill="${c}"><circle cx="${x}" cy="9" r="5.500"/><path d="M${x - 8} 32v-6q0-9 8-9t8 9v6Z"/></g>`.replace(/(\.\d)00/g, "$1");
+const crowd = svg("0 0 64 34", person(12, "#8FB9B7") + person(28, "#5FA09E") + person(52, "#E8633A"), "mugs");
 const clip = `<svg class="clip" aria-hidden="true"><use href="#pair"/></svg>`;
 
 const hero = `
@@ -37,16 +38,16 @@ const hero = `
   <figcaption id="pic-cap"><span>A made-up example.</span> <button type="button" class="play" hidden>Play again</button></figcaption>
   <div class="scene">
     <div class="win w1">${dots}<b>In Claude Code</b>
-      <div class="cart">${mugs}<span>2 mugs at $12&nbsp;each</span><strong>Total <em>$36</em></strong></div>
-      <div class="ask1"><p class="tries"><span>Fixed!</span> <span>Fixed!</span> <span>Fixed!</span></p><p class="q">Rewrite the checkout?</p><span class="cmd"><i>&gt;</i> /consult</span></div></div>
+      <div class="cart">${crowd}<span>840 free, 22&nbsp;pay</span><strong>Loses <em>$112</em></strong></div>
+      <div class="ask1"><p class="tries"><span>Keep it.</span> <span>Drop it.</span> <span>Keep it.</span></p><p class="q">Drop the free plan?</p><span class="cmd"><i>&gt;</i> /consult</span></div></div>
     <div class="set">${folder}
-    <div class="prompt"><b>PROMPT.txt</b><span class="ask">Rewrite the whole checkout, or not?</span></div></div>
+    <div class="prompt"><b>PROMPT.txt</b><span class="ask">Drop the free plan, or keep it?</span></div></div>
     <p class="say one">${down}<span>You paste the prompt and attach the files <em>in any AI chat app that can read your files<br> and lets you copy its reply</em></span>${down}</p>
-    <div class="chat a"><b>Another AI</b><p><strong>“Don’t rewrite the checkout.</strong> Fix how the total is added up.”</p>${clip}</div>
-    <div class="chat b"><b>A third AI</b><p><strong>“No rewrite.</strong> Fix how the total is added up.”</p>${clip}</div>
+    <div class="chat a"><b>Another AI</b><p><strong>“Keep it.</strong> 17 of your 22 paying customers started free.”</p>${clip}</div>
+    <div class="chat b"><b>A third AI</b><p><strong>“Drop it.</strong> It costs more than your customers pay you.”</p>${clip}</div>
     <div class="ans a" aria-hidden="true"><s></s><s></s><s></s></div><div class="ans b" aria-hidden="true"><s></s><s></s><s></s></div>
     <p class="say two">${down}<span>You bring the answers back</span>${down}</p>
-    <div class="laptop"><div class="win w2">${dots}<b>Claude Code<span class="fix"> fixes it when you ask</span></b><div class="code" aria-hidden="true"><i></i><i class="bad"></i><i class="good"></i><i></i><u class="scan"></u></div><div class="done">${mugs}<span>2 mugs at $12&nbsp;each</span><strong>Total <s>$36</s> <em>$24</em></strong>${tick}</div></div><div class="deck" aria-hidden="true"></div></div>
+    <div class="laptop"><div class="win w2">${dots}<b>Claude Code<span class="fix"> checks both answers</span></b><div class="code" aria-hidden="true"><i></i><i class="mid"></i><i></i><u class="scan"></u></div><div class="done"><span>They differ. In your file 02, line 4:</span><strong><em>17 of 22<br>started free</em></strong>${tick}</div></div><div class="deck" aria-hidden="true"></div></div>
     <div class="carry" aria-hidden="true"></div>
     ${hand("l")}${hand("r")}
   </div>
@@ -54,9 +55,9 @@ const hero = `
 
 const pencil = svg("0 0 44 420", `<g fill="#3C1804"><path d="M2 8Q22 -8 42 8V366L22 422L2 366Z" opacity=".13" stroke="#3C1804" stroke-width="10" stroke-linejoin="round" transform="translate(13 11)"/><path d="M2 8Q22 -8 42 8V366L22 422L2 366Z" opacity=".2" transform="translate(11 9)"/></g><path d="M22 420L42 366H2Z" fill="#F0D9A8"/><path d="M22 420L29 400H15Z" fill="#22262E"/><path d="M2 56H42V368H2Z" fill="#E8502F"/><path d="M2 56H14V368H2Z" fill="#FF7A52"/><path d="M31 56H42V368H31Z" fill="#B83719"/><path d="M1 34H43V60H1Z" fill="#C9CCD3"/><path d="M1 42H43M1 51H43" stroke="#9A9EA8" stroke-width="2"/><path d="M2 34V16Q2 0 22 0T42 16V34Z" fill="#F2A3A0"/>`, "pencil");
 
-const step1 = `<div class="pic p1" aria-hidden="true"><div class="win">${dots}<span class="cmd"><i>&gt;</i> /consult <q>Rewrite the whole checkout, or not?</q></span></div>${folder}<div class="prompt"><b>PROMPT.txt</b><s></s><s></s><s></s><s></s></div></div>`;
-const step2 = `<div class="pic p2" aria-hidden="true"><div class="chat back2"><b></b></div><div class="chat"><b>Another AI</b><div class="drop">${FILES.map((f) => `<span class="chip">${f}</span>`).join("")}</div><div class="box"><span>Rewrite the whole checkout, or not?</span><i class="send">${up}</i></div></div>${hand("r")}</div>`;
-const step3 = `<div class="pic p3" aria-hidden="true"><div class="ans a"><b>Another AI</b><u>Don’t rewrite the checkout.</u><s></s><s></s></div><div class="ans b"><b>A third AI</b><u>No rewrite.</u><s></s><s></s></div><div class="laptop"><div class="win">${dots}<span class="cmd"><i>&gt;</i> the answers are in</span></div><div class="deck"></div></div>${hand("l")}${hand("r")}</div>`;
+const step1 = `<div class="pic p1" aria-hidden="true"><div class="win">${dots}<span class="cmd"><i>&gt;</i> /consult <q>Drop the free plan, or keep it?</q></span></div>${folder}<div class="prompt"><b>PROMPT.txt</b><s></s><s></s><s></s><s></s></div></div>`;
+const step2 = `<div class="pic p2" aria-hidden="true"><div class="chat back2"><b></b></div><div class="chat"><b>Another AI</b><div class="drop">${FILES.map((f) => `<span class="chip">${f}</span>`).join("")}</div><div class="box"><span>Drop the free plan, or keep it?</span><i class="send">${up}</i></div></div>${hand("r")}</div>`;
+const step3 = `<div class="pic p3" aria-hidden="true"><div class="ans a"><b>Another AI</b><u>Keep it.</u><s></s><s></s></div><div class="ans b"><b>A third AI</b><u>Drop it.</u><s></s><s></s></div><div class="laptop"><div class="win">${dots}<span class="cmd"><i>&gt;</i> the answers are in</span></div><div class="deck"></div></div>${hand("l")}${hand("r")}</div>`;
 
 const check = `
 <div class="check"><p class="lead">The other models can be wrong too, so Claude also checks the quotes they cite.</p>
@@ -92,7 +93,24 @@ const why = `<section id="why"><div class="wrap"><div class="board">${svg("0 0 2
   <h2>Why not just copy the files across yourself?</h2>
   <p class="lead">You can, and you still attach the files and paste the prompt yourself. /consult does these parts for you:</p>
   <ul class="jobs">${JOBS.map((t, i) => `<li>${PICS[i]}<span>${t}</span></li>`).join("")}</ul>
+  <h3 id="free">Why not a free one?</h3>
+  <p>OpenAI’s <a href="https://github.com/openai/codex-plugin-cc">Codex plugin</a> and Trail of Bits’ <a href="https://github.com/trailofbits/skills/tree/main/plugins/second-opinion">second-opinion</a> are free to install and review your code changes from Claude Code, with no pasting. The Codex plugin can also question your design choices. <a href="https://github.com/BeehiveInnovations/pal-mcp-server">PAL</a> is free to install too, and can ask several models you have set up for their opinions. Each needs its own setup first. If one of them fits, start there.</p>
+  <p>Use /consult to get outside opinions on a hard decision from chat apps, with the files you choose. Claude checks the quotes each answer cites against your files, and flags any it can’t check.</p>
 </div></div></div></section>`;
+
+// The words Claude wrote at the end of a real dry run of /consult 1.0.1 on 2026-12-24, shortened.
+const result = `<section id="result"><div class="wrap"><div class="sheet">
+  <h2>What you get back</h2>
+  <p class="lead">A small shop asks: is this blog post ready to publish? Two answers come back, and they disagree. This is what Claude wrote after checking both, shortened.</p>
+  <div class="report">
+    <p class="verd"><b>The draft post is not ready to publish.</b> Its headline says 12,400 new customers, but the March report says 12,400 is orders. New customers were 1,310.</p>
+    <ul><li><b>Model A says not ready,</b> because the headline counts orders as new customers. The report supports this, and all 3 of its quotes were found in the files it cited.</li>
+    <li><b>Model B says ready,</b> because the headline matches the report. The report contradicts this. 1 of its 3 quotes was not found.</li></ul>
+    <p><b>The bundle “brought” all 12,400:</b> the report says it was 61% of March orders. Neither model caught this.</p>
+    <p><b>What it all rests on:</b> that the report labels its numbers correctly. The cheapest test is to look up March’s new customers in the dashboard.</p>
+  </div>
+  <p class="src">From a run of <code>/consult dry run</code>, the made-up example that ships with /consult. Its two answers are made up too, and one quote is wrong on purpose.</p>
+</div></div></section>`;
 
 export const main = `${defs}
 <div class="first"><div class="wrap">
@@ -104,9 +122,11 @@ export const main = `${defs}
     <a class="btn" data-cta="hero" href="${BUY}">Buy /consult for $29</a>
     <p class="refund">Refund within 14 days, no questions.</p>
   </div>
-  <div class="fine"><p>A zip download. The script is tested on Apple silicon Macs, Windows and Linux.</p>
+  <div class="fine"><p class="till">Stripe’s payment page will show our company name, Skylark Creations LLC.</p>
+  <p>A zip download. The script is tested on Apple silicon Macs, Windows and Linux.</p>
   <p>Needs Claude Code on your own computer, not a phone, and Node.js 18 or newer.</p></div>
 </div></div>
+${result}
 <section id="how"><div class="wrap">
   <h2>How a consult goes</h2>
   <p class="lead">Claude puts one to six files in a folder and writes one prompt. You paste the prompt and attach the files in any AI chat app that can read your files and lets you copy its reply, then bring the answers back, and Claude compares them with your files.</p>
@@ -149,7 +169,8 @@ ${why}
     <p>Install once: unzip it, run the install command and the self-test, or paste the prompt from its README into Claude Code.</p></div>
   <div class="tag"><i class="hole" aria-hidden="true"></i><p class="big">$29</p><p>one-time, plus sales tax where it applies.</p>
     <a class="btn" data-cta="final" href="${BUY}">Buy /consult for $29</a>
-    <p>Refund within 14 days, no questions.</p></div></div>
+    <p>Refund within 14 days, no questions.</p>
+    <p class="till">Stripe’s payment page will show our company name, Skylark Creations LLC.</p></div></div>
 </div></div></section>
 <section id="also"><div class="wrap">
   <h2>Also: copywriting</h2>
@@ -209,8 +230,8 @@ h1{color:var(--cream);font-size:min(1.8rem,7.3vw);line-height:1.07;text-shadow:0
 .clip{position:absolute;right:6u;top:2u;width:32u;height:20u}
 .tick{color:var(--teal)}.scene .chat>b{font-size:14f}
 .ans{top:346u;width:46u;height:60u;background:var(--paper);border-radius:4u;box-shadow:var(--drop);text-align:center;padding-top:1u}.ans b{font-weight:800}.ans s:first-child{height:7u;background:var(--yellow)}.scene .ans s{margin:5u 6u 0;height:4u}.ans.a{left:16u;transform:rotate(-3deg)}.ans.b{left:298u;transform:rotate(3deg)}
-.laptop{left:12u;top:373u;width:336u}.laptop .win{border-width:4u;height:78u}.done{display:flex;align-items:center;gap:8u;margin:5u 6u 0;height:40u;padding:0 8u;border-radius:5u;background:#FFFDF6;color:var(--ink);font-size:14f;line-height:1.12}.done .mugs{width:44u;height:24u;flex:none}.done span{width:70u}.done strong{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:7u;font-size:16f}.done s{color:var(--red);text-decoration-thickness:2u;font-weight:600}.done em{font-size:26f}.done .tick{width:26u;height:23u;flex:none}
-.fix{color:var(--yellow)}.code{display:none;position:absolute;left:14u;right:14u;top:29u}.rolling .code{display:grid;gap:4u}.code i{height:7u;border-radius:4u;background:linear-gradient(90deg,#6FA8DC 0 22%,transparent 0 25%,#AEB4CF 0 60%,transparent 0 63%,#E9A15B 0 78%,transparent 0);transform-origin:0 50%}.code .bad{background:linear-gradient(90deg,#FF8A75 0 30%,transparent 0 33%,#FF8A75 0 72%,transparent 0);margin-left:24u}.scan{position:absolute;left:-6u;right:-2u;top:-3u;height:13u;border-radius:4u;background:rgba(255,210,87,.28);border:1.5u solid var(--yellow)}.code .good{background:linear-gradient(90deg,#8CE0A0 0 30%,transparent 0 33%,#8CE0A0 0 58%,transparent 0);margin-left:24u}
+.laptop{left:12u;top:373u;width:336u}.laptop .win{border-width:4u;height:78u}.done{display:flex;align-items:center;gap:8u;margin:5u 6u 0;height:40u;padding:0 8u;border-radius:5u;background:#FFFDF6;color:var(--ink);font-size:14f;line-height:1.12}.done .mugs{width:44u;height:24u;flex:none}.done strong{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:7u;font-size:16f}.done s{color:var(--red);text-decoration-thickness:2u;font-weight:600}.done .tick{width:26u;height:23u;flex:none}
+.scene .done{gap:6u}.done span{width:118u;font-size:12.5f}.done em{font-size:16f;line-height:1.1;text-align:left}.fix{color:var(--yellow)}.code{display:none;position:absolute;left:14u;right:14u;top:29u}.rolling .code{display:grid;gap:4u}.code i{height:7u;border-radius:4u;background:linear-gradient(90deg,#6FA8DC 0 22%,transparent 0 25%,#AEB4CF 0 60%,transparent 0 63%,#E9A15B 0 78%,transparent 0);transform-origin:0 50%}.code .bad{background:linear-gradient(90deg,#FF8A75 0 30%,transparent 0 33%,#FF8A75 0 72%,transparent 0);margin-left:24u}.scan{position:absolute;left:-6u;right:-2u;top:-3u;height:13u;border-radius:4u;background:rgba(255,210,87,.28);border:1.5u solid var(--yellow)}.code .good{background:linear-gradient(90deg,#8CE0A0 0 30%,transparent 0 33%,#8CE0A0 0 58%,transparent 0);margin-left:24u}
 .deck{height:170u;margin:0 -8u;border-radius:0 0 12u 12u;background:repeating-linear-gradient(90deg,#2E3038 0 20u,transparent 20u 24u) 12u 6u/calc(100% - 24u) 13u no-repeat,repeating-linear-gradient(90deg,#2E3038 0 20u,transparent 20u 24u) 12u 23u/calc(100% - 24u) 13u no-repeat,repeating-linear-gradient(90deg,#2E3038 0 20u,transparent 20u 24u) 12u 40u/calc(100% - 24u) 13u no-repeat,linear-gradient(#9FA2AC,#9FA2AC) 50% 62u/104u 70u no-repeat,linear-gradient(#AEB0B8,#D5D6DB);box-shadow:var(--drop)}
 .hand{width:0;height:0;left:58u;top:499u}.hand.r{left:302u}.hand svg{position:absolute;left:-31u;top:-17u;width:252u;height:554u;overflow:visible;transform:rotate(9deg);transform-origin:31u 17u}.hand.l svg{transform:scaleX(-1) rotate(9deg)}
 .carry{left:0;top:0;width:360u;height:200u;visibility:hidden}.rolling .carry{visibility:visible}
@@ -233,6 +254,12 @@ h1{color:var(--cream);font-size:min(1.8rem,7.3vw);line-height:1.07;text-shadow:0
  .fine{grid-area:5/1;padding-top:16px;max-width:38em}
  .stage{grid-area:1/2/6/3;margin:0;height:calc(min(100svh,860px) - 72px);width:calc((min(100svh,860px) - 72px)*.66)}
 }
+
+/* what comes back: Claude's final message on a sheet of paper */
+.sheet{background:var(--paper);color:var(--ink);box-shadow:var(--drop);border-radius:5px;max-width:62rem;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(18px,4.5vw,60px)}.sheet h2{margin-bottom:.35em}.sheet .lead{font-weight:600;margin:0 0 20px}
+.report{border-left:5px solid var(--teal);background:#fff;padding:20px clamp(16px,3vw,28px) 8px;line-height:1.5}.report .verd{font-size:clamp(1.1rem,1rem + .5vw,1.3rem)}.report ul{margin:0 0 1rem;padding-left:1.15rem}.report li{margin:0 0 .6rem}.sheet .src{margin:16px 0 0;color:var(--soft)}
+#result{padding-bottom:clamp(48px,7vw,88px)}
+.page h3{font-size:1.35rem;margin:26px 0 .4em}.page a{color:#1B5F5D}.page a:focus-visible{outline-color:var(--teal)}.page p:last-child{margin-bottom:.6rem}
 
 /* how a consult goes */
 section{padding:clamp(48px,7vw,88px) 0 0}
@@ -292,7 +319,7 @@ details{border-top:1px solid #DCCBA6}details:last-of-type{border-bottom:1px soli
 .offer{color:var(--ink);max-width:62rem;margin:0 auto}.tab{display:block;width:100%;height:44px;margin-bottom:-12px}
 .inside{position:relative;background:linear-gradient(#FFD064,#F0A834);border-radius:10px;box-shadow:0 3px 5px rgba(18,6,2,.5),0 20px 34px -2px rgba(18,6,2,.65);padding:clamp(22px,4vw,48px);display:grid;gap:28px}
 .what h2{margin-bottom:.35em;font-size:clamp(2.1rem,1.5rem + 2.6vw,3.2rem)}h3{margin:0 0 .3em;font-size:1.15rem}.what p{font-size:1.08rem;max-width:32em}.what p:last-child{margin:0}
-.tag{position:relative;background:var(--paper);border-radius:14px;padding:30px 24px 22px;text-align:center;box-shadow:0 8px 18px rgba(90,48,4,.45)}.tag p{margin:0 0 14px;line-height:1.35}.tag p:last-child{margin:14px 0 0;font-weight:700}
+.tag{position:relative;background:var(--paper);border-radius:14px;padding:30px 24px 22px;text-align:center;box-shadow:0 8px 18px rgba(90,48,4,.45)}.tag p{margin:0 0 14px;line-height:1.35}.tag .btn+p{margin:14px 0 0;font-weight:700}.tag .till{margin:6px 0 0;font-size:.95rem}
 .tag .big{font-size:4.6rem;font-weight:800;line-height:.95;letter-spacing:-.04em;margin:0 0 6px}.hole{position:absolute;left:50%;top:10px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#C78420;box-shadow:0 0 0 4px #E7D6B4}
 .tag .btn:focus-visible{outline-color:var(--teal)}
 @media (min-width:52rem){.inside{grid-template-columns:1.25fr 1fr;align-items:center;gap:48px}.tag{transform:rotate(1.2deg)}}
@@ -335,13 +362,11 @@ film(fig,15100,function(K){
   // and carries the answers back
   K.in('.say.two',9400,300);
   K('.scene>.ans','translate',[[9250,at(0,-62)],[9550,at(0,-62)],[10350,at(0,0)]]);K.in('.scene>.ans',9250,200);
-  // Claude Code fixes it when you ask: a bar reads the lines and stops at the wrong one, a new line takes its place, and only then the total is right
+  // Claude checks both answers against the files: a bar reads down the lines, and only then the result shows
   K('.code','opacity',[[10500,0],[10700,1,'linear'],[13150,1],[13300,0,'linear']]);K.write('.fix',10700,11150);
-  K('.scan','opacity',[[10750,0],[10850,1,'linear'],[12250,1],[12400,0,'linear']]);K('.scan','translate',[[10850,at(0,0)],[11250,at(0,0)],[11550,at(0,11)]]);
-  K('.code .bad','backgroundColor',[[11600,'rgba(255,80,60,0)'],[11750,'rgba(255,80,60,.55)']]);
-  K('.code .bad','scale',[[12000,'1 1'],[12350,'0 1']]);K('.code .good','scale',[[12350,'0 1'],[12850,'1 1']]);
+  K('.scan','opacity',[[10750,0],[10850,1,'linear'],[12250,1],[12400,0,'linear']]);K('.scan','translate',[[10850,at(0,0)],[11150,at(0,0)],[11500,at(0,11)],[11750,at(0,11)],[12100,at(0,22)]]);
   K.in('.done',13250,200);
-  K('.done s','textDecorationColor',[[13700,'rgba(180,35,24,0)'],[13850,'rgba(180,35,24,1)']]);K('.done em','scale',[[13950,'0'],[14300,'1',pop]]);K('.done .tick','scale',[[14350,'0'],[14700,'1',pop]]);
+  K('.done em','scale',[[13950,'0'],[14300,'1',pop]]);K('.done .tick','scale',[[14350,'0'],[14700,'1',pop]]);
 },true);
 var p=[].slice.call(d.querySelectorAll('.pic'));
 film(p[0],2600,function(K){K.write('.cmd',100,1100);K('.folder','translate',[[900,at(0,60)],[1500,at(0,0)]]);K.in('.folder',900);[0,1,2,3].forEach(function(i){K('.s'+i,'translate',[[1200+i*130,at(0,60)],[1600+i*130,at(0,0)]])});K('.prompt','translate',[[1700,at(0,60)],[2250,at(0,0)]]);K.in('.prompt',1700)});

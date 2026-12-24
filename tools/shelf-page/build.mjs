@@ -69,7 +69,7 @@ const paid = (id, name, get, text, buy, page) => `<li class="skill paid" aria-la
       <p class="more"><a href="${page}">See how ${name} works</a></p></div>
     <div class="tag"><i class="hole" aria-hidden="true"></i><p class="big">$29</p><p>one-time, plus sales tax where it applies.</p>
       <a class="btn" data-cta="shelf_${id}" href="${buy}">Buy ${name} for $29</a>
-      <p class="after">Refund within 14 days, no questions.</p></div></div></li>`;
+      <p class="after">Refund within 14 days, no questions. Stripe’s payment page will show our company name, Skylark Creations LLC.</p></div></div></li>`;
 const free = (id, get, text, needs) => `<li class="skill free" aria-labelledby="${id}"><div class="inside">
     <div class="what"><h3 id="${id}">${id}</h3>
       <p class="get">${get}</p>

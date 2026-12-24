@@ -18,7 +18,7 @@ The other models can be wrong too, so Claude also checks the quotes they cite.
 
 $29, one-time, plus sales tax where it applies. [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01)
 
-Refund within 14 days, no questions.
+Refund within 14 days, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
 
 [See how /consult works](https://checksuponchecks.com/consult) ([in Markdown](https://checksuponchecks.com/consult.md))
 
@@ -31,7 +31,7 @@ evidence.
 
 $29, one-time, plus sales tax where it applies. [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02)
 
-Refund within 14 days, no questions.
+Refund within 14 days, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
 
 [See how copywriting works](https://checksuponchecks.com/copywriting)
 

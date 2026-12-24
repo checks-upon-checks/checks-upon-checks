@@ -9,6 +9,8 @@ $29, one-time, plus sales tax where it applies.
 
 [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02)
 
+Stripe's payment page will show our company name, Skylark Creations LLC.
+
 Needs Claude Code on your own computer, not a phone, and Node.js 18 or newer.
 
 Refund within 14 days, no questions. A zip download. The script and its self-test pass automated tests on macOS, Windows
@@ -25,6 +27,45 @@ Becomes "Free beta.", because the beta has no limit.
 From the worked example that ships with copywriting, a made-up product called Kettle. Type `/copywriting dry run` after
 installing to watch it.
 
+## What you get back
+
+Lines from the worked example that ships with copywriting: the draft line struck through, the final copy, and why it
+changed.
+
+- ~~The best way to plan your grocery shopping.~~
+
+    **Recipe in, shopping list out.**
+
+    "Best" has no source.
+- **Paste a recipe link and Kettle turns it into a shopping list grouped by store aisle.**
+
+    Kept: the brief backs it.
+- ~~Works with any recipe website.~~
+
+    **Works with recipe pages that publish standard recipe data.**
+
+    Pages without recipe data fail.
+- ~~Loved by 10,000 home cooks.~~
+
+    Deleted: nothing backs the number.
+- ~~Only 3 spots left in the free beta!~~
+
+    **Free beta.**
+
+    The beta has no limit.
+- ~~No thanks, I enjoy wandering the aisles~~
+
+    **Not now**
+
+    The old line mocks the person who says no.
+- ~~Something went wrong.~~
+
+    **We couldn't find a recipe on that page. You can paste the ingredients instead.**
+
+    It named neither the problem nor the way out.
+
+Kettle is a made-up product. The reasons here are shortened from the editor's report.
+
 ## How it goes
 
 1. **Brief.** Type `/copywriting` with the product and the surface, for example a landing page. If the product has no
@@ -36,6 +77,16 @@ installing to watch it.
 4. **Claims check.** A reviewer who wrote none of the wording marks each factual sentence as holding, not holding as
    written, or not checkable from what you attached. Copy ships only when this check reads READY on the final file.
 5. **People.** For a landing page, store listing or onboarding, the skill asks you to test the copy with real people.
+
+## Why not a free copywriting skill?
+
+There are good ones. The free [copywriting skill in
+marketingskills](https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting) also tells Claude to
+write only claims the source material supports. It points to a separate copy-editing skill for line-by-line review. If
+that is enough, start there.
+
+This one also requires a claims check. A reviewer who wrote none of the final wording marks each factual sentence
+against your evidence, and a script matches that report to the exact copy file.
 
 ## What it does not promise
 
@@ -102,6 +153,8 @@ applies.
 $29, one-time, plus sales tax where it applies. Refund within 14 days, no questions.
 
 [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02)
+
+Stripe's payment page will show our company name, Skylark Creations LLC.
 
 ---
 
