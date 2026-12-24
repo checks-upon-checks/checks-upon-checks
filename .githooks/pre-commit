@@ -1,0 +1,4 @@
+#!/bin/sh
+# Looks for things shaped like a password or key in the staged lines. What it misses: scripts/check-staged-secrets.mjs
+# Turn on once per clone: git config core.hooksPath .githooks
+exec node scripts/check-staged-secrets.mjs

@@ -23,6 +23,7 @@ some free (this repo), some paid (a separate private repo). Sites: checks-upon-c
    products or Payment Links, posting anywhere.
 5. Each plugin is one skill: `plugins/<name>/.claude-plugin/plugin.json` plus `plugins/<name>/skills/<name>/`.
    Add it to `.claude-plugin/marketplace.json`. Keep versions in step in both files.
+6. Turn on the secret check once per clone: `git config core.hooksPath .githooks`.
 
 ## Install line users will type
 

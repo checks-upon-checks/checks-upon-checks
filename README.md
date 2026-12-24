@@ -2,8 +2,8 @@
 
 Claude skills that check their work.
 
-Each skill here does a job you would otherwise trust a model's word on (research, a second opinion, a review) and
-then checks the result at its source before you rely on it.
+What each free skill checks: grokbot-x-research checks Grok's finds against the source pages it opens, and
+revive-agents has Claude recheck each listed helper before trying to stop it.
 
 ## Free skills
 
@@ -28,6 +28,15 @@ Each skill's README also has steps to install it by hand from a copy of this rep
 
 [/consult](https://checksuponchecks.com/consult) and [copywriting](https://checksuponchecks.com/copywriting) are on sale at
 checksuponchecks.com.
+
+## Working on this repository
+
+Turn on the secret check once in each clone. It needs Node.js. It is a help, not a guarantee: the top of
+`scripts/check-staged-secrets.mjs` lists some of what it misses.
+
+```
+git config core.hooksPath .githooks
+```
 
 ## License
 
