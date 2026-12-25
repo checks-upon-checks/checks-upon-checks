@@ -14,12 +14,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const PAGES = [["copywriting.html", "copywriting.md"], ["privacy.html", "privacy.md"], ["terms.html", "terms.md"]];
+const PAGES = [["copywriting.html", "copywriting.md"], ["design-pass.html", "design-pass.md"], ["privacy.html", "privacy.md"], ["terms.html", "terms.md"]];
 const WIDTH = 120;
 
 const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
 const RAW = new Set(["script", "style", "textarea"]);
-const SKIP = new Set(["script", "style", "svg", "template", "noscript", "button", "img"]);
+const SKIP = new Set(["script", "style", "svg", "template", "noscript", "button", "img", "picture"]);
 const INLINE = new Set(["a", "abbr", "b", "br", "code", "em", "i", "mark", "q", "s", "small", "span", "strong", "sub", "sup", "time", "u"]);
 const CONTAINER = new Set(["main", "section", "div", "figure", "footer", "article", "aside"]);
 

@@ -1,7 +1,7 @@
 # Renders tools/share-image/<Name>.html to site/<Name>.png at 1200x630 with headless Chrome.
 # The old picture is replaced only after every step has worked.
 # Usage, from the repository root: pwsh -File tools/share-image/render.ps1 [-Name og-copywriting | og-home]
-param([ValidateSet('og', 'og-copywriting', 'og-home')][string]$Name = 'og')
+param([ValidateSet('og', 'og-copywriting', 'og-home', 'og-design-pass')][string]$Name = 'og')
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
 $src = Join-Path $here "$Name.html"

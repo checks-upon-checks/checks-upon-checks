@@ -37,6 +37,8 @@ and how our free skills use data. Questions: [hello@skylarkcreations.com](mailto
   attach and the prompt you paste into another company's chat app go to that company.
 - With copywriting, Claude reads your brief and copy in your Claude Code session. A prompt you paste into another
   company's chat app carries the brief and the copy; the prompt and anything you attach go to that company.
+- With design-pass, Claude reads your code and the pictures of your screens in your Claude Code session, so they go to
+  the AI service that session uses.
 
 ## Contact
 

@@ -91,6 +91,9 @@ section .wrap{max-width:46rem}
 section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap:var(--s7)}
 @media (max-width:52rem){.hero{grid-template-columns:1fr;gap:var(--s6);padding-top:var(--s3)}section .wrap.two{grid-template-columns:1fr}}
 @media (max-width:34rem){body{font-size:1.0625rem}header.site{padding:var(--s4) 0}h1{font-size:2.05rem;margin-bottom:var(--s4)}.lede{font-size:1.0625rem;margin-bottom:var(--s4)}.strip{display:block;font-size:1rem;margin:0 0 var(--s4);padding:var(--s2) var(--s3);background:var(--sheet);border-left:3px solid var(--miss)}.strip b{color:var(--miss)}.galley{padding:var(--s4)}.cite{font-size:1.1rem}}
+.ba{border-collapse:collapse;width:100%;margin:1rem 0}.ba th{text-align:left}.ba th,.ba td{padding:.7rem .9rem .7rem 0;border-top:1px solid currentColor;vertical-align:top;width:34%}.ba td:first-child{opacity:.8}
+@media (max-width:640px){.ba thead{position:absolute;clip-path:inset(50%)}.ba tr{display:block;border-top:1px solid currentColor;padding:.6rem 0}.ba td{display:block;width:auto;border:0;padding:.15rem 0}.ba td::before{content:attr(data-h) ": ";font-weight:700}}
+.ba{list-style:none;margin:1.2rem 0;padding:0}.ba li{padding:.9rem 0;border-top:1px solid #9db0b8}.ba p{margin:0 0 .3rem}.ba b{font-size:1.1rem}
 </style></head><body><header class="site"><div class="wrap"><a class="brand" href="/">Checks <span>Upon</span> Checks</a><nav aria-label="Skills"><a href="/consult">/consult</a><a href="/copywriting">copywriting</a></nav></div></header>
 <main><section><div class="wrap">
 <h1>Privacy</h1>
@@ -109,7 +112,8 @@ section .wrap.two{max-width:72rem;display:grid;grid-template-columns:1fr 1fr;gap
 <ul class="plain"><li>Neither free skill has dedicated usage reporting. The revive-agents script makes no network requests. The grokbot-x-research skill requests source pages, which can include our site if it is a source or a redirect destination; its requests identify the checker in the user agent. It saves prompts, Grok’s replies and fetched pages on your computer.</li>
 <li>What each free skill runs, sends and fetches is in its README.</li>
 <li>With /consult, Claude reads the files and prompt in your Claude Code session before you send them, and the files you attach and the prompt you paste into another company’s chat app go to that company.</li>
-<li>With copywriting, Claude reads your brief and copy in your Claude Code session. A prompt you paste into another company’s chat app carries the brief and the copy; the prompt and anything you attach go to that company.</li></ul>
+<li>With copywriting, Claude reads your brief and copy in your Claude Code session. A prompt you paste into another company’s chat app carries the brief and the copy; the prompt and anything you attach go to that company.</li>
+<li>With design-pass, Claude reads your code and the pictures of your screens in your Claude Code session, so they go to the AI service that session uses.</li></ul>
 <h2>Contact</h2>
 <p><a href="mailto:hello@skylarkcreations.com">hello@skylarkcreations.com</a></p>
 </div></section></main>

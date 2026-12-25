@@ -1,6 +1,7 @@
 # Terms of sale
 
-These terms cover the paid skills on this site: /consult and copywriting. They are made by Skylark Creations LLC.
+These terms cover the paid skills on this site: /consult, copywriting and design-pass. They are made by Skylark
+Creations LLC.
 
 ## What you get
 
