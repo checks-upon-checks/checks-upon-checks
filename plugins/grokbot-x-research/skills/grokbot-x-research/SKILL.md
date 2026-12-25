@@ -2,9 +2,9 @@
 name: grokbot-x-research
 description: Ask Grok to search X for one research question, then check every row it returns at its primary source before anything is used. The agent writes a short, budgeted X-search prompt (one problem, practitioners' search phrases, an exclusion list, required checks, one JSON answer format), hands the user the prompt file to paste into Grok, takes the pasted reply, parses it with a fail-closed parser, and sends paced checker helpers to the primary sources. Use when the user types /grokbot-x-research <question>, or asks for an X search, a Grok search, or "what are people on X doing about" something.
 metadata:
-  version: 1.3.2
-  last_changed: 2026-12-18
-  changelog: 1.3.2 (2026-12-18) wording only; the script's behaviour is unchanged. 1.3.0 (2026-12-09) first shareable release. Runs on Windows and macOS; keeps its state in one folder under your home folder (or GROKBOT_HOME); the script's new `fetch` command enforces the pacing rules; ships a sample reply for a dry run. Answer format grokbot/2 (grokbot/1 replies still parse).
+  version: 1.3.4
+  last_changed: 2026-12-25
+  changelog: 1.3.4 (2026-12-25) wording only; the script's behaviour is unchanged; 1.3.3 was never released. 1.3.2 (2026-12-18) wording only. 1.3.0 (2026-12-09) first shareable release. Written for Windows and macOS; tested on Windows only; keeps its state in one folder under your home folder (or GROKBOT_HOME); the script's new `fetch` command enforces the pacing rules; ships a sample reply for a dry run. Answer format grokbot/2 (grokbot/1 replies still parse).
 ---
 
 # /grokbot-x-research - an X search by Grok, every row checked at its source

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // grok-result.mjs - the /grokbot-x-research result parser and checks. Node 18+ stdlib only, one file.
-// Runs on Windows, macOS and Linux.
+// Written for Windows and macOS; tested on Windows only.
 //
 //   node grok-result.mjs home                      (creates the state folder if absent; prints its paths as JSON)
 //   node grok-result.mjs parse <reply.md> --out <result.json> [--seen <seen.jsonl>] [--drop-hosts <file | h1,h2>]

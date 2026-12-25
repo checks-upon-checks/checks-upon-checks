@@ -10,7 +10,7 @@
       "name": "grokbot-x-research",
       "source": "./plugins/grokbot-x-research",
       "description": "Claude writes a prompt asking Grok to search X for what people have built or measured on your question, then checks Grok's finds against the source pages it can open and tells you which hold up and which stay unchecked.",
-      "version": "1.3.2"
+      "version": "1.3.4"
     },
     {
       "name": "revive-agents",

@@ -6,7 +6,7 @@ which finds those pages support and which stay unchecked.
 
 ## What you need
 
-- **Claude Code** on your computer (Windows or Mac).
+- **Claude Code** on your computer (Windows or Mac; tested on Windows only).
 - **Node.js 18 or newer.** Check with `node --version` in a terminal. If it is missing, install the LTS version
   from nodejs.org.
 - **Grok**, signed in: grok.com, the Grok app, or Grok inside X. You paste one prompt into it and paste its
