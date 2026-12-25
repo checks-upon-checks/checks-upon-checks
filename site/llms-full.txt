@@ -97,6 +97,7 @@ For the paid skills:
   Claude context; the review is labelled same-family if Claude wrote any of the wording under review.
 - For copywriting: real customer words for the brief: support emails, interview notes, reviews. With fewer than 10
   excerpts or fewer than 5 different people, it writes plain descriptions of what the product visibly does.
+- For design-pass: Chrome, Edge or Chromium, and a website that runs on your computer.
 
 Each skill's own page has its full list.
 
@@ -105,8 +106,8 @@ Each skill's own page has its full list.
 1. Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and while your order shows
    as paid, opening it again gives you a fresh button.
 2. The download is a zip. Install it once, as its README shows.
-3. Then start a new Claude Code session and type `/consult dry run` or `/copywriting dry run` to try the made-up worked
-   example that ships with it.
+3. Then start a new Claude Code session and type `/consult dry run`, `/copywriting dry run` or `/design-pass dry run`,
+   whichever you bought, to try the made-up worked example that ships with it.
 
 Refund within 14 days, no questions. To ask for one, email hello@skylarkcreations.com with your receipt.
 
@@ -119,6 +120,9 @@ attach and the prompt you paste into another company's chat app go to that compa
 
 With copywriting, Claude reads your brief and copy in your Claude Code session. A prompt you paste into another
 company's chat app carries the brief and the copy; the prompt and anything you attach go to that company.
+
+With design-pass, Claude reads your code and the pictures of your screens in your Claude Code session, so they go to the
+AI service that session uses.
 
 What each free skill runs, sends and fetches is in its README.
 

@@ -109,17 +109,19 @@ const main = `<main><svg width="0" height="0" style="position:absolute" aria-hid
   <li>For /consult: one or more other AI chat apps you already use that accept file attachments.</li>
   <li>For /consult: a home folder whose path has no apostrophe.</li>
   <li>For copywriting: ideally, a chat app from another AI company to act as the reviewer. With only Claude, use a fresh Claude context; the review is labelled same-family if Claude wrote any of the wording under review.</li>
-  <li>For copywriting: real customer words for the brief: support emails, interview notes, reviews. With fewer than 10 excerpts or fewer than 5 different people, it writes plain descriptions of what the product visibly does.</li></ul>
+  <li>For copywriting: real customer words for the brief: support emails, interview notes, reviews. With fewer than 10 excerpts or fewer than 5 different people, it writes plain descriptions of what the product visibly does.</li>
+  <li>For design-pass: Chrome, Edge or Chromium, and a website that runs on your computer.</li></ul>
   <p>Each skill’s own page has its full list.</p></div>
   <div class="after-pay"><h2>After you pay</h2>
   <ol><li>Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and while your order shows as paid, opening it again gives you a fresh button.</li>
   <li>The download is a zip. Install it once, as its README shows.</li>
-  <li>Then start a new Claude Code session and type <code>/consult dry run</code> or <code>/copywriting dry run</code> to try the made-up worked example that ships with it.</li></ol>
+  <li>Then start a new Claude Code session and type <code>/consult dry run</code>, <code>/copywriting dry run</code> or <code>/design-pass dry run</code>, whichever you bought, to try the made-up worked example that ships with it.</li></ol>
   <p>Refund within 14 days, no questions. To ask for one, email <a href="mailto:hello@skylarkcreations.com">hello@skylarkcreations.com</a> with your receipt.</p></div>
   <div id="faq"><h2>Questions</h2>
   <h3>What gets sent, and where?</h3>
     <p>With /consult, Claude reads the files and prompt in your Claude Code session before you send them, and the files you attach and the prompt you paste into another company’s chat app go to that company.</p>
     <p>With copywriting, Claude reads your brief and copy in your Claude Code session. A prompt you paste into another company’s chat app carries the brief and the copy; the prompt and anything you attach go to that company.</p>
+    <p>With design-pass, Claude reads your code and the pictures of your screens in your Claude Code session, so they go to the AI service that session uses.</p>
     <p>What each free skill runs, sends and fetches is in its README.</p>
   <h3>Who makes them?</h3>
     <p>Checks Upon Checks is made by Skylark Creations LLC. Claude and Claude Code are products of Anthropic; this site and its skills are independent of Anthropic.</p></div>

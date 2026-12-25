@@ -1,7 +1,7 @@
 # revive-agents
 
-If you run background helper agents in Claude Code, use this after an outage: Claude lists your session's unfinished
-helpers whose records have not changed since it began and, after your yes, tries to stop each one and ask it to carry on.
+If you run background helper agents in Claude Code, use this after an outage: Claude looks for your session's helpers
+that may have stalled and, after your yes, checks each one again and tries to restart those that still look stalled.
 
 What its check prints for six made-up helpers:
 

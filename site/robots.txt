@@ -1,5 +1,5 @@
 # For AI agents and LLMs: a summary with links is at https://checksuponchecks.com/llms.txt
-# and the five pages in Markdown, in one file, at https://checksuponchecks.com/llms-full.txt
+# and the six pages in Markdown, in one file, at https://checksuponchecks.com/llms-full.txt
 User-agent: *
 Allow: /
 

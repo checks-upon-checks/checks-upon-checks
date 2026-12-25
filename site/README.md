@@ -12,11 +12,11 @@ and each Buy link from the skill's own page.
 
 Also served: `privacy.html` (the privacy page, linked from the footer; same style as `copywriting.html`, same analytics),
 `terms.html` (the terms of sale for the paid skills, linked from the footer; made from `privacy.html`'s frame),
-`robots.txt`, `sitemap.xml`, and the share images `og-home.png` (the home page), `og.png` (/consult) and
-`og-copywriting.png` (rendered from the HTML files in `../tools/share-image/` by its `render.ps1`).
+`robots.txt`, `sitemap.xml`, and the share images `og-home.png` (the home page), `og.png` (/consult),
+`og-copywriting.png` and `og-design-pass.png` (rendered from the HTML files in `../tools/share-image/` by its `render.ps1`).
 
-For AI agents: each page names its Markdown copy in a `<link rel="alternate" type="text/markdown">`. `index.md` and
-`consult.md` are kept by hand; `copywriting.md`, `privacy.md` and `terms.md` are written from the built pages by
+For AI agents: each page except `design-pass.html` names its Markdown copy in a `<link rel="alternate" type="text/markdown">`. `index.md` and
+`consult.md` are kept by hand; `copywriting.md`, `design-pass.md`, `privacy.md` and `terms.md` are written from the built pages by
 `../tools/md-pages/build.mjs` (run it after any of those pages changes; `--check` says whether they are current). `llms.txt` is
 the index for agents, kept by hand; `llms-full.txt` is llms.txt's summary followed by the six Markdown copies, written by
 `../tools/llms-full/build.mjs` (run it after any of those files changes; `--check` exits 1 when it is stale). The home
@@ -24,5 +24,6 @@ page's structured data lists those four skills, from the same words as its shelf
 
 The pages load PostHog with in-memory persistence (no cookie, no local storage). Their events: `$pageview`,
 `buy_click` with `button` `hero` or `final` on /consult (`copywriting_hero` or `copywriting_final` on /copywriting,
+`design-pass_hero` or `design-pass_final` on /design-pass,
 `shelf_consult` or `shelf_copywriting` on the home page), and `faq_reached`. Add `?internal=1` to a test visit's URL to
 tag its events `is_internal`.
