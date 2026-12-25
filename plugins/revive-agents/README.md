@@ -1,5 +1,26 @@
 # revive-agents
 
+If you run background helper agents in Claude Code, use this after an outage: Claude lists your session's unfinished
+helpers whose records have not changed since it began and, after your yes, tries to stop each one and ask it to carry on.
+
+What its check prints for six made-up helpers:
+
+```
+example: made-up helpers; the outage began 30 min ago (UNCHANGED = not modified since then)
+UNREAD     ex05  last change unknown  reason: not a regular file (never opened)
+UNCHANGED  ex04  last changed 90 min ago
+UNCHANGED  ex02  last changed 42 min ago
+UNCHANGED  ex03  last changed 35 min ago
+CHANGED    ex06  last changed 10 min ago
+CHANGED    ex01  last changed 2 min ago
+compare: 6 helper(s) in <example copy>; unchanged 3, changed 2, new 0, gone 0, unread 1
+```
+
+UNCHANGED alone does not mean stuck. In this example `ex04` had already finished, so the skill tells Claude to leave it
+alone and ask you about restarting `ex02` and `ex03`. `ex05` is there to show an entry the check cannot judge.
+
+## How it works
+
 After an outage (your plan's usage limit ran out, tokens were exhausted, the connection dropped), Claude Code's
 background helper agents can stay silent instead of picking up again. This skill flags the readable helper records
 whose last-modified time is at or before the outage start you give. After one yes from you, Claude re-checks each

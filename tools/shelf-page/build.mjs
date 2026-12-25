@@ -1,8 +1,8 @@
-// node tools/shelf-page/build.mjs [site folder] : writes the home page, site/index.html, a shelf of the four skills.
+// node tools/shelf-page/build.mjs [site folder] : writes the home page, site/index.html, a shelf of four of the five skills.
 // The analytics, fonts, menu and footer are copied from consult.html, and each Buy link from the skill's own page
 // (consult.html, copywriting.html), so the pages cannot drift apart. The look is the desk page's (tools/desk-page/):
 // the same desk, fonts, colours, folder and price tag. index.md says the same in plain text: edit it by hand. The
-// structured data lists the four skills in the shelf's own words.
+// structured data lists those four skills in the shelf's own words.
 import { readFileSync, writeFileSync } from "node:fs"; import { join } from "node:path"; import { fileURLToPath } from "node:url";
 const dir = process.argv[2] ?? fileURLToPath(new URL("../../site", import.meta.url));
 const read = (f) => readFileSync(join(dir, f), "utf8").replace(/\r\n/g, "\n");
@@ -22,11 +22,11 @@ const GH = `${REPO}/tree/main/plugins/`;
 const SITE = "https://checksuponchecks.com/";
 const TITLE = "A second opinion, and copy with its claims checked | Checks Upon Checks";
 const H1 = ["Get a second opinion.", "Get copy with its claims checked."];
-const DESCRIPTION = "Skills for Claude Code: /consult and copywriting, $29 each, one-time, plus sales tax where it applies, and two free skills, grokbot-x-research and revive-agents.";
+const DESCRIPTION = "Skills for Claude Code: /consult, copywriting and design-pass, $29 each, one-time, plus sales tax where it applies, and two free skills, grokbot-x-research and revive-agents.";
 // The words on site/og-home.png, drawn by tools/share-image/og-home.html: change them together.
 const IMAGE_ALT = "Checks Upon Checks. Get a second opinion. Get copy with its claims checked. Skills for Claude Code. /consult, $29: Stuck on a big decision in Claude Code? Claude writes one prompt. You paste it into another AI and bring the answers back. copywriting, $29: Claude drafts your product copy. A fresh Claude session or an outside AI chat checks its claims against your evidence. grokbot-x-research, free. revive-agents, free. Paid skills: $29 each, one-time, plus sales tax where it applies.";
 
-// The four skills' words, written once: the shelf below and the structured data both read them.
+// The words of the four skills on the shelf (design-pass, the fifth, is only named and linked in the first paragraph), written once: the shelf below and the structured data both read them.
 const SKILL = {
   consult: { name: "/consult", get: "Stuck on a big decision in Claude Code? Get a second opinion from another AI.", text: [
     "Claude puts one to six files in a folder and writes one prompt. You paste the prompt and attach the files in any AI chat app that can read your files and lets you copy its reply, then bring the answers back, and Claude compares them with your files.",
@@ -81,7 +81,7 @@ const free = (id, get, text, needs) => `<li class="skill free" aria-labelledby="
 const main = `<main><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3A033"/><stop offset="1" stop-color="#B97818"/></linearGradient></defs></svg>
 <div class="first"><div class="wrap">
   <div class="words"><h1>${H1.map((s) => `<span>${s}</span>`).join(" ")}</h1>
-  <p class="lede">Add-ons (“skills”) for Claude Code, Anthropic’s coding tool. Two are $29 each, and two are free.</p>
+  <p class="lede">Add-ons (“skills”) for Claude Code, Anthropic’s coding tool. Three are $29 each: /consult, copywriting and <a href="/design-pass">design-pass</a>. Two are free.</p>
   <p class="fine">The paid skills need Claude Code on your own computer, not a phone, and Node.js 18 or newer.</p></div>
   <nav class="index" aria-label="The skills on this page"><ul>
     ${[["consult", "/consult", "$29"], ["copywriting", "copywriting", "$29"], ["grokbot-x-research", "grokbot-x-research", "Free"], ["revive-agents", "revive-agents", "Free"]].map(([id, name, price]) => `<li><a href="#${id}"><b>${name}</b><span>${price}</span></a></li>`).join("\n    ")}

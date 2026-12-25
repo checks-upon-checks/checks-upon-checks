@@ -1,6 +1,7 @@
 # Get a second opinion. Get copy with its claims checked.
 
-Add-ons ("skills") for Claude Code, Anthropic's coding tool. Two are $29 each, and two are free.
+Add-ons ("skills") for Claude Code, Anthropic's coding tool. Three are $29 each: /consult, copywriting
+and [design-pass](https://checksuponchecks.com/design-pass). Two are free.
 
 The paid skills need Claude Code on your own computer, not a phone, and Node.js 18 or newer.
 

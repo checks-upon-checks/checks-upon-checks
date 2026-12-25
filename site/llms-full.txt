@@ -1,9 +1,10 @@
 # Checks Upon Checks
 
-> Skylark Creations LLC makes two paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
+> Skylark Creations LLC makes three paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
 > /consult gets you a second opinion from another AI on a big decision. With copywriting,
 > Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its claims against your
-> evidence. Two more skills are free: grokbot-x-research and revive-agents.
+> evidence. With design-pass, Claude draws a new first screen for your website, and you pick between it and the current
+> one. Two more skills are free: grokbot-x-research and revive-agents.
 
 Stuck on a big decision in Claude Code? Get a second opinion from another AI. /consult is an add-on (a "skill") for
 Claude Code, Anthropic's coding tool. Use it when one model and one conversation may not be enough. Claude puts one to
@@ -20,7 +21,8 @@ its factual parts against your evidence.
 
 ## Get a second opinion. Get copy with its claims checked.
 
-Add-ons ("skills") for Claude Code, Anthropic's coding tool. Two are $29 each, and two are free.
+Add-ons ("skills") for Claude Code, Anthropic's coding tool. Three are $29 each: /consult, copywriting
+and [design-pass](https://checksuponchecks.com/design-pass). Two are free.
 
 The paid skills need Claude Code on your own computer, not a phone, and Node.js 18 or newer.
 

@@ -1,9 +1,10 @@
 # Checks Upon Checks
 
-> Skylark Creations LLC makes two paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
+> Skylark Creations LLC makes three paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
 > /consult gets you a second opinion from another AI on a big decision. With copywriting,
 > Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its claims against your
-> evidence. Two more skills are free: grokbot-x-research and revive-agents.
+> evidence. With design-pass, Claude draws a new first screen for your website, and you pick between it and the current
+> one. Two more skills are free: grokbot-x-research and revive-agents.
 
 Stuck on a big decision in Claude Code? Get a second opinion from another AI. /consult is an add-on (a "skill") for
 Claude Code, Anthropic's coding tool. Use it when one model and one conversation may not be enough. Claude puts one to
@@ -18,7 +19,7 @@ its factual parts against your evidence.
 
 ## Pages
 
-- [Home page in Markdown](https://checksuponchecks.com/index.md): the shelf of all four skills, what the paid skills
+- [Home page in Markdown](https://checksuponchecks.com/index.md): a shelf of four of the five skills, what the paid skills
   need, what happens after you pay, and questions
 - [/consult landing page](https://checksuponchecks.com/consult), [in Markdown](https://checksuponchecks.com/consult.md):
   an abridged worked example, the workflow, requirements, checks, questions and refund terms
@@ -27,6 +28,10 @@ its factual parts against your evidence.
   [in Markdown](https://checksuponchecks.com/copywriting.md): a worked example, the workflow, requirements, checks,
   questions and refund terms
 - [Buy copywriting for $29](https://buy.stripe.com/6oUdR22vZbqbcYcaladnW02): Stripe checkout; a zip download follows
+- [design-pass landing page](https://checksuponchecks.com/design-pass),
+  [in Markdown](https://checksuponchecks.com/design-pass.md): one redesign of our own page, the workflow, limits,
+  checks, questions and refund terms
+- [Buy design-pass for $29](https://buy.stripe.com/cNiaEQfiL2TF9M02SIdnW03): Stripe checkout; a zip download follows
 - [Privacy](https://checksuponchecks.com/privacy.html), [in Markdown](https://checksuponchecks.com/privacy.md): our
   website analytics, checkout and downloads, and how our free skills use data
 - [Terms of sale](https://checksuponchecks.com/terms.html), [in Markdown](https://checksuponchecks.com/terms.md): what a
@@ -34,8 +39,8 @@ its factual parts against your evidence.
 
 ## Optional
 
-- [All five pages in one file](https://checksuponchecks.com/llms-full.txt): this summary, then the home, /consult,
-  copywriting, privacy and terms pages in Markdown
+- [All six pages in one file](https://checksuponchecks.com/llms-full.txt): this summary, then the home, /consult,
+  copywriting, design-pass, privacy and terms pages in Markdown
 - [Free skills on GitHub](https://github.com/checks-upon-checks/checks-upon-checks): the free Claude Code skills (MIT
   License) and the source of this site
 - [grokbot-x-research](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/grokbot-x-research):

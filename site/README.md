@@ -1,8 +1,9 @@
 # site
 
-The pages for checksuponchecks.com: `index.html` is the home page, a shelf of all four skills (the two paid ones with
-their Buy buttons, the two free ones with links to their folders on GitHub); `consult.html` sells /consult (served at
-`/consult`) and `copywriting.html` sells copywriting (served at `/copywriting`). All are static, with inline CSS and two
+The pages for checksuponchecks.com: `index.html` is the home page, a shelf of four of the five skills (two of the three
+paid ones with their Buy buttons, the two free ones with links to their folders on GitHub), with a link to the third paid
+one; `consult.html` sells /consult (served at `/consult`), `copywriting.html` sells copywriting (served at
+`/copywriting`) and `design-pass.html` sells design-pass (served at `/design-pass`). All are static, with inline CSS and two
 fonts self-hosted in `fonts/` (SIL Open Font License, licence files beside them). Their Buy buttons link to each skill's
 checkout on Stripe. The style and pictures of `consult.html` are written in `../tools/desk-page/` and put in place by its
 `build.mjs`; `desk.webp` is the wooden desk behind both it and the home page, drawn by `desk.html` there. `index.html` is
@@ -17,9 +18,9 @@ Also served: `privacy.html` (the privacy page, linked from the footer; same styl
 For AI agents: each page names its Markdown copy in a `<link rel="alternate" type="text/markdown">`. `index.md` and
 `consult.md` are kept by hand; `copywriting.md`, `privacy.md` and `terms.md` are written from the built pages by
 `../tools/md-pages/build.mjs` (run it after any of those pages changes; `--check` says whether they are current). `llms.txt` is
-the index for agents, kept by hand; `llms-full.txt` is llms.txt's summary followed by the five Markdown copies, written by
+the index for agents, kept by hand; `llms-full.txt` is llms.txt's summary followed by the six Markdown copies, written by
 `../tools/llms-full/build.mjs` (run it after any of those files changes; `--check` exits 1 when it is stale). The home
-page's structured data lists the four skills, from the same words as its shelf.
+page's structured data lists those four skills, from the same words as its shelf.
 
 The pages load PostHog with in-memory persistence (no cookie, no local storage). Their events: `$pageview`,
 `buy_click` with `button` `hero` or `final` on /consult (`copywriting_hero` or `copywriting_final` on /copywriting,

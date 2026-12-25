@@ -26,8 +26,8 @@ Each skill's README also has steps to install it by hand from a copy of this rep
 
 ## Paid skills
 
-[/consult](https://checksuponchecks.com/consult) and [copywriting](https://checksuponchecks.com/copywriting) are on sale at
-checksuponchecks.com.
+[/consult](https://checksuponchecks.com/consult), [copywriting](https://checksuponchecks.com/copywriting) and
+[design-pass](https://checksuponchecks.com/design-pass) are on sale at checksuponchecks.com.
 
 ## Working on this repository
 
