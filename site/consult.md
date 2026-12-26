@@ -29,21 +29,20 @@ A made-up example.
 A small shop asks: is this blog post ready to publish? Two answers come back, and they disagree. This is what Claude
 wrote after checking both, shortened.
 
-> **The draft post is not ready to publish.** Its headline says 12,400 new customers, but the March report says 12,400 is
-> orders. New customers were 1,310.
+> **The files support Model A.** The March report lists 12,400 orders and 1,310 new customers.
 >
-> - **Model A says not ready,** because the headline counts orders as new customers. The report supports this, and all 3
->   of its quotes were found in the files it cited.
-> - **Model B says ready,** because the headline matches the report. The report contradicts this. 1 of its 3 quotes was
->   not found.
+> - **Model A says not ready:** it says 12,400 is orders. All 3 of its quotes were found.
+> - **Model B says ready:** it says 12,400 is new customers. 1 of its 3 quotes was not found, and its verdict depends on
+>   that one: it cites the report for words that appear only in the draft.
 >
-> **The bundle "brought" all 12,400:** the report says it was 61% of March orders. Neither model caught this.
+> **Neither answer pointed this out:** "almost three times February" is true of orders (2.8 times), but not new customers
+> (2.3 times). Fixing only the headline would leave this wrong.
 >
-> **What it all rests on:** that the report labels its numbers correctly. The cheapest test is to look up March's new
-> customers in the dashboard.
+> **What the verdict rests on:** the report's labels being right. To test that, look up both March figures in the shop's
+> dashboard. If they match the report, the draft needs correcting.
 
-From a run of `/consult dry run`, the made-up example that ships with /consult. Its two answers are made up too, and one
-quote is wrong on purpose.
+From a run of `/consult dry run` on December 26, 2026, with version 1.0.2. The skill's instructions did not tell Claude
+which answer the files support. The example is made up, both answers included, and one quote is wrong on purpose.
 
 ## How a consult goes
 
@@ -122,7 +121,7 @@ Code.
 
 ## How it was checked
 
-The /consult 1.0.1 self-test passed 182 of 182 checks.
+The /consult 1.0.2 self-test passed 182 of 182 checks.
 
 A reviewer from another AI company, OpenAI's Codex, reviewed the package in eight rounds before its first release, plus
 a round on macOS. It reviewed the 1.0.1 update in five more rounds.
@@ -131,7 +130,7 @@ Before the first release, fresh Claude agents ran the original worked example an
 them.
 
 The install, self-test and dry-run commands pass automated tests on macOS (Apple silicon), Windows and Linux. In
-Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked example ran on
+Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the 1.0.2 dry run ran on
 Windows.
 
 ## Questions
@@ -156,8 +155,8 @@ use the apps yourself; Claude never signs in to them.
 ### Which computers?
 
 Claude Code on your own computer with Node.js 18 or newer. The script is tested on Apple silicon Macs, Windows and
-Linux. In Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked
-example ran on Windows.
+Linux. In Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the 1.0.2 dry run
+ran on Windows.
 
 ### Can I get a refund?
 

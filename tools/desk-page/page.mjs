@@ -98,18 +98,18 @@ const why = `<section id="why"><div class="wrap"><div class="board">${svg("0 0 2
   <p>Use /consult to get outside opinions on a hard decision from chat apps, with the files you choose. Claude checks the quotes each answer cites against your files, and flags any it can’t check.</p>
 </div></div></div></section>`;
 
-// The words Claude wrote at the end of a real dry run of /consult 1.0.1 on 2026-12-24, shortened.
+// The words Claude wrote at the end of a real dry run of /consult 1.0.2 on 2026-12-26, shortened.
 const result = `<section id="result"><div class="wrap"><div class="sheet">
   <h2>What you get back</h2>
   <p class="lead">A small shop asks: is this blog post ready to publish? Two answers come back, and they disagree. This is what Claude wrote after checking both, shortened.</p>
   <div class="report">
-    <p class="verd"><b>The draft post is not ready to publish.</b> Its headline says 12,400 new customers, but the March report says 12,400 is orders. New customers were 1,310.</p>
-    <ul><li><b>Model A says not ready,</b> because the headline counts orders as new customers. The report supports this, and all 3 of its quotes were found in the files it cited.</li>
-    <li><b>Model B says ready,</b> because the headline matches the report. The report contradicts this. 1 of its 3 quotes was not found.</li></ul>
-    <p><b>The bundle “brought” all 12,400:</b> the report says it was 61% of March orders. Neither model caught this.</p>
-    <p><b>What it all rests on:</b> that the report labels its numbers correctly. The cheapest test is to look up March’s new customers in the dashboard.</p>
+    <p class="verd"><b>The files support Model A.</b> The March report lists 12,400 orders and 1,310 new customers.</p>
+    <ul><li><b>Model A says not ready:</b> it says 12,400 is orders. All 3 of its quotes were found.</li>
+    <li><b>Model B says ready:</b> it says 12,400 is new customers. 1 of its 3 quotes was not found, and its verdict depends on that one: it cites the report for words that appear only in the draft.</li></ul>
+    <p><b>Neither answer pointed this out:</b> “almost three times February” is true of orders (2.8 times), but not new customers (2.3 times). Fixing only the headline would leave this wrong.</p>
+    <p><b>What the verdict rests on:</b> the report’s labels being right. To test that, look up both March figures in the shop’s dashboard. If they match the report, the draft needs correcting.</p>
   </div>
-  <p class="src">From a run of <code>/consult dry run</code>, the made-up example that ships with /consult. Its two answers are made up too, and one quote is wrong on purpose.</p>
+  <p class="src">From a run of <code>/consult dry run</code> on December 26, 2026, with version 1.0.2. The skill’s instructions did not tell Claude which answer the files support. The example is made up, both answers included, and one quote is wrong on purpose.</p>
 </div></div></section>`;
 
 export const main = `${defs}
@@ -154,10 +154,10 @@ ${why}
   <li>A home folder whose path has no apostrophe. /consult does not support home paths with an apostrophe, such as C:\\Users\\O’Brien.</li>
   <li>One or more other AI chat apps you already use that accept file attachments.</li></ul></div>
   <div class="tested"><h2>How it was checked</h2>
-  <p>The /consult 1.0.1 self-test passed 182 of 182 checks.</p>
+  <p>The /consult 1.0.2 self-test passed 182 of 182 checks.</p>
   <p>A reviewer from another AI company, OpenAI’s Codex, reviewed the package in eight rounds before its first release, plus a round on macOS. It reviewed the 1.0.1 update in five more rounds.</p>
   <p>Before the first release, fresh Claude agents ran the original worked example and reported what in the instructions confused them.</p>
-  <p>The install, self-test and dry-run commands pass automated tests on macOS (Apple silicon), Windows and Linux. In Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the earlier worked example ran on Windows.</p></div>
+  <p>The install, self-test and dry-run commands pass automated tests on macOS (Apple silicon), Windows and Linux. In Claude Code, the 1.0.1 dry run passed an automated test on an Apple silicon Mac, and the 1.0.2 dry run ran on Windows.</p></div>
   <div id="faq"><h2>Questions</h2>
 @@FAQ@@</div>
 </div></div></section>

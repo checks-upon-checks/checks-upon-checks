@@ -15,7 +15,7 @@ Also served: `privacy.html` (the privacy page, linked from the footer; same styl
 `robots.txt`, `sitemap.xml`, and the share images `og-home.png` (the home page), `og.png` (/consult),
 `og-copywriting.png` and `og-design-pass.png` (rendered from the HTML files in `../tools/share-image/` by its `render.ps1`).
 
-For AI agents: each page except `design-pass.html` names its Markdown copy in a `<link rel="alternate" type="text/markdown">`. `index.md` and
+For AI agents: each page names its Markdown copy in a `<link rel="alternate" type="text/markdown">`. `index.md` and
 `consult.md` are kept by hand; `copywriting.md`, `design-pass.md`, `privacy.md` and `terms.md` are written from the built pages by
 `../tools/md-pages/build.mjs` (run it after any of those pages changes; `--check` says whether they are current). `llms.txt` is
 the index for agents, kept by hand; `llms-full.txt` is llms.txt's summary followed by the six Markdown copies, written by
