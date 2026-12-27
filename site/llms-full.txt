@@ -663,7 +663,8 @@ and how our free skills use data. Questions: [hello@skylarkcreations.com](mailto
   session replay and automatic click tracking.
 - We record when the questions section first comes into view and which Buy button you click. Our page-view analytics are
   set up to include campaign tags and the referrer when your browser provides one.
-- Requests to PostHog can reveal the IP address used to connect and browser details such as the user agent.
+- Your browser connects to PostHog directly, so PostHog receives your IP address, can store it, and works out an
+  approximate location from it, such as your city. It also receives browser details such as the user agent.
 
 ### Buying a paid skill
 
