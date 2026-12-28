@@ -1,10 +1,10 @@
 # site
 
-The pages for checksuponchecks.com: `index.html` is the home page, a shelf of four skills (/consult and copywriting
-with their Buy buttons, two free ones with links to their folders on GitHub), with a link to design-pass; `consult.html` sells /consult (served at `/consult`), `copywriting.html` sells copywriting (served at
+The pages for checksuponchecks.com: `index.html` is the home page, a shelf of seven skills (/consult, copywriting,
+usability-audit and research-check with their Buy buttons, three free ones with links to their folders on GitHub), with a link to design-pass; `consult.html` sells /consult (served at `/consult`), `copywriting.html` sells copywriting (served at
 `/copywriting`) `design-pass.html` sells design-pass (served at `/design-pass`),
 `usability-audit.html` sells usability-audit (served at `/usability-audit`) and `research-check.html` sells research-check
-(served at `/research-check`); no other page links to these last two yet. All are static, with inline CSS and two
+(served at `/research-check`). All are static, with inline CSS and two
 fonts self-hosted in `fonts/` (SIL Open Font License, licence files beside them). Their Buy buttons link to each skill's
 checkout on Stripe. The style and pictures of `consult.html` are written in `../tools/desk-page/` and put in place by its
 `build.mjs`; `desk.webp` is the wooden desk behind both it and the home page, drawn by `desk.html` there. `index.html` is
@@ -19,12 +19,12 @@ Also served: `privacy.html` (the privacy page, linked from the footer; same styl
 For AI agents: each page names its Markdown copy in a `<link rel="alternate" type="text/markdown">`. `index.md` and
 `consult.md` are kept by hand; `copywriting.md`, `design-pass.md`, `usability-audit.md`, `research-check.md`, `privacy.md` and `terms.md` are written from the built pages by
 `../tools/md-pages/build.mjs` (run it after any of those pages changes; `--check` says whether they are current). `llms.txt` is
-the index for agents, kept by hand; `llms-full.txt` is llms.txt's summary followed by the six Markdown copies, written by
+the index for agents, kept by hand; `llms-full.txt` is llms.txt's summary followed by the eight Markdown copies, written by
 `../tools/llms-full/build.mjs` (run it after any of those files changes; `--check` exits 1 when it is stale). The home
-page's structured data lists those four skills, from the same words as its shelf.
+page's structured data lists those seven skills, from the same words as its shelf.
 
 The pages load PostHog with in-memory persistence (no cookie, no local storage). Their events: `$pageview`,
 `buy_click` with `button` `hero` or `final` on /consult (`copywriting_hero` or `copywriting_final` on /copywriting,
 `design-pass_hero` or `design-pass_final` on /design-pass, and the same two endings on /usability-audit and /research-check,
-`shelf_consult` or `shelf_copywriting` on the home page), and `faq_reached`. Add `?internal=1` to a test visit's URL to
+`shelf_` and the skill's name on the home page), and `faq_reached`. Add `?internal=1` to a test visit's URL to
 tag its events `is_internal`.

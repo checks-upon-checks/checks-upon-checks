@@ -29,10 +29,16 @@ and how our free skills use data. Questions: [hello@skylarkcreations.com](mailto
 
 ## The skills themselves
 
-- Neither free skill has dedicated usage reporting. The revive-agents script makes no network requests. The
+- None of the free skills has dedicated usage reporting. The revive-agents script makes no network requests. The
   grokbot-x-research skill requests source pages, which can include our site if it is a source or a redirect
   destination; its requests identify the checker in the user agent. It saves prompts, Grok's replies and fetched pages
   on your computer.
+- With daybreak-review, in a full review of your project, the AI service your Claude Code session uses receives the code
+  Claude reads, and OpenAI receives the code Codex reads when you run the review. You paste the prompt into Codex
+  yourself, and Claude reads the report you bring back in your Claude Code session, so it goes to the AI service that
+  session uses. Claude Code can load some project files by itself before the skill asks whether you may share them, so
+  be sure of that before you open the project. The skill runs no scripts. Prompts, reports and checks are saved on your
+  computer.
 - What each free skill runs, sends and fetches is in its README.
 - With /consult, Claude reads the files and prompt in your Claude Code session before you send them, and the files you
   attach and the prompt you paste into another company's chat app go to that company.
@@ -43,10 +49,10 @@ and how our free skills use data. Questions: [hello@skylarkcreations.com](mailto
 - With usability-audit, a script tries each web page you name twice, in a browser on your computer, and Claude may try
   again if that fails, so those sites can get the visits. Claude reads the pictures and the words of those pages in your
   Claude Code session, so they go to the AI service that session uses.
-- With research-check, you paste a prompt that can hold facts about you into another company's tool, and it goes to that
+- With research-check, a prompt you paste into another company's tool can hold facts about you, and it goes to that
   company. A script on your computer then tries web addresses taken from the reports you bring back, so those sites can
-  get a visit. Claude reads your files, the reports and those pages in your Claude Code session, so they go to the AI
-  service that session uses.
+  get a visit. The AI service your Claude Code session uses receives the files, reports and source pages Claude reads,
+  including any page text you provide.
 
 ## Contact
 

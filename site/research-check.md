@@ -11,7 +11,8 @@ $29, one-time, plus sales tax where it applies.
 Ask within 14 days for a refund, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
 
 Needs Claude Code on your own computer, not a phone, Node.js 18 or newer, and your own account with at least one AI tool
-that writes research reports from the web. We have run the whole skill on Windows only.
+that writes research reports from the web, unless you only bring reports you already have. We have run the whole skill
+on Windows only.
 
 From a run for Low Barn Veg, a made-up vegetable box farm. Customers keep cancelling. Should it let them pause a box
 online, or swap items?

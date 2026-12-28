@@ -1,10 +1,12 @@
 # Checks Upon Checks
 
-> Skylark Creations LLC makes three paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
+> Skylark Creations LLC makes five paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
 > /consult gets you a second opinion from another AI on a big decision. With copywriting,
 > Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its claims against your
 > evidence. With design-pass, Claude draws a new first screen for your website, and you pick between it and the current
-> one. Two more skills are free: grokbot-x-research and revive-agents.
+> one. With usability-audit, Claude writes a report on your web page: what to fix, and what to fix first. With
+> research-check, Claude writes a research prompt for you to run in another tool, then checks the reports you bring back.
+> Three more skills are free: grokbot-x-research, revive-agents and daybreak-review.
 
 Stuck on a big decision in Claude Code? Get a second opinion from another AI. /consult is an add-on (a "skill") for
 Claude Code, Anthropic's coding tool. Use it when one model and one conversation may not be enough. Claude puts one to
@@ -21,8 +23,8 @@ its factual parts against your evidence.
 
 ## Get a second opinion. Get copy with its claims checked.
 
-Add-ons ("skills") for Claude Code, Anthropic's coding tool. Three are $29 each: /consult, copywriting
-and [design-pass](https://checksuponchecks.com/design-pass). Two are free.
+Add-ons ("skills") for Claude Code, Anthropic's coding tool. Five are $29 each: /consult, copywriting,
+usability-audit, research-check and [design-pass](https://checksuponchecks.com/design-pass). Three are free.
 
 The paid skills need Claude Code on your own computer, not a phone, and Node.js 18 or newer.
 
@@ -57,6 +59,38 @@ Refund within 14 days, no questions. Stripe's payment page will show our company
 
 [See how copywriting works](https://checksuponchecks.com/copywriting)
 
+#### usability-audit
+
+**Get a report on your web page: what to fix, and what to fix first.**
+
+Claude looks at one page, or a short flow, as a first-time visitor would, and writes a report with up to three things
+to fix first. Each finding comes with a picture, a measurement or the exact words from your page, and a one-line fix.
+
+It opens and scrolls up to five pages that each have their own address. It does not press buttons or fill in forms. It
+is an inspection by an AI: no person tries your site.
+
+$29, one-time, plus sales tax where it applies. [Buy usability-audit for $29](https://buy.stripe.com/3cI4gsb2v0Lx3nC64UdnW04)
+
+Refund within 14 days, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
+
+[See how usability-audit works](https://checksuponchecks.com/usability-audit) ([in Markdown](https://checksuponchecks.com/usability-audit.md))
+
+#### research-check
+
+**Stuck on a decision? Get a research prompt, then a check of what comes back.**
+
+Claude writes one prompt, and you paste it into one or two research tools you use, such as ChatGPT or Claude's
+Research. Bring their reports back. Claude checks the claims against the pages they cite, where it can save those
+pages, and tells you what to do.
+
+It checks what a source says, not whether the source is right.
+
+$29, one-time, plus sales tax where it applies. [Buy research-check for $29](https://buy.stripe.com/28E5kweeHfGrcYc2SIdnW05)
+
+Refund within 14 days, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
+
+[See how research-check works](https://checksuponchecks.com/research-check) ([in Markdown](https://checksuponchecks.com/research-check.md))
+
 ### Free skills
 
 Each one's README on GitHub has its install commands for Claude Code.
@@ -85,11 +119,28 @@ You need Node.js 18 or newer.
 
 Free, MIT License. [Get it on GitHub](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/revive-agents)
 
+#### daybreak-review
+
+**Want a security review of your code? Claude writes the prompt for it, then checks the report you bring back.**
+
+You run the prompt in OpenAI's Codex with Daybreak on. Claude then tries to trace each finding through your code,
+marks what it could not settle, and says what to fix first.
+
+Try it first on a made-up app and report: that needs neither Codex nor Daybreak access.
+
+To run the review with Daybreak you need access that only OpenAI can give, and OpenAI does not guarantee approval. Two
+services receive code from your project: the one your Claude Code uses and, through Codex, OpenAI's. Be sure you may
+share it with both before you open the project in Claude Code. This is an independent skill, not made or endorsed by
+OpenAI.
+
+Free, MIT License. [Get it on GitHub](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/daybreak-review)
+
 ### What you need
 
 For the paid skills:
 
-- Claude Code on your own computer: the Claude desktop app's Code tab in a Local session, or Claude Code in a terminal.
+- Claude Code on your own computer: the Claude desktop app's Code tab in a Local session, or Claude Code in a
+  terminal.
 - Node.js 18 or newer.
 - For /consult: one or more other AI chat apps you already use that accept file attachments.
 - For /consult: a home folder whose path has no apostrophe.
@@ -98,6 +149,9 @@ For the paid skills:
 - For copywriting: real customer words for the brief: support emails, interview notes, reviews. With fewer than 10
   excerpts or fewer than 5 different people, it writes plain descriptions of what the product visibly does.
 - For design-pass: Chrome, Edge or Chromium, and a website that runs on your computer.
+- For usability-audit: Chrome, Edge or Chromium, and a page that opens without signing in.
+- For research-check: your own account with at least one AI tool that writes research reports from the web, unless
+  you only bring reports you already have.
 
 Each skill's own page has its full list.
 
@@ -106,8 +160,9 @@ Each skill's own page has its full list.
 1. Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and while your order shows
    as paid, opening it again gives you a fresh button.
 2. The download is a zip. Install it once, as its README shows.
-3. Then start a new Claude Code session and type `/consult dry run`, `/copywriting dry run` or `/design-pass dry run`,
-   whichever you bought, to try the made-up worked example that ships with it.
+3. Then start a new Claude Code session and type `/consult dry run`, `/copywriting dry run`, `/design-pass dry run`,
+   `/usability-audit dry run` or `/research-check dry run`, whichever you bought, to try the made-up example that ships
+   with it.
 
 Refund within 14 days, no questions. To ask for one, email hello@skylarkcreations.com with your receipt.
 
@@ -123,6 +178,15 @@ company's chat app carries the brief and the copy; the prompt and anything you a
 
 With design-pass, Claude reads your code and the pictures of your screens in your Claude Code session, so they go to the
 AI service that session uses.
+
+With usability-audit, a script tries each web page you name twice, in a browser on your computer, and Claude may try
+again if that fails, so those sites can get the visits. Claude reads the pictures and the words of those pages in your
+Claude Code session, so they go to the AI service that session uses.
+
+With research-check, the prompt you paste into another company's tool can hold facts about you, and it goes to that
+company. A script on your computer then tries web addresses taken from the reports you bring back, so those sites can
+get a visit. The AI service your Claude Code session uses receives the files, reports and source pages Claude reads,
+including any page text you provide.
 
 What each free skill runs, sends and fetches is in its README.
 
@@ -650,6 +714,356 @@ Questions: [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
 
 [Terms of sale](https://checksuponchecks.com/terms.html) · [Privacy](https://checksuponchecks.com/privacy.html)
 
+# usability-audit: a report on your web page, and what to fix first | Checks Upon Checks (https://checksuponchecks.com/usability-audit)
+
+## Get a report on your web page: what to fix, and what to fix first.
+
+usability-audit is a skill for Claude Code. Claude looks at one page, or a short flow, as a first-time visitor would,
+and writes a report with up to three things to fix first. Each finding comes with a picture, a measurement or the exact
+words from your page, and a one-line fix.
+
+$29, one-time, plus sales tax where it applies.
+
+[Buy usability-audit for $29](https://buy.stripe.com/3cI4gsb2v0Lx3nC64UdnW04)
+
+Ask within 14 days for a refund, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
+
+Needs Claude Code on your own computer, not a phone, Node.js 18 or newer, and Chrome, Edge or Chromium. Made for Windows
+and Mac. We have run the whole skill on Windows only, and its script on both.
+
+It is an inspection by an AI. No person tries your site.
+
+From a report on Muddy Acre, a made-up dog boarding page
+
+Usable, with things to fix.
+
+**Fix these three first**
+
+1. **Nothing on the first screen leads to booking.** It is what people come for, and they have to find it by scrolling.
+2. **A newsletter box covers the first screen.** It hides part of what the farm offers just as the visitor starts to
+   read.
+3. **The drop-off hours are very pale.** Someone who misses them can arrive when the farm "cannot take a dog in".
+
+We made this page up and put faults in it. A Claude agent that had not been told about them ran the skill and wrote this
+report. The words are the report's own, shortened.
+
+### What you get back
+
+A folder on your computer with the report, the pictures it could take at both sizes, and what the script measured. The
+report on Muddy Acre has six findings. Here are two of them.
+
+#### A newsletter box covers the first screen
+
+**Label:** judgment, rule 22.
+
+**Seen, on phone:** it covers everything between the second line of the opening sentences and "Prices".
+
+**Fix:** take the box off arrival and put the newsletter offer in the page, below the booking form.
+
+#### The drop-off hours are too pale to read easily
+
+**Label:** measured, rule 5.
+
+**Seen:** contrast is 1.98:1, the line is 4.5:1, at both sizes.
+
+**Fix:** give this paragraph the same dark colour as the other text on the page.
+
+**Measured** means the script flagged it, and Claude looked and agreed. **Judgment** is Claude's reading of the pictures
+and the words. Look at the picture and decide whether you agree. The report also lists what it did not check: here, the
+form's error message and the screen after sending.
+
+### What it is not
+
+- **It is not a user test.** An AI looked at your pages. No person was asked to use them, and it does not show what your
+  visitors do.
+- **It is not an accessibility certificate** or a legal check. It covers some points from the WCAG 2.2 accessibility
+  guidelines and leaves out most, among them keyboard and screen reader use.
+- **The phone is imitated.** The pictures come from a desktop browser at phone size, not from a real iPhone or Android
+  phone. Safari can show a page differently.
+- **No flag is not a pass.** The script reads part of a page and can miss a fault. It can also flag something harmless.
+- **It does not press anything.** Menus, messages and steps that open after a press are not seen. If you have pictures
+  of your form's error message or last screen, you can give them to Claude.
+
+### How it goes
+
+These are the instructions the skill gives Claude. Claude can miss or misjudge something, so look at a finding before
+you act on it.
+
+1. **Say which page.** Type `/usability-audit` with the address, and what people come there to do.
+2. **Open and measure.** A script opens the page in a browser on your computer, at desktop and phone size. It takes
+   pictures and flags ten kinds of thing it can measure, such as loading time and contrast.
+3. **First look.** Before it reads any measurement, Claude writes down what the first screen tells a visitor, and what
+   it did not understand.
+4. **Check thirty rules.** Claude looks at each flagged item it was given, and keeps or drops it. If a long list was cut
+   short, the script's list says how many more there were. Then Claude judges the page against the other rules, from the
+   pictures and the words.
+5. **Report.** You get the verdict, what to fix first, every finding, and a result for each of the thirty rules, with
+   what was not checked.
+
+The thirty rules are our own tests, in plain words. Each links to public guidance it draws on, such as WCAG 2.2, the
+GOV.UK Design System or Google's. None of those organisations wrote or approved this skill.
+
+### Why not a free checker?
+
+If measurements are all you need, start with Google's
+[Lighthouse](https://developer.chrome.com/docs/lighthouse/overview), an open-source tool with audits for performance,
+accessibility, SEO and more.
+
+usability-audit has ten scripted checks and adds a reading of the page: does the first screen say what this is, can a
+visitor find the main action, do the words make sense, and what to fix first.
+
+### What is in the zip
+
+The skill: its instructions, the thirty rules, the report format, a script with its own self-test, and a made-up pottery
+school to practise on. Type `/usability-audit dry run` to try it there first. Your own site is not touched.
+
+### How it was checked
+
+OpenAI's Codex, a reviewer from another AI company, read the skill five times. Each time it found something and said not
+to ship it yet. We fixed most of what it found and left some cases as they are; the README lists the main limits. It has
+not read the last change, a few words about what the report must list.
+
+The script passes its own self-test on Windows, Mac and Linux. On Windows, Claude agents ran the skill from start to
+finish on two made-up sites. We have not yet done that on a Mac or on Linux.
+
+### Questions
+
+#### Will it change my site?
+
+Claude is told to change nothing: not your site and not your code. It is also told not to sign up, fill in, buy or send
+anything. These are instructions to Claude, not a lock. Opening and scrolling a page still runs the page's own code,
+which can do things such as count a visit. The script tries each web page twice, once at each size, and Claude may try
+once more if that fails. If the page is a file on your computer, no site gets a visit for it, but anything the file
+itself loads from the web is still fetched.
+
+#### Which pages can it look at?
+
+One page, or a flow of up to five pages that each have their own address and open without signing in. A page that runs
+on your own computer works too. It is not for phone apps or for pages behind a sign-in. Some sites turn away automatic
+browsers, and those cannot be audited this way.
+
+#### What gets sent, and where?
+
+What Claude reads goes to the AI service your Claude Code uses. That includes the pictures and the words on the pages.
+On your computer, the pictures are saved as they are. The words are saved too, with long text cut off and any login in a
+web address removed. Do not audit a page that shows something private.
+
+#### Will two audits say the same?
+
+Not always. The findings Claude judges can differ, and so can the priorities and what to fix first.
+
+#### How is it different from design-pass?
+
+design-pass, another of our skills, draws a new first screen and lets a person pick between the old and the new.
+usability-audit inspects the page you have and draws nothing. Neither needs the other.
+
+#### Can I get a refund?
+
+Ask within 14 days for a refund, no questions. Email [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
+with your receipt.
+
+#### How do I get it after paying?
+
+Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and opening it again gives you
+a fresh button once the service confirms your order is paid. Keep that page's address private: anyone who has it can use
+it to download.
+
+#### Who makes it?
+
+Checks Upon Checks is made by Skylark Creations LLC. Claude and Claude Code are products of Anthropic; this site and its
+skills are independent of Anthropic.
+
+### Get usability-audit
+
+$29, one-time, plus sales tax where it applies. Ask within 14 days for a refund, no questions.
+
+[Buy usability-audit for $29](https://buy.stripe.com/3cI4gsb2v0Lx3nC64UdnW04)
+
+Stripe's payment page will show our company name, Skylark Creations LLC.
+
+---
+
+Checks Upon Checks is made by [Skylark Creations LLC](https://skylarkcreations.com/).
+
+Free skills: [checks-upon-checks on GitHub](https://github.com/checks-upon-checks/checks-upon-checks)
+
+Questions: [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
+
+[Terms of sale](https://checksuponchecks.com/terms.html) · [Privacy](https://checksuponchecks.com/privacy.html)
+
+# research-check: a research prompt, and a check of the reports it brings back | Checks Upon Checks (https://checksuponchecks.com/research-check)
+
+## Stuck on a decision? Get a research prompt, then a check of what comes back.
+
+research-check is a skill for Claude Code. Claude writes one prompt, and you paste it into one or two research tools you
+use, such as ChatGPT or Claude's Research. Bring their reports back. Claude checks the claims against the pages they
+cite, where it can save those pages, and tells you what to do.
+
+$29, one-time, plus sales tax where it applies.
+
+[Buy research-check for $29](https://buy.stripe.com/28E5kweeHfGrcYc2SIdnW05)
+
+Ask within 14 days for a refund, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
+
+Needs Claude Code on your own computer, not a phone, Node.js 18 or newer, and your own account with at least one AI tool
+that writes research reports from the web, unless you only bring reports you already have. We have run the whole skill
+on Windows only.
+
+From a run for Low Barn Veg, a made-up vegetable box farm. Customers keep cancelling. Should it let them pause a box
+online, or swap items?
+
+Build the online pause, not swaps, if you can accept a small drop in boxes sold.
+
+**Three of the claims, checked**
+
+- **Not supported:** swaps cut cancellations from 6 to 4 in 100 a month. The page counts complaints, not cancellations.
+  It says the number who leave stayed about the same.
+- **Supported:** after a farm added a pause, customers leaving each month fell from 6.1 to 3.9 in 100. One farm's own
+  figures.
+- **Not checked:** seven in ten who pause are back within a month. There was no copy of the page to read.
+
+The farm, the two reports and the pages they cite are made up. We wrote them, with a mistake in them; no research tool
+was used. A Claude agent that had not been told about the mistake ran the skill. It read the pages as files, not from
+the web. The words are its own, shortened.
+
+### What you get back
+
+Here is more of the same run.
+
+#### First, a prompt to paste
+
+About a page and a half, written for your decision. This one begins:
+
+I'm asking for a research report for the owner of Low Barn Veg, a small farm that delivers weekly vegetable boxes to
+households. The owner will use it to choose which one of two features to build on the farm's website: letting customers
+pause their box online whenever they like, or letting customers swap items they do not want.
+
+#### Then, what the reports claim, checked
+
+The two reports disagreed. Between them they made six claims: three were supported, one was not, and two could not be
+checked.
+
+- **Supported** means Claude read a copy of the page, and in its reading the page says this.
+- **Not supported** means it read a copy, and in its reading the page does not say this, says something weaker, or gives
+  a reason to doubt it.
+- **Not checked** means everything else, such as no page or no source. Treat it as unknown.
+
+#### Then, what to do
+
+For the farm: build the online pause, if it can accept a small drop in boxes sold. The one farm with figures lost fewer
+customers after adding a pause, but sold 2 percent fewer boxes a week. The result says that this evidence is thin, one
+farm and one survey. It also suggests which numbers would mean undoing the choice.
+
+With no research, the farm would have built swaps.
+
+### What it does not do
+
+- **It does not do the research.** You need an outside tool that does, on your own account. Claude does not sign in to
+  it for you.
+- **It does not tell you a page is right.** A quote can be on the page and still be wrong. This checks what a source
+  says, not whether it is true.
+- **It cannot check a page it cannot get.** If the page cannot be saved, and you cannot give Claude its text, the claim
+  stays "not checked".
+- **It can misread a page.** "Supported" is Claude's reading. Read the pages yourself before a costly decision.
+- **It does not search for what the reports missed.** It reads only the pages they cite and any you give it. Two reports
+  that agree may have read the same page.
+
+### How it goes
+
+These are the instructions the skill gives Claude.
+
+1. **Say what you are stuck on.** Type `/research-check` and the decision. Claude asks what it still needs to know, and
+   shows you in one sentence what the research is for.
+2. **Paste the prompt.** Claude writes it and lists the facts about you that are in it. You paste it, unchanged, into
+   one or two research tools.
+3. **Bring the reports back.** Save each report in the folder Claude names. You can do this in a later session.
+4. **Claude checks the claims.** It lines up what the reports claim and tries to save the pages they cite. Then it reads
+   the pages it could save, and marks each claim.
+5. **Read what to do.** You get the advice, what it rests on, what is still unsupported, and whether it changes what you
+   would have done.
+
+### What is in the zip
+
+The skill: its instructions, a guide for writing the prompt, steps for the research tools, a script with its own
+self-test, and a made-up pottery studio to practise on. Type `/research-check dry run` to try it there first. The dry
+run needs no other tool.
+
+### How it was checked
+
+OpenAI's Codex, a reviewer from another AI company, read the skill five times; the last two times it read only what had
+changed. It said to ship it once, on the fourth reading. The fifth, after more changes, found one serious fault and five
+small ones. We took the serious one out and fixed the small ones. Codex has since checked the change to the skill's
+name, but not those last fixes.
+
+The script passes its own self-test on Windows, Mac and Linux. On Windows, Claude agents ran the skill on its made-up
+example, on the farm above, and on two real research reports. We have not yet done that on a Mac or on Linux.
+
+### Questions
+
+#### Which research tools can I use?
+
+Any AI tool that can write a research report from the web, on your own account. The skill has steps for ChatGPT and for
+Claude's Research, which comes with Claude's paid plans. We read those steps in the two companies' help pages on 28
+December 2026, and menus change. One tool is enough. With two, Claude can compare the reports.
+
+#### Can I bring reports I already have?
+
+Yes, even if the decision is made and you only want them checked. Each claim needs the full web address of its source. A
+report copied from a chat can lose its addresses, and then the claim cannot be checked. Claude looks for this and gives
+you a sentence to send to the tool that wrote it.
+
+#### What if a page cannot be downloaded?
+
+Its claim stays "not checked". For the claims that matter most, Claude may ask you to open the page yourself and give it
+the text. It is told not to sign in, pay, or get round a page that refuses it. With more than 20 addresses, it asks
+whether to stop at 20.
+
+#### What gets sent, and where?
+
+The prompt goes to the companies whose tools you paste it into. Claude lists the facts about you that are in it, so read
+them first. What Claude reads, your files and the reports and pages too, goes to the AI service your Claude Code uses.
+The skill's script tries web addresses taken from the reports, so those sites can get a visit from your computer. The
+run's files stay in a folder on your computer.
+
+#### How is it different from /consult?
+
+/consult is for evidence you already have: you ask other AI models what they make of it. research-check is for evidence
+you do not have yet, or for research reports you want checked. Neither needs the other.
+
+#### Can I get a refund?
+
+Ask within 14 days for a refund, no questions. Email [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
+with your receipt.
+
+#### How do I get it after paying?
+
+Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and opening it again gives you
+a fresh button once the service confirms your order is paid. Keep that page's address private: anyone who has it can use
+it to download.
+
+#### Who makes it?
+
+Checks Upon Checks is made by Skylark Creations LLC. Claude and Claude Code are products of Anthropic; this site and its
+skills are independent of Anthropic.
+
+### Get research-check
+
+$29, one-time, plus sales tax where it applies. Ask within 14 days for a refund, no questions.
+
+[Buy research-check for $29](https://buy.stripe.com/28E5kweeHfGrcYc2SIdnW05)
+
+Stripe's payment page will show our company name, Skylark Creations LLC.
+
+---
+
+Checks Upon Checks is made by [Skylark Creations LLC](https://skylarkcreations.com/).
+
+Free skills: [checks-upon-checks on GitHub](https://github.com/checks-upon-checks/checks-upon-checks)
+
+Questions: [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
+
+[Terms of sale](https://checksuponchecks.com/terms.html) · [Privacy](https://checksuponchecks.com/privacy.html)
+
 # Privacy | Checks Upon Checks (https://checksuponchecks.com/privacy.html)
 
 ## Privacy
@@ -683,10 +1097,16 @@ and how our free skills use data. Questions: [hello@skylarkcreations.com](mailto
 
 ### The skills themselves
 
-- Neither free skill has dedicated usage reporting. The revive-agents script makes no network requests. The
+- None of the free skills has dedicated usage reporting. The revive-agents script makes no network requests. The
   grokbot-x-research skill requests source pages, which can include our site if it is a source or a redirect
   destination; its requests identify the checker in the user agent. It saves prompts, Grok's replies and fetched pages
   on your computer.
+- With daybreak-review, in a full review of your project, the AI service your Claude Code session uses receives the code
+  Claude reads, and OpenAI receives the code Codex reads when you run the review. You paste the prompt into Codex
+  yourself, and Claude reads the report you bring back in your Claude Code session, so it goes to the AI service that
+  session uses. Claude Code can load some project files by itself before the skill asks whether you may share them, so
+  be sure of that before you open the project. The skill runs no scripts. Prompts, reports and checks are saved on your
+  computer.
 - What each free skill runs, sends and fetches is in its README.
 - With /consult, Claude reads the files and prompt in your Claude Code session before you send them, and the files you
   attach and the prompt you paste into another company's chat app go to that company.
@@ -697,10 +1117,10 @@ and how our free skills use data. Questions: [hello@skylarkcreations.com](mailto
 - With usability-audit, a script tries each web page you name twice, in a browser on your computer, and Claude may try
   again if that fails, so those sites can get the visits. Claude reads the pictures and the words of those pages in your
   Claude Code session, so they go to the AI service that session uses.
-- With research-check, you paste a prompt that can hold facts about you into another company's tool, and it goes to that
+- With research-check, a prompt you paste into another company's tool can hold facts about you, and it goes to that
   company. A script on your computer then tries web addresses taken from the reports you bring back, so those sites can
-  get a visit. Claude reads your files, the reports and those pages in your Claude Code session, so they go to the AI
-  service that session uses.
+  get a visit. The AI service your Claude Code session uses receives the files, reports and source pages Claude reads,
+  including any page text you provide.
 
 ### Contact
 

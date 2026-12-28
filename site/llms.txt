@@ -1,10 +1,12 @@
 # Checks Upon Checks
 
-> Skylark Creations LLC makes three paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
+> Skylark Creations LLC makes five paid skills for Claude Code, $29 each, one-time, plus sales tax where it applies.
 > /consult gets you a second opinion from another AI on a big decision. With copywriting,
 > Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its claims against your
 > evidence. With design-pass, Claude draws a new first screen for your website, and you pick between it and the current
-> one. Two more skills are free: grokbot-x-research and revive-agents.
+> one. With usability-audit, Claude writes a report on your web page: what to fix, and what to fix first. With
+> research-check, Claude writes a research prompt for you to run in another tool, then checks the reports you bring back.
+> Three more skills are free: grokbot-x-research, revive-agents and daybreak-review.
 
 Stuck on a big decision in Claude Code? Get a second opinion from another AI. /consult is an add-on (a "skill") for
 Claude Code, Anthropic's coding tool. Use it when one model and one conversation may not be enough. Claude puts one to
@@ -19,7 +21,7 @@ its factual parts against your evidence.
 
 ## Pages
 
-- [Home page in Markdown](https://checksuponchecks.com/index.md): a shelf of four of the five skills, what the paid skills
+- [Home page in Markdown](https://checksuponchecks.com/index.md): a shelf of seven of the eight skills, what the paid skills
   need, what happens after you pay, and questions
 - [/consult landing page](https://checksuponchecks.com/consult), [in Markdown](https://checksuponchecks.com/consult.md):
   an abridged worked example, the workflow, requirements, checks, questions and refund terms
@@ -32,6 +34,14 @@ its factual parts against your evidence.
   [in Markdown](https://checksuponchecks.com/design-pass.md): one redesign of our own page, the workflow, limits,
   checks, questions and refund terms
 - [Buy design-pass for $29](https://buy.stripe.com/cNiaEQfiL2TF9M02SIdnW03): Stripe checkout; a zip download follows
+- [usability-audit landing page](https://checksuponchecks.com/usability-audit),
+  [in Markdown](https://checksuponchecks.com/usability-audit.md): findings from a report on a made-up page, the workflow,
+  limits, checks, questions and refund terms
+- [Buy usability-audit for $29](https://buy.stripe.com/3cI4gsb2v0Lx3nC64UdnW04): Stripe checkout; a zip download follows
+- [research-check landing page](https://checksuponchecks.com/research-check),
+  [in Markdown](https://checksuponchecks.com/research-check.md): a made-up decision with its claims checked, the workflow,
+  limits, checks, questions and refund terms
+- [Buy research-check for $29](https://buy.stripe.com/28E5kweeHfGrcYc2SIdnW05): Stripe checkout; a zip download follows
 - [Privacy](https://checksuponchecks.com/privacy.html), [in Markdown](https://checksuponchecks.com/privacy.md): our
   website analytics, checkout and downloads, and how our free skills use data
 - [Terms of sale](https://checksuponchecks.com/terms.html), [in Markdown](https://checksuponchecks.com/terms.md): what a
@@ -39,8 +49,8 @@ its factual parts against your evidence.
 
 ## Optional
 
-- [All six pages in one file](https://checksuponchecks.com/llms-full.txt): this summary, then the home, /consult,
-  copywriting, design-pass, privacy and terms pages in Markdown
+- [All eight pages in one file](https://checksuponchecks.com/llms-full.txt): this summary, then the home, /consult,
+  copywriting, design-pass, usability-audit, research-check, privacy and terms pages in Markdown
 - [Free skills on GitHub](https://github.com/checks-upon-checks/checks-upon-checks): the free Claude Code skills (MIT
   License) and the source of this site
 - [grokbot-x-research](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/grokbot-x-research):
@@ -48,6 +58,9 @@ its factual parts against your evidence.
   checks the finds against the source pages it can open
 - [revive-agents](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/revive-agents): free; for
   when Claude Code's background helper agents stay silent after an outage instead of picking up again
+- [daybreak-review](https://github.com/checks-upon-checks/checks-upon-checks/tree/main/plugins/daybreak-review): free;
+  Claude writes a security review prompt for you to run in OpenAI's Codex with Daybreak, which needs access from OpenAI,
+  then checks the report against your code
 
 ## Contact
 

@@ -1,12 +1,13 @@
-// node tools/shelf-page/build.mjs [site folder] : writes the home page, site/index.html, a shelf of four of the five skills.
+// node tools/shelf-page/build.mjs [site folder] : writes the home page, site/index.html, a shelf of seven of the eight skills.
 // The analytics, fonts, menu and footer are copied from consult.html, and each Buy link from the skill's own page
-// (consult.html, copywriting.html), so the pages cannot drift apart. The look is the desk page's (tools/desk-page/):
+// (PAID below), so the pages cannot drift apart. The look is the desk page's (tools/desk-page/):
 // the same desk, fonts, colours, folder and price tag. index.md says the same in plain text: edit it by hand. The
-// structured data lists those four skills in the shelf's own words.
+// structured data lists those seven skills in the shelf's own words.
 import { readFileSync, writeFileSync } from "node:fs"; import { join } from "node:path"; import { fileURLToPath } from "node:url";
 const dir = process.argv[2] ?? fileURLToPath(new URL("../../site", import.meta.url));
 const read = (f) => readFileSync(join(dir, f), "utf8").replace(/\r\n/g, "\n");
-const consult = read("consult.html"), copy = read("copywriting.html");
+const PAID = ["consult", "copywriting", "usability-audit", "research-check"], FREE = ["grokbot-x-research", "revive-agents", "daybreak-review"];
+const consult = read("consult.html");
 const between = (t, a, b, what) => { const i = t.indexOf(a), j = i < 0 ? -1 : t.indexOf(b, i); if (i < 0 || j < 0) throw new Error("not found: " + what); return t.slice(i, j + b.length); };
 const analytics = between(consult, "<script>\n/* PostHog", "</script>", "the analytics in consult.html");
 const fonts = between(consult, "<style>", "</style>", "the style in consult.html").match(/@font-face\{[\s\S]*?\}/g).join("\n");
@@ -15,24 +16,30 @@ const footer = between(consult, "<footer>", "</footer>", "the footer in consult.
 // each skill's Buy link, read from its own page; every Buy button on that page must agree
 const LIVE = /^https:\/\/buy\.stripe\.com\/(?!test_)[A-Za-z0-9]+$/;
 const link = (t, page) => { const all = [...new Set([...t.matchAll(/data-cta="[^"]+" href="([^"]+)"/g)].map((m) => m[1]))]; if (all.length !== 1 || !LIVE.test(all[0])) throw new Error(page + ": not one live Buy link: " + all); return all[0]; };
-const BUY = { consult: link(consult, "consult.html"), copywriting: link(copy, "copywriting.html") };
+const BUY = Object.fromEntries(PAID.map((id) => [id, link(read(`${id}.html`), `${id}.html`)]));
 const REPO = "https://github.com/checks-upon-checks/checks-upon-checks";
 const GH = `${REPO}/tree/main/plugins/`;
 
 const SITE = "https://checksuponchecks.com/";
 const TITLE = "A second opinion, and copy with its claims checked | Checks Upon Checks";
 const H1 = ["Get a second opinion.", "Get copy with its claims checked."];
-const DESCRIPTION = "Skills for Claude Code: /consult, copywriting and design-pass, $29 each, one-time, plus sales tax where it applies, and two free skills, grokbot-x-research and revive-agents.";
+const DESCRIPTION = "Skills for Claude Code: /consult, copywriting, design-pass, usability-audit and research-check, $29 each, one-time, plus sales tax where it applies, and three free skills.";
 // The words on site/og-home.png, drawn by tools/share-image/og-home.html: change them together.
 const IMAGE_ALT = "Checks Upon Checks. Get a second opinion. Get copy with its claims checked. Skills for Claude Code. /consult, $29: Stuck on a big decision in Claude Code? Claude writes one prompt. You paste it into another AI and bring the answers back. copywriting, $29: Claude drafts your product copy. A fresh Claude session or an outside AI chat checks its claims against your evidence. grokbot-x-research, free. revive-agents, free. Paid skills: $29 each, one-time, plus sales tax where it applies.";
 
-// The words of the four skills on the shelf (design-pass, the fifth, is only named and linked in the first paragraph), written once: the shelf below and the structured data both read them.
+// The words of the seven skills on the shelf (design-pass, the eighth, is only named and linked in the first paragraph), written once: the shelf below and the structured data both read them.
 const SKILL = {
   consult: { name: "/consult", get: "Stuck on a big decision in Claude Code? Get a second opinion from another AI.", text: [
     "Claude puts one to six files in a folder and writes one prompt. You paste the prompt and attach the files in any AI chat app that can read your files and lets you copy its reply, then bring the answers back, and Claude compares them with your files.",
     "The other models can be wrong too, so Claude also checks the quotes they cite."] },
   copywriting: { name: "copywriting", get: "Write the words customers read. Then have a reviewer check the claims.", text: [
     "Claude drafts your product copy, and a fresh Claude session or an outside AI chat you use checks its claims against your evidence."] },
+  "usability-audit": { name: "usability-audit", get: "Get a report on your web page: what to fix, and what to fix first.", text: [
+    "Claude looks at one page, or a short flow, as a first-time visitor would, and writes a report with up to three things to fix first. Each finding comes with a picture, a measurement or the exact words from your page, and a one-line fix.",
+    "It opens and scrolls up to five pages that each have their own address. It does not press buttons or fill in forms. It is an inspection by an AI: no person tries your site."] },
+  "research-check": { name: "research-check", get: "Stuck on a decision? Get a research prompt, then a check of what comes back.", text: [
+    "Claude writes one prompt, and you paste it into one or two research tools you use, such as ChatGPT or Claude’s Research. Bring their reports back. Claude checks the claims against the pages they cite, where it can save those pages, and tells you what to do.",
+    "It checks what a source says, not whether the source is right."] },
   "grokbot-x-research": { name: "grokbot-x-research", get: "Ask a question, and Claude writes a prompt asking Grok to search X for what people have built or measured about it.", text: [
     "Claude then checks Grok’s finds against the source pages it can open (the paper, the code, the write-up) and tells you which finds those pages support and which stay unchecked."],
     needs: "You need Node.js 18 or newer and internet access for the source checks. For a real run you also need Grok, where you paste the prompt yourself." },
@@ -40,6 +47,10 @@ const SKILL = {
     "An outage here means your plan’s usage limit ran out, tokens were exhausted, or the connection dropped.",
     "Try it first on six made-up helpers: its README shows how."],
     needs: "You need Node.js 18 or newer." },
+  "daybreak-review": { name: "daybreak-review", get: "Want a security review of your code? Claude writes the prompt for it, then checks the report you bring back.", text: [
+    "You run the prompt in OpenAI’s Codex with Daybreak on. Claude then tries to trace each finding through your code, marks what it could not settle, and says what to fix first.",
+    "Try it first on a made-up app and report: that needs neither Codex nor Daybreak access."],
+    needs: "To run the review with Daybreak you need access that only OpenAI can give, and OpenAI does not guarantee approval. Two services receive code from your project: the one your Claude Code uses and, through Codex, OpenAI’s. Be sure you may share it with both before you open the project in Claude Code. This is an independent skill, not made or endorsed by OpenAI." },
 };
 const words = (id) => [SKILL[id].get, ...SKILL[id].text].join(" ");
 // A paid skill is a Product with an Offer, in the same shape as on its own page (consult.html, copywriting.html), and the
@@ -56,8 +67,8 @@ const source = (id) => ({ "@type": "SoftwareSourceCode", "@id": `${GH}${id}`, na
 const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": [
   { "@type": "Organization", "@id": `${SITE}#maker`, name: "Skylark Creations LLC", url: "https://skylarkcreations.com/", email: "hello@skylarkcreations.com" },
   { "@type": "WebSite", "@id": `${SITE}#website`, name: "Checks Upon Checks", url: SITE, publisher: { "@id": `${SITE}#maker` } },
-  { "@type": "ItemList", "@id": `${SITE}#skills`, name: "Skills for Claude Code", numberOfItems: 4, itemListElement:
-    [product("consult"), product("copywriting"), source("grokbot-x-research"), source("revive-agents")]
+  { "@type": "ItemList", "@id": `${SITE}#skills`, name: "Skills for Claude Code", numberOfItems: PAID.length + FREE.length, itemListElement:
+    [...PAID.map(product), ...FREE.map(source)]
       .map((item, i) => ({ "@type": "ListItem", position: i + 1, item })) },
 ] });
 
@@ -81,24 +92,23 @@ const free = (id, get, text, needs) => `<li class="skill free" aria-labelledby="
 const main = `<main><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3A033"/><stop offset="1" stop-color="#B97818"/></linearGradient></defs></svg>
 <div class="first"><div class="wrap">
   <div class="words"><h1>${H1.map((s) => `<span>${s}</span>`).join(" ")}</h1>
-  <p class="lede">Add-ons (“skills”) for Claude Code, Anthropic’s coding tool. Three are $29 each: /consult, copywriting and <a href="/design-pass">design-pass</a>. Two are free.</p>
+  <p class="lede">Add-ons (“skills”) for Claude Code, Anthropic’s coding tool. Five are $29 each: /consult, copywriting, usability-audit, research-check and <a href="/design-pass">design-pass</a>. Three are free.</p>
   <p class="fine">The paid skills need Claude Code on your own computer, not a phone, and Node.js 18 or newer.</p></div>
   <nav class="index" aria-label="The skills on this page"><ul>
-    ${[["consult", "/consult", "$29"], ["copywriting", "copywriting", "$29"], ["grokbot-x-research", "grokbot-x-research", "Free"], ["revive-agents", "revive-agents", "Free"]].map(([id, name, price]) => `<li><a href="#${id}"><b>${name}</b><span>${price}</span></a></li>`).join("\n    ")}
+    ${[...PAID.map((id) => [id, SKILL[id].name, "$29"]), ...FREE.map((id) => [id, id, "Free"])].map(([id, name, price]) => `<li><a href="#${id}"><b>${name}</b><span>${price}</span></a></li>`).join("\n    ")}
   </ul></nav>
 </div></div>
 <section id="paid" aria-labelledby="paid-h"><div class="wrap">
   <h2 class="group" id="paid-h">Paid skills</h2>
   <ul class="shelf">
-  ${paid("consult", SKILL.consult.name, SKILL.consult.get, SKILL.consult.text, BUY.consult, "/consult")}
-  ${paid("copywriting", SKILL.copywriting.name, SKILL.copywriting.get, SKILL.copywriting.text, BUY.copywriting, "/copywriting")}
+  ${PAID.map((id) => paid(id, SKILL[id].name, SKILL[id].get, SKILL[id].text, BUY[id], `/${id}`)).join("\n  ")}
   </ul>
 </div></section>
 <section id="free" aria-labelledby="free-h"><div class="wrap">
   <h2 class="group" id="free-h">Free skills</h2>
   <p class="note">Each one’s README on GitHub has its install commands for Claude Code.</p>
   <ul class="shelf">
-  ${["grokbot-x-research", "revive-agents"].map((id) => free(id, SKILL[id].get, SKILL[id].text, SKILL[id].needs)).join("\n  ")}
+  ${FREE.map((id) => free(id, SKILL[id].get, SKILL[id].text, SKILL[id].needs)).join("\n  ")}
   </ul>
 </div></section>
 <section id="details"><div class="wrap"><div class="papers">
@@ -110,18 +120,22 @@ const main = `<main><svg width="0" height="0" style="position:absolute" aria-hid
   <li>For /consult: a home folder whose path has no apostrophe.</li>
   <li>For copywriting: ideally, a chat app from another AI company to act as the reviewer. With only Claude, use a fresh Claude context; the review is labelled same-family if Claude wrote any of the wording under review.</li>
   <li>For copywriting: real customer words for the brief: support emails, interview notes, reviews. With fewer than 10 excerpts or fewer than 5 different people, it writes plain descriptions of what the product visibly does.</li>
-  <li>For design-pass: Chrome, Edge or Chromium, and a website that runs on your computer.</li></ul>
+  <li>For design-pass: Chrome, Edge or Chromium, and a website that runs on your computer.</li>
+  <li>For usability-audit: Chrome, Edge or Chromium, and a page that opens without signing in.</li>
+  <li>For research-check: your own account with at least one AI tool that writes research reports from the web, unless you only bring reports you already have.</li></ul>
   <p>Each skill’s own page has its full list.</p></div>
   <div class="after-pay"><h2>After you pay</h2>
   <ol><li>Stripe sends you to a download page. Its button works for 15 minutes; bookmark the page, and while your order shows as paid, opening it again gives you a fresh button.</li>
   <li>The download is a zip. Install it once, as its README shows.</li>
-  <li>Then start a new Claude Code session and type <code>/consult dry run</code>, <code>/copywriting dry run</code> or <code>/design-pass dry run</code>, whichever you bought, to try the made-up worked example that ships with it.</li></ol>
+  <li>Then start a new Claude Code session and type <code>/consult dry run</code>, <code>/copywriting dry run</code>, <code>/design-pass dry run</code>, <code>/usability-audit dry run</code> or <code>/research-check dry run</code>, whichever you bought, to try the made-up example that ships with it.</li></ol>
   <p>Refund within 14 days, no questions. To ask for one, email <a href="mailto:hello@skylarkcreations.com">hello@skylarkcreations.com</a> with your receipt.</p></div>
   <div id="faq"><h2>Questions</h2>
   <h3>What gets sent, and where?</h3>
     <p>With /consult, Claude reads the files and prompt in your Claude Code session before you send them, and the files you attach and the prompt you paste into another company’s chat app go to that company.</p>
     <p>With copywriting, Claude reads your brief and copy in your Claude Code session. A prompt you paste into another company’s chat app carries the brief and the copy; the prompt and anything you attach go to that company.</p>
     <p>With design-pass, Claude reads your code and the pictures of your screens in your Claude Code session, so they go to the AI service that session uses.</p>
+    <p>With usability-audit, a script tries each web page you name twice, in a browser on your computer, and Claude may try again if that fails, so those sites can get the visits. Claude reads the pictures and the words of those pages in your Claude Code session, so they go to the AI service that session uses.</p>
+    <p>With research-check, the prompt you paste into another company’s tool can hold facts about you, and it goes to that company. A script on your computer then tries web addresses taken from the reports you bring back, so those sites can get a visit. The AI service your Claude Code session uses receives the files, reports and source pages Claude reads, including any page text you provide.</p>
     <p>What each free skill runs, sends and fetches is in its README.</p>
   <h3>Who makes them?</h3>
     <p>Checks Upon Checks is made by Skylark Creations LLC. Claude and Claude Code are products of Anthropic; this site and its skills are independent of Anthropic.</p></div>
@@ -150,7 +164,7 @@ header.site nav{display:flex;gap:16px}header.site a{color:var(--cream)}.brand{fo
 h1{color:var(--cream);font-size:clamp(2rem,1.25rem + 3.3vw,3.6rem);line-height:1.06;text-shadow:0 2px 8px rgba(20,7,3,.8);margin:0 0 12px}h1 span{display:block}
 .lede{font-size:clamp(1.08rem,1rem + .45vw,1.3rem);line-height:1.45;max-width:36em;margin:0 0 8px;text-shadow:0 1px 4px rgba(20,7,3,.9)}
 .first .fine{font-size:.97rem;line-height:1.4;color:#EBD9BC;margin:0;text-shadow:0 1px 4px rgba(20,7,3,.9)}
-/* the four skills at a glance, a note on the desk */
+/* the seven skills at a glance, a note on the desk */
 .index{margin:16px 0 0;background:var(--paper);color:var(--ink);border-radius:5px;box-shadow:var(--drop);padding:4px 16px;max-width:30rem}
 .index ul{list-style:none;margin:0;padding:0}.index li+li{border-top:2px solid #E6D6B4}
 .index a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;color:var(--ink);text-decoration:none;font-size:1.06rem;line-height:1.25}
@@ -182,7 +196,7 @@ h2.group{font-size:1rem;line-height:1.2;text-transform:uppercase;letter-spacing:
 .tag .btn:focus-visible{outline-color:var(--teal)}
 @container (min-width:28rem) and (max-width:35.99rem){.tag{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center;text-align:left;padding:26px 24px 18px}.tag p{margin:0}.tag .btn{grid-column:1/-1;margin-top:14px}.tag .after{grid-column:1/-1;text-align:center}}
 @container (min-width:36rem){.inside{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:32px}.tag{margin:0;transform:rotate(1.2deg)}}
-@media (min-width:60rem){.shelf{grid-template-columns:1fr 1fr}}
+@media (min-width:60rem){.shelf{grid-template-columns:1fr 1fr}.skill:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* the details: what you need, after you pay, questions */
 #details{padding-bottom:56px}
