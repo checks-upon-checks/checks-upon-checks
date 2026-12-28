@@ -31,6 +31,7 @@ some free (this repo), some paid (a separate private repo). Sites: checks-upon-c
 /plugin marketplace add checks-upon-checks/checks-upon-checks
 /plugin install grokbot-x-research@checks-upon-checks
 /plugin install revive-agents@checks-upon-checks
+/plugin install daybreak-review@checks-upon-checks
 ```
 
 ## State

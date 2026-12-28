@@ -1,0 +1,13 @@
+{
+  "name": "daybreak-review",
+  "description": "Claude writes a defensive security review prompt from your code's own entry points; you run it in OpenAI's Codex with Daybreak; Claude then tries to trace each finding through your code and marks what it could not settle. Running it with Daybreak needs access that only OpenAI gives and does not guarantee.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Checks Upon Checks",
+    "url": "https://github.com/checks-upon-checks"
+  },
+  "homepage": "https://checksuponchecks.com",
+  "repository": "https://github.com/checks-upon-checks/checks-upon-checks",
+  "license": "MIT",
+  "keywords": ["agent-skills", "security-review", "codex", "daybreak", "code-review", "verification"]
+}
