@@ -34,7 +34,8 @@ Codex nor Daybreak.
 /plugin install daybreak-review@checks-upon-checks
 ```
 
-Then start a new Claude Code session and type `/daybreak-review:daybreak-review dry run` to try it.
+Then start a new Claude Code session in an empty folder, because Claude Code can load some files of the folder it starts in. Type
+`/daybreak-review:daybreak-review dry run` to try it.
 
 **Or by hand,** from a copy of the public repository that contains the folder `plugins/daybreak-review/skills/daybreak-review` (for
 example from `git clone https://github.com/checks-upon-checks/checks-upon-checks`; a downloaded ZIP must be extracted
@@ -55,14 +56,16 @@ New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills" | Out-Null
 Copy-Item -Recurse plugins\daybreak-review\skills\daybreak-review "$HOME\.claude\skills\"
 ```
 
-Then start a new Claude Code session and type `/daybreak-review dry run` to try it.
+Then start a new Claude Code session, in an empty folder for the same reason, and type `/daybreak-review dry run` to try it.
 
 ## Use it
 
 What you type in Claude Code depends on how you installed it: `/daybreak-review:daybreak-review` for the marketplace plugin, `/daybreak-review`
 for the copy made by hand. In **Codex**, `/daybreak` is something else: OpenAI's own switch that turns Daybreak on or off.
 
-1. In Claude Code, open your project and type the command for your install.
+1. **First be sure you may send the code to both services named in step 2.** Claude Code can load some project files by itself, such as
+   `CLAUDE.md` and the files it imports, before this skill can ask you anything. Then open your project in Claude Code and type the
+   command for your install.
 2. Claude asks whether you own the code or are authorized to have it reviewed, and whether you are allowed to send it to two
    services: the one your Claude Code uses, and OpenAI's. **Both receive code from your project**, so check with your client or
    employer first if they have a say. The same goes for the whole report, before you paste it.
@@ -70,8 +73,8 @@ for the copy made by hand. In **Codex**, `/daybreak` is something else: OpenAI's
 4. In a terminal, go to your project folder and start Codex with `codex --sandbox read-only`. Type `/daybreak`, check
    that Codex says Daybreak is on, and paste the whole prompt. If Codex asks to change a file or use the network, say
    no.
-5. Type the line Claude gave you into Claude Code, with Codex's report under it. This can be a later session. If the
-   report is too long to paste, save it at the exact path Claude gave you and give that path instead. Do not use that folder if it has come under Git since. Claude asks its questions
+5. Type the first check command Claude gave you into Claude Code, with Codex's report under it. This can be a later session. If the
+   report is too long to paste, save it at the exact path Claude gave you and type the second check command instead. Do not use that folder if it has come under Git since. Claude asks its questions
    again, and whether the code is still exactly what Codex read.
 6. Claude tries to trace each finding through your code, writes `CHECK.md`, and tells you what it confirmed, what it could
    not settle, what to fix first and which findings the code contradicts. If your code may have changed since

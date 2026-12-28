@@ -2,9 +2,9 @@
 name: daybreak-review
 description: Prepare a defensive security review of one codebase for the user to run themselves in OpenAI's Codex with Daybreak on, then try to trace each finding in the report they paste back through the code and mark what could not be settled. Running the review with Daybreak needs access that only OpenAI gives; this skill does not grant it, and OpenAI does not guarantee approval. Use when the user types /daybreak-review, asks for a Daybreak prompt or a security review prompt for Codex, or pastes back a security report that Codex wrote from one. Not for attacking or testing a live system, not for building exploits, and not for code the user neither owns nor is authorized to have reviewed.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   last_changed: 2026-12-28
-  changelog: 1.0.0 (2026-12-28) first shareable release.
+  changelog: 1.0.1 (2026-12-28) clearer about permission before opening a project; two ready commands. 1.0.0 first shareable release.
 ---
 
 # /daybreak-review: a security review the user runs in Codex, prepared and checked here
@@ -97,8 +97,9 @@ whether that folder is inside a Git project, and go on only after a clear no.
    4. If Codex asks to edit a file, use the network or leave the read-only sandbox, say no.
    5. Copy the whole report. Then type here `/daybreak-review:daybreak-review check <project>` if this skill came as a plugin, or
       `/daybreak-review check <project>` if it was copied by hand, and paste the report under it. If the report is too long to paste, save it as `<run>/REPORT.md` and give that path in place of the report. Do
-      not save it anywhere else, and not there if that folder has come under Git since. Print the whole line for them, with the
-      command and both paths written out in full. Say that they must be allowed to share the whole report, with any code it
+      not save it anywhere else, and not there if that folder has come under Git since. Print two whole lines for them, with every path written out in
+      full, and say when to use each: the command with the project's path, for a pasted report; and the command with the project's path and
+      `<run>/REPORT.md`, for a saved one. Say that they must be allowed to share the whole report, with any code it
       quotes, with the service their Claude Code uses, and to settle that before they paste it.
    Say too that turning Daybreak on needs access from OpenAI, as under "Access" below. Then stop and wait. The review has not
    run.

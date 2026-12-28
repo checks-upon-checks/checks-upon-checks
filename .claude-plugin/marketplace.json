@@ -22,7 +22,7 @@
       "name": "daybreak-review",
       "source": "./plugins/daybreak-review",
       "description": "Claude writes a defensive security review prompt from your code's own entry points; you run it in OpenAI's Codex with Daybreak; Claude then tries to trace each finding through your code and marks what it could not settle. Running it with Daybreak needs access that only OpenAI gives and does not guarantee.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

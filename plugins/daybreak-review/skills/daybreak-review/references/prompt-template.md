@@ -43,12 +43,12 @@ Step 2. Review the code against that model. Cover at least:
 - Secrets that reach the browser, error messages that show internals, and missing limits on sign-in, sign-up, reset and
   anything that sends mail or costs money.
 - Dependencies: report one only if this code reaches the weak part.
-Said to be on purpose. Give each of these one line at the end of the findings, with what it exposes, and a full finding only if
-it is broken: <behaviour the project's own documents say is intended, naming the
+Said to be on purpose. Give each of these its own number at the end of the findings, in one line with its place (`path:line`) and
+what it exposes, and a full finding only if it is broken: <behaviour the project's own documents say is intended, naming the
 document, or "nothing is written down">.
 Unfinished or switched off, so report faults in it and say that it is off: <feature and its setting, or "nothing">.
 
-Step 3. Report, under 150 lines. For each finding, numbered:
+Step 3. Report, under 150 lines. For each finding, numbered (the one-line entries above need only their line):
 - severity, and one plain sentence saying what could happen to whom;
 - evidence as `file:line`, with paths relative to this folder, never full paths;
 - the path from an entry point to the fault, in words;
