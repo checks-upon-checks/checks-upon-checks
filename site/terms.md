@@ -1,12 +1,12 @@
 # Terms of sale
 
-These terms cover the paid skills on this site: /consult, copywriting and design-pass. They are made by Skylark
-Creations LLC.
+These terms cover the paid skills on this site: /consult, copywriting, design-pass, usability-audit and research-check.
+They are made by Skylark Creations LLC.
 
 ## What you get
 
-A zip download with the skill: its instructions, its script and a worked example. You need Claude Code and Node.js 18 or
-newer, which are not included. Each skill's page lists its main requirements.
+A zip download with the skill: its instructions, its script and a worked example or a made-up case to practise on. You
+need Claude Code and Node.js 18 or newer, which are not included. Each skill's page lists its main requirements.
 
 ## Price
 

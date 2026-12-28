@@ -694,6 +694,13 @@ and how our free skills use data. Questions: [hello@skylarkcreations.com](mailto
   company's chat app carries the brief and the copy; the prompt and anything you attach go to that company.
 - With design-pass, Claude reads your code and the pictures of your screens in your Claude Code session, so they go to
   the AI service that session uses.
+- With usability-audit, a script tries each web page you name twice, in a browser on your computer, and Claude may try
+  again if that fails, so those sites can get the visits. Claude reads the pictures and the words of those pages in your
+  Claude Code session, so they go to the AI service that session uses.
+- With research-check, you paste a prompt that can hold facts about you into another company's tool, and it goes to that
+  company. A script on your computer then tries web addresses taken from the reports you bring back, so those sites can
+  get a visit. Claude reads your files, the reports and those pages in your Claude Code session, so they go to the AI
+  service that session uses.
 
 ### Contact
 
@@ -713,13 +720,13 @@ Questions: [hello@skylarkcreations.com](mailto:hello@skylarkcreations.com)
 
 ## Terms of sale
 
-These terms cover the paid skills on this site: /consult, copywriting and design-pass. They are made by Skylark
-Creations LLC.
+These terms cover the paid skills on this site: /consult, copywriting, design-pass, usability-audit and research-check.
+They are made by Skylark Creations LLC.
 
 ### What you get
 
-A zip download with the skill: its instructions, its script and a worked example. You need Claude Code and Node.js 18 or
-newer, which are not included. Each skill's page lists its main requirements.
+A zip download with the skill: its instructions, its script and a worked example or a made-up case to practise on. You
+need Claude Code and Node.js 18 or newer, which are not included. Each skill's page lists its main requirements.
 
 ### Price
 
