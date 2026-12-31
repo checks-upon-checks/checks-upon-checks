@@ -1,7 +1,17 @@
 # Get a second opinion. Get copy with its claims checked.
 
-Add-ons ("skills") for Claude Code, Anthropic's coding tool. Five are $29 each: /consult, copywriting,
-usability-audit, research-check and [design-pass](https://checksuponchecks.com/design-pass). Three are free.
+Add-ons ("skills") for Claude Code, Anthropic's coding tool. Five are $29 each. Three are free.
+
+**A made-up example**
+
+Another AI cites ~~"12,400 new customers in March"~~
+
+**MISS:** those words are not in the file it cites.
+
+What 01-march-report.md says, on line 7: New customers in March: 1,310
+
+From the worked example that ships with /consult. The example is made up, and one quote is planted on purpose.
+[See how /consult works](https://checksuponchecks.com/consult)
 
 The paid skills need Claude Code on your own computer, not a phone, and Node.js 18 or newer.
 
@@ -67,6 +77,21 @@ $29, one-time, plus sales tax where it applies. [Buy research-check for $29](htt
 Refund within 14 days, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
 
 [See how research-check works](https://checksuponchecks.com/research-check) ([in Markdown](https://checksuponchecks.com/research-check.md))
+
+### design-pass
+
+**Claude draws a new first screen for your site. You pick it, or you don't.**
+
+You pick between the new screen and the current one from shuffled, unlabelled pictures. After the pick, Claude tells you
+which sentences on your page it found your own code contradicts.
+
+It is for a website that runs on your computer, not for phone apps or for screens behind a sign-in.
+
+$29, one-time, plus sales tax where it applies. [Buy design-pass for $29](https://buy.stripe.com/cNiaEQfiL2TF9M02SIdnW03)
+
+Refund within 14 days, no questions. Stripe's payment page will show our company name, Skylark Creations LLC.
+
+[See how design-pass works](https://checksuponchecks.com/design-pass) ([in Markdown](https://checksuponchecks.com/design-pass.md))
 
 ## Free skills
 

@@ -21,8 +21,8 @@ its factual parts against your evidence.
 
 ## Pages
 
-- [Home page in Markdown](https://checksuponchecks.com/index.md): a shelf of seven of the eight skills, what the paid skills
-  need, what happens after you pay, and questions
+- [Home page in Markdown](https://checksuponchecks.com/index.md): a made-up example, a shelf of the eight skills, what the
+  paid skills need, what happens after you pay, and questions
 - [/consult landing page](https://checksuponchecks.com/consult), [in Markdown](https://checksuponchecks.com/consult.md):
   an abridged worked example, the workflow, requirements, checks, questions and refund terms
 - [Buy /consult for $29](https://buy.stripe.com/9B67sE1rVam75vK50QdnW01): Stripe checkout; a zip download follows
