@@ -29,8 +29,10 @@ Each skill's README also has steps to install it by hand from a copy of this rep
 
 ## Paid skills
 
-[/consult](https://checksuponchecks.com/consult), [copywriting](https://checksuponchecks.com/copywriting) and
-[design-pass](https://checksuponchecks.com/design-pass) are on sale at checksuponchecks.com.
+These paid skills have their own pages at checksuponchecks.com:
+[/consult](https://checksuponchecks.com/consult), [copywriting](https://checksuponchecks.com/copywriting),
+[design-pass](https://checksuponchecks.com/design-pass), [usability-audit](https://checksuponchecks.com/usability-audit) and
+[research-check](https://checksuponchecks.com/research-check).
 
 ## Working on this repository
 
