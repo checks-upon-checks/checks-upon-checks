@@ -1,12 +1,12 @@
-// node tools/shelf-page/build.mjs [site folder] : writes the home page, site/index.html, a shelf of seven of the eight skills.
+// node tools/shelf-page/build.mjs [site folder] : writes the home page, site/index.html, a caught mistake from the /consult example, then a shelf of the eight skills.
 // The analytics, fonts, menu and footer are copied from consult.html, and each Buy link from the skill's own page
 // (PAID below), so the pages cannot drift apart. The look is the desk page's (tools/desk-page/):
 // the same desk, fonts, colours, folder and price tag. index.md says the same in plain text: edit it by hand. The
-// structured data lists those seven skills in the shelf's own words.
+// structured data lists those eight skills in the shelf's own words. build.test.mjs checks the built pages.
 import { readFileSync, writeFileSync } from "node:fs"; import { join } from "node:path"; import { fileURLToPath } from "node:url";
 const dir = process.argv[2] ?? fileURLToPath(new URL("../../site", import.meta.url));
 const read = (f) => readFileSync(join(dir, f), "utf8").replace(/\r\n/g, "\n");
-const PAID = ["consult", "copywriting", "usability-audit", "research-check"], FREE = ["grokbot-x-research", "revive-agents", "daybreak-review"];
+const PAID = ["consult", "copywriting", "usability-audit", "research-check", "design-pass"], FREE = ["grokbot-x-research", "revive-agents", "daybreak-review"];
 const consult = read("consult.html");
 const between = (t, a, b, what) => { const i = t.indexOf(a), j = i < 0 ? -1 : t.indexOf(b, i); if (i < 0 || j < 0) throw new Error("not found: " + what); return t.slice(i, j + b.length); };
 const analytics = between(consult, "<script>\n/* PostHog", "</script>", "the analytics in consult.html");
@@ -27,7 +27,7 @@ const DESCRIPTION = "Skills for Claude Code: /consult, copywriting, design-pass,
 // The words on site/og-home.png, drawn by tools/share-image/og-home.html: change them together.
 const IMAGE_ALT = "Checks Upon Checks. Get a second opinion. Get copy with its claims checked. Skills for Claude Code. /consult, $29: Stuck on a big decision in Claude Code? Claude writes one prompt. You paste it into another AI and bring the answers back. copywriting, $29: Claude drafts your product copy. A fresh Claude session or an outside AI chat checks its claims against your evidence. grokbot-x-research, free. revive-agents, free. Paid skills: $29 each, one-time, plus sales tax where it applies.";
 
-// The words of the seven skills on the shelf (design-pass, the eighth, is only named and linked in the first paragraph), written once: the shelf below and the structured data both read them.
+// The words of the eight skills on the shelf, written once: the shelf below and the structured data both read them.
 const SKILL = {
   consult: { name: "/consult", get: "Stuck on a big decision in Claude Code? Get a second opinion from another AI.", text: [
     "Claude puts one to six files in a folder and writes one prompt. You paste the prompt and attach the files in any AI chat app that can read your files and lets you copy its reply, then bring the answers back, and Claude compares them with your files.",
@@ -40,6 +40,9 @@ const SKILL = {
   "research-check": { name: "research-check", get: "Stuck on a decision? Get a research prompt, then a check of what comes back.", text: [
     "Claude writes one prompt, and you paste it into one or two research tools you use, such as ChatGPT or Claude’s Research. Bring their reports back. Claude checks the claims against the pages they cite, where it can save those pages, and tells you what to do.",
     "It checks what a source says, not whether the source is right."] },
+  "design-pass": { name: "design-pass", get: "Claude draws a new first screen for your site. You pick it, or you don’t.", text: [
+    "You pick between the new screen and the current one from shuffled, unlabelled pictures. After the pick, Claude tells you which sentences on your page it found your own code contradicts.",
+    "It is for a website that runs on your computer, not for phone apps or for screens behind a sign-in."] },
   "grokbot-x-research": { name: "grokbot-x-research", get: "Ask a question, and Claude writes a prompt asking Grok to search X for what people have built or measured about it.", text: [
     "Claude then checks Grok’s finds against the source pages it can open (the paper, the code, the write-up) and tells you which finds those pages support and which stay unchecked."],
     needs: "You need Node.js 18 or newer and internet access for the source checks. For a real run you also need Grok, where you paste the prompt yourself." },
@@ -89,12 +92,24 @@ const free = (id, get, text, needs) => `<li class="skill free" aria-labelledby="
     <div class="tag"><i class="hole" aria-hidden="true"></i><p class="big">Free</p><p>MIT License</p>
       <a class="btn" href="${GH}${id}">Get it on GitHub</a></div></div></li>`;
 
+// The caught mistake, in the words of consult.html's worked example (its #check section): change them together.
+const caught = `<figure class="caught" aria-labelledby="caught-cap">
+    <p class="made">A made-up example</p>
+    <p class="who">Another AI cites</p>
+    <p class="strip"><span class="struck">“12,400 new customers in March”</span></p>
+    <p class="verdict"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 6 30 30M30 6 6 30" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg><span><b>MISS:</b> those words are not in the file it cites.</span></p>
+    <p class="who">What 01-march-report.md says, on line 7:</p>
+    <p class="real"><span>New customers in March: 1,310</span></p>
+    <figcaption id="caught-cap">From the worked example that ships with /consult. The example is made up, and one quote is planted on purpose. <a href="/consult">See how /consult works</a></figcaption>
+  </figure>`;
+
 const main = `<main><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="fB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3A033"/><stop offset="1" stop-color="#B97818"/></linearGradient></defs></svg>
 <div class="first"><div class="wrap">
   <div class="words"><h1>${H1.map((s) => `<span>${s}</span>`).join(" ")}</h1>
-  <p class="lede">Add-ons (“skills”) for Claude Code, Anthropic’s coding tool. Five are $29 each: /consult, copywriting, usability-audit, research-check and <a href="/design-pass">design-pass</a>. Three are free.</p>
-  <p class="fine">The paid skills need Claude Code on your own computer, not a phone, and Node.js 18 or newer.</p></div>
-  <nav class="index" aria-label="The skills on this page"><ul>
+  <p class="lede">Add-ons (“skills”) for Claude Code, Anthropic’s coding tool. Five are $29 each. Three are free.</p></div>
+  ${caught}
+  <p class="fine">The paid skills need Claude Code on your own computer, not a phone, and Node.js 18 or newer.</p>
+  <nav class="index" id="skills" aria-label="The skills on this page"><ul>
     ${[...PAID.map((id) => [id, SKILL[id].name, "$29"]), ...FREE.map((id) => [id, id, "Free"])].map(([id, name, price]) => `<li><a href="#${id}"><b>${name}</b><span>${price}</span></a></li>`).join("\n    ")}
   </ul></nav>
 </div></div>
@@ -164,14 +179,22 @@ header.site nav{display:flex;gap:16px}header.site a{color:var(--cream)}.brand{fo
 h1{color:var(--cream);font-size:clamp(2rem,1.25rem + 3.3vw,3.6rem);line-height:1.06;text-shadow:0 2px 8px rgba(20,7,3,.8);margin:0 0 12px}h1 span{display:block}
 .lede{font-size:clamp(1.08rem,1rem + .45vw,1.3rem);line-height:1.45;max-width:36em;margin:0 0 8px;text-shadow:0 1px 4px rgba(20,7,3,.9)}
 .first .fine{font-size:.97rem;line-height:1.4;color:#EBD9BC;margin:0;text-shadow:0 1px 4px rgba(20,7,3,.9)}
-/* the seven skills at a glance, a note on the desk */
+/* the caught mistake, a sheet of paper on the desk */
+.caught{margin:14px 0 14px;background:var(--paper);color:var(--ink);border-radius:5px;box-shadow:var(--drop);padding:14px 16px 13px;max-width:34rem;line-height:1.35}.caught p{margin:0}
+.caught .made{display:inline-block;background:var(--ink);color:var(--cream);font-size:.95rem;font-weight:700;border-radius:4px;padding:3px 9px;margin:0 0 9px}
+.caught .who{font-size:1rem;color:var(--soft);font-weight:700;margin:0 0 4px}
+.caught .strip{font-size:clamp(1.12rem,1rem + .5vw,1.35rem);font-weight:700}.struck{background:linear-gradient(#B42318,#B42318) 0 56%/100% .14em no-repeat,#FFE08A;padding:.12em .35em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.caught .verdict{display:flex;gap:9px;align-items:center;margin:9px 0 11px;color:#B42318;font-weight:600}.caught .verdict svg{width:20px;height:20px;flex:none}.caught .verdict b{font-weight:800}
+.caught .real{font-family:var(--mono);font-size:clamp(1rem,.95rem + .3vw,1.15rem)}.caught .real span{text-decoration:underline 3px var(--teal);text-underline-offset:5px}
+.caught figcaption{margin:13px 0 0;padding:9px 0 0;border-top:1px solid #DCCBA6;font-size:.95rem;line-height:1.4;color:var(--soft)}.caught a{color:#1B5F5D;font-weight:700}.caught a:focus-visible{outline-color:var(--teal)}
+/* the eight skills at a glance, a note on the desk */
 .index{margin:16px 0 0;background:var(--paper);color:var(--ink);border-radius:5px;box-shadow:var(--drop);padding:4px 16px;max-width:30rem}
 .index ul{list-style:none;margin:0;padding:0}.index li+li{border-top:2px solid #E6D6B4}
 .index a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;color:var(--ink);text-decoration:none;font-size:1.06rem;line-height:1.25}
 .index a b{font-weight:800;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;overflow-wrap:anywhere}.index a span{font-weight:700;color:var(--soft);white-space:nowrap}
 .index a:hover b{text-decoration-thickness:2px}.index a:focus-visible{outline-color:var(--teal)}
-@media (min-width:60rem){.first .wrap{display:grid;grid-template-columns:minmax(0,1fr) 22rem;column-gap:56px;align-items:center}.index{margin:0;transform:rotate(1.2deg);padding:8px 22px}.index a{font-size:1.15rem;padding:11px 0}}
-.what h3{scroll-margin-top:56px}
+@media (min-width:60rem){.first .wrap{display:grid;grid-template-columns:minmax(0,1fr) 27rem;grid-template-rows:1fr auto 1fr auto;column-gap:56px}.words{grid-area:2/1}.first .fine{grid-area:3/1}.caught{grid-area:1/2/4/3;align-self:center;margin:0;padding:20px 24px 18px;transform:rotate(1.2deg)}.index{grid-area:4/1/5/3;max-width:none;margin:34px 0 0;padding:6px 22px}.index ul{display:grid;grid-template-columns:repeat(4,1fr);column-gap:40px}.index li:nth-child(-n+4){border-top:0}.index a{padding:11px 0}}
+.what h3,.index{scroll-margin-top:24px}
 
 /* the shelf: each skill is a folder with a price tag on it */
 section{padding:clamp(26px,4vw,52px) 0 0}
